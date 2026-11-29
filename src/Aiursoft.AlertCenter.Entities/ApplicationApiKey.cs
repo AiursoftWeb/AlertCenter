@@ -19,6 +19,7 @@ public class ApplicationApiKey
     public bool CanResolveIncidents { get; set; }
     public bool CanChangeIncidentSeverity { get; set; }
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    public DateTime? ExpiresAtUtc { get; set; }
     public DateTime? LastUsedAtUtc { get; set; }
     public long TotalCalls { get; set; }
 }

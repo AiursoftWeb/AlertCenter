@@ -12,4 +12,6 @@ public class PersonalApiKey
     public bool CanHandleIncidents { get; set; }
     public DateTime CreatedAtUtc { get; set; }
     public DateTime ExpiresAtUtc { get; set; }
+    public DateTime? LastUsedAtUtc { get; set; }
+    public long TotalCalls { get; set; }
 }

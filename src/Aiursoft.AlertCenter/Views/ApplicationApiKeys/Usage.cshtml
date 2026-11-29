@@ -1,0 +1,180 @@
+@using Aiursoft.WebTools
+@model Aiursoft.AlertCenter.Models.ApplicationApiKeyUsageViewModel
+@{
+    var now = DateTime.UtcNow;
+    var isDisabled = !Model.Key.IsEnabled;
+    var isExpired = !isDisabled && Model.Key.ExpiresAtUtc.HasValue && Model.Key.ExpiresAtUtc.Value <= now;
+    var isExpiringSoon = !isDisabled && !isExpired && Model.Key.ExpiresAtUtc.HasValue && Model.Key.ExpiresAtUtc.Value <= now.AddDays(14);
+}
+
+<div class="container-fluid p-0">
+    <div class="row mb-3 align-items-center g-2">
+        <div class="col">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h1 class="h3 mb-0 text-break">@Model.Key.Name</h1>
+                @if (isDisabled)
+                {
+                    <span class="badge bg-secondary">@Localizer["Disabled"]</span>
+                }
+                else if (isExpired)
+                {
+                    <span class="badge bg-danger">@Localizer["Expired"]</span>
+                }
+                else if (isExpiringSoon)
+                {
+                    <span class="badge bg-warning text-dark">@Localizer["Expiring Soon"]</span>
+                }
+                else
+                {
+                    <span class="badge bg-success">@Localizer["Active"]</span>
+                }
+            </div>
+            <p class="text-muted mb-0">
+                @Model.Application.Name &middot; @Localizer["Use this application key to report, query, or update incidents via the AlertCenter CLI, SDK, or HTTP API."]
+            </p>
+        </div>
+        <div class="col-auto d-flex flex-wrap gap-2">
+            <a asp-action="Edit" asp-route-applicationId="@Model.Application.Id" asp-route-id="@Model.Key.Id" class="btn btn-outline-secondary">
+                <i class="align-middle me-1" data-lucide="edit" aria-hidden="true"></i>
+                @Localizer["Edit"]
+            </a>
+            <a asp-action="Index" asp-route-applicationId="@Model.Application.Id" class="btn btn-outline-secondary">
+                <i class="align-middle me-1" data-lucide="arrow-left" aria-hidden="true"></i>
+                @Localizer["Back to API Keys"]
+            </a>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row g-3 small mb-3">
+                <div class="col-6 col-md-3">
+                    <div class="text-muted mb-1">@Localizer["Key ID"]</div>
+                    <code class="text-break">@Model.Key.Id</code>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="text-muted mb-1">@Localizer["Expires"]</div>
+                    @if (Model.Key.ExpiresAtUtc.HasValue)
+                    {
+                        <label class="mb-0" data-utc-time="@Model.Key.ExpiresAtUtc.Value.ToHtmlDateTime()"></label>
+                    }
+                    else
+                    {
+                        <span class="text-muted">@Localizer["No Expiration Set"]</span>
+                    }
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="text-muted mb-1">@Localizer["Last Used"]</div>
+                    @if (Model.Key.LastUsedAtUtc.HasValue)
+                    {
+                        <label class="mb-0" data-utc-time="@Model.Key.LastUsedAtUtc.Value.ToHtmlDateTime()"></label>
+                    }
+                    else
+                    {
+                        <span class="text-muted">@Localizer["Never"]</span>
+                    }
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="text-muted mb-1">@Localizer["Total Calls"]</div>
+                    <div class="fw-semibold">@Model.Key.TotalCalls.ToString("N0")</div>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-1 small border-top pt-3">
+                <span class="text-muted me-1">@Localizer["Granted Permissions:"]</span>
+                @if (Model.Key.CanQueryIncidents) { <span class="badge bg-secondary">@Localizer["Query"]</span> }
+                @if (Model.Key.CanCreateIncidents) { <span class="badge bg-secondary">@Localizer["Create"]</span> }
+                @if (Model.Key.CanChangeIncidentSeverity) { <span class="badge bg-secondary">@Localizer["Change severity"]</span> }
+                @if (Model.Key.CanPatchIncidentMetadata) { <span class="badge bg-secondary">@Localizer["Patch metadata"]</span> }
+                @if (Model.Key.CanCommentIncidents) { <span class="badge bg-secondary">@Localizer["Comment"]</span> }
+                @if (Model.Key.CanMitigateIncidents) { <span class="badge bg-secondary">@Localizer["Mitigate"]</span> }
+                @if (Model.Key.CanReopenIncidents) { <span class="badge bg-secondary">@Localizer["Reopen"]</span> }
+                @if (Model.Key.CanResolveIncidents) { <span class="badge bg-secondary">@Localizer["Resolve"]</span> }
+                @if (!Model.Key.CanQueryIncidents && !Model.Key.CanCreateIncidents && !Model.Key.CanMitigateIncidents && !Model.Key.CanReopenIncidents && !Model.Key.CanResolveIncidents && !Model.Key.CanChangeIncidentSeverity && !Model.Key.CanPatchIncidentMetadata && !Model.Key.CanCommentIncidents)
+                {
+                    <span class="text-muted">@Localizer["None"]</span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12">
+            <div class="card mb-0">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">@Localizer["Use with AlertCenter CLI (Recommended)"]</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-2">@Localizer["Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.AlertCenter.Client."]</p>
+                    <div data-command-block>
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-command>
+                                <i class="align-middle me-1" data-lucide="copy" aria-hidden="true"></i>
+                                @Localizer["Copy"]
+                            </button>
+                        </div>
+                        <pre class="bg-body-tertiary text-body border rounded p-3 mt-2 mb-0" tabindex="-1"><code>alertcenter list \
+  --server @Model.BaseUrl \
+  --api-key YOUR_API_KEY \
+  --json</code></pre>
+                        <p class="small text-muted mb-0 mt-1" data-copy-status role="status"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card h-100 mb-0">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">@Localizer["Use in CI / Environment Variables"]</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-2">@Localizer["Store the key as a masked CI secret instead of committing it to source control."]</p>
+                    <div data-command-block>
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-command>
+                                <i class="align-middle me-1" data-lucide="copy" aria-hidden="true"></i>
+                                @Localizer["Copy"]
+                            </button>
+                        </div>
+                        <pre class="bg-body-tertiary text-body border rounded p-3 mt-2 mb-0" tabindex="-1"><code>export ALERTCENTER_API_KEY="YOUR_API_KEY"
+alertcenter list --server @Model.BaseUrl --api-key "$ALERTCENTER_API_KEY" --json</code></pre>
+                        <p class="small text-muted mb-0 mt-1" data-copy-status role="status"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card h-100 mb-0">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">@Localizer["Call the HTTP API with curl"]</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-2">@Localizer["Send the application API key in the Authorization: Bearer header for incident ingestion or query endpoints."]</p>
+                    <div data-command-block>
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-command>
+                                <i class="align-middle me-1" data-lucide="copy" aria-hidden="true"></i>
+                                @Localizer["Copy"]
+                            </button>
+                        </div>
+                        <pre class="bg-body-tertiary text-body border rounded p-3 mt-2 mb-0" tabindex="-1"><code>curl -fsSL \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  @Model.BaseUrl/api/v1/incidents</code></pre>
+                        <p class="small text-muted mb-0 mt-1" data-copy-status role="status"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="repository-copy-messages" hidden>
+    <span data-key="copied">@Localizer["Copied."]</span>
+    <span data-key="failed">@Localizer["Copy failed. Copy the selected command manually."]</span>
+</div>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    <script src="~/scripts/command-copy.js" asp-append-version="true"></script>
+}

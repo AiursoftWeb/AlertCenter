@@ -1,36 +1,167 @@
+@using Aiursoft.WebTools
 @model Aiursoft.AlertCenter.Models.ApplicationApiKeyEditViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+}
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <h1 class="h3 mb-0">@(Model.Id.HasValue ? Localizer["Edit API Key"] : Localizer["Create API Key"])</h1>
-    <a asp-action="Index" asp-route-applicationId="@Model.ApplicationId" class="btn btn-outline-secondary">@Localizer["Back to API Keys"]</a>
-</div>
-<div class="card">
-    <div class="card-body">
-        <form asp-action="@(Model.Id.HasValue ? "Edit" : "Create")" method="post" data-action-feedback>
-            <input asp-for="ApplicationId" type="hidden" />
-            <input asp-for="Id" type="hidden" />
-            <div asp-validation-summary="All" class="text-danger mb-3"></div>
-            <div class="mb-3">
-                <label asp-for="Name" class="form-label">@Localizer["Key name"]</label>
-                <input asp-for="Name" class="form-control" maxlength="100" required />
+<div class="container-fluid p-0">
+    <div class="row mb-3 align-items-center g-2">
+        <div class="col">
+            <h1 class="h3 mb-1">@(isEdit ? Localizer["Edit API Key"] : Localizer["Create API Key"])</h1>
+            @if (!string.IsNullOrWhiteSpace(Model.ApplicationName))
+            {
+                <p class="text-muted mb-0">@Model.ApplicationName</p>
+            }
+        </div>
+        <div class="col-auto">
+            <a asp-action="Index" asp-route-applicationId="@Model.ApplicationId" class="btn btn-outline-secondary">
+                <i class="align-middle me-1" data-lucide="arrow-left" aria-hidden="true"></i>
+                @Localizer["Back to API Keys"]
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-9 col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">@(isEdit ? Localizer["Key Details"] : Localizer["New Key Details"])</h5>
+                </div>
+                <div class="card-body">
+                    @if (isEdit)
+                    {
+                        <div class="border rounded p-3 mb-3 bg-body-tertiary">
+                            <div class="row g-2 small">
+                                <div class="col-6">
+                                    <div class="text-muted">@Localizer["Key ID"]</div>
+                                    <code class="text-break">@Model.Id</code>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-muted">@Localizer["Total Calls"]</div>
+                                    <div class="fw-semibold">@Model.TotalCalls.ToString("N0")</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-muted">@Localizer["Created"]</div>
+                                    <label class="mb-0" data-utc-time="@Model.CreatedAtUtc.ToHtmlDateTime()"></label>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-muted">@Localizer["Last Used"]</div>
+                                    @if (Model.LastUsedAtUtc.HasValue)
+                                    {
+                                        <label class="mb-0" data-utc-time="@Model.LastUsedAtUtc.Value.ToHtmlDateTime()"></label>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">@Localizer["Never"]</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <form asp-action="@(isEdit ? "Edit" : "Create")" method="post" data-action-feedback>
+                        @Html.AntiForgeryToken()
+                        <input asp-for="ApplicationId" type="hidden" />
+                        <input asp-for="Id" type="hidden" />
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">@Localizer["Friendly Name"]</label>
+                            <input asp-for="Name" class="form-control" maxlength="100" required
+                                   placeholder="@Localizer["e.g. GitLab CI Reporter, Monitoring Webhook"]" autofocus />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                            <div class="form-text">@Localizer["A name to help you identify where this key is used."]</div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="IsEnabled" class="form-check-input" />
+                            <label asp-for="IsEnabled" class="form-check-label">@Localizer["Enabled"]</label>
+                        </div>
+
+                        @if (!isEdit)
+                        {
+                            <div class="mb-3">
+                                <label asp-for="ExpirationDays" class="form-label">@Localizer["Expiration"]</label>
+                                <select asp-for="ExpirationDays" class="form-select">
+                                    <option value="1">@Localizer["1 Day"]</option>
+                                    <option value="7">@Localizer["1 Week"]</option>
+                                    <option value="30">@Localizer["1 Month"]</option>
+                                    <option value="365">@Localizer["1 Year"]</option>
+                                    <option value="3650">@Localizer["10 Years"]</option>
+                                    <option value="36500">@Localizer["100 Years"]</option>
+                                </select>
+                                <span asp-validation-for="ExpirationDays" class="text-danger"></span>
+                                <div class="form-text">@Localizer["Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key."]</div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="mb-3">
+                                <label asp-for="ExpiresAtUtc" class="form-label">@Localizer["Expiration Time"]</label>
+                                <input asp-for="ExpiresAtUtc" type="datetime-local"
+                                       asp-format="{0:yyyy-MM-ddTHH:mm:ss}"
+                                       class="form-control" data-utc-input data-quick-expire-target />
+                                <span asp-validation-for="ExpiresAtUtc" class="text-danger"></span>
+                                <partial name="_UtcInput" />
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" data-set-expire-days="30">@Localizer["+30 Days"]</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" data-set-expire-days="365">@Localizer["+1 Year"]</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" data-set-expire-days="3650">@Localizer["+10 Years"]</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" data-set-expire-days="36500">@Localizer["+100 Years"]</button>
+                                </div>
+                                <div class="form-text">@Localizer["Expiration cannot exceed 100 years from now."]</div>
+                            </div>
+                        }
+
+                        <fieldset class="mb-3 border rounded p-3">
+                            <legend class="h6 float-none w-auto px-2 mb-1">@Localizer["API permissions"]</legend>
+                            <p class="text-muted small mb-2">@Localizer["Grant only the operations this integration needs. You can grant permissions that you hold for this application."]</p>
+                            <div class="row g-1">
+                                <div class="col-sm-6">
+                                    <div class="form-check"><input asp-for="CanQueryIncidents" class="form-check-input" /><label asp-for="CanQueryIncidents" class="form-check-label">@Localizer["Query incidents"]</label></div>
+                                    <div class="form-check"><input asp-for="CanCreateIncidents" class="form-check-input" /><label asp-for="CanCreateIncidents" class="form-check-label">@Localizer["Create incidents"]</label></div>
+                                    <div class="form-check"><input asp-for="CanChangeIncidentSeverity" class="form-check-input" /><label asp-for="CanChangeIncidentSeverity" class="form-check-label">@Localizer["Change incident severity"]</label></div>
+                                    <div class="form-check"><input asp-for="CanPatchIncidentMetadata" class="form-check-input" /><label asp-for="CanPatchIncidentMetadata" class="form-check-label">@Localizer["Patch incident metadata"]</label></div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check"><input asp-for="CanCommentIncidents" class="form-check-input" /><label asp-for="CanCommentIncidents" class="form-check-label">@Localizer["Comment on incidents"]</label></div>
+                                    <div class="form-check"><input asp-for="CanMitigateIncidents" class="form-check-input" /><label asp-for="CanMitigateIncidents" class="form-check-label">@Localizer["Mitigate incidents"]</label></div>
+                                    <div class="form-check"><input asp-for="CanReopenIncidents" class="form-check-input" /><label asp-for="CanReopenIncidents" class="form-check-label">@Localizer["Reopen incidents"]</label></div>
+                                    <div class="form-check"><input asp-for="CanResolveIncidents" class="form-check-input" /><label asp-for="CanResolveIncidents" class="form-check-label">@Localizer["Resolve incidents"]</label></div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        @if (isEdit)
+                        {
+                            <p class="text-muted small mb-3">@Localizer["Saving keeps the same key. Integrations do not need to update their credentials."]</p>
+                        }
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                @if (!isEdit)
+                                {
+                                    <i class="align-middle me-1" data-lucide="key-round" aria-hidden="true"></i>
+                                    @Localizer["Generate Key"]
+                                }
+                                else
+                                {
+                                    @Localizer["Save changes"]
+                                }
+                            </button>
+                            <a asp-action="Index" asp-route-applicationId="@Model.ApplicationId" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
+                        </div>
+                    </form>
+                </div>
             </div>
-            <div class="form-check mb-3">
-                <input asp-for="IsEnabled" class="form-check-input" />
-                <label asp-for="IsEnabled" class="form-check-label">@Localizer["Enabled"]</label>
-            </div>
-            <fieldset class="mb-3">
-                <legend class="h5">@Localizer["API permissions"]</legend>
-                <p class="text-muted">@Localizer["Grant only the operations this integration needs. You can grant permissions that you hold for this application."]</p>
-                <div class="form-check"><input asp-for="CanQueryIncidents" class="form-check-input" /><label asp-for="CanQueryIncidents" class="form-check-label">@Localizer["Query incidents"]</label></div>
-                <div class="form-check"><input asp-for="CanCreateIncidents" class="form-check-input" /><label asp-for="CanCreateIncidents" class="form-check-label">@Localizer["Create incidents"]</label></div>
-                <div class="form-check"><input asp-for="CanChangeIncidentSeverity" class="form-check-input" /><label asp-for="CanChangeIncidentSeverity" class="form-check-label">@Localizer["Change incident severity"]</label></div>
-                <div class="form-check"><input asp-for="CanPatchIncidentMetadata" class="form-check-input" /><label asp-for="CanPatchIncidentMetadata" class="form-check-label">@Localizer["Patch incident metadata"]</label></div>
-                <div class="form-check"><input asp-for="CanCommentIncidents" class="form-check-input" /><label asp-for="CanCommentIncidents" class="form-check-label">@Localizer["Comment on incidents"]</label></div>
-                <div class="form-check"><input asp-for="CanMitigateIncidents" class="form-check-input" /><label asp-for="CanMitigateIncidents" class="form-check-label">@Localizer["Mitigate incidents"]</label></div>
-                <div class="form-check"><input asp-for="CanReopenIncidents" class="form-check-input" /><label asp-for="CanReopenIncidents" class="form-check-label">@Localizer["Reopen incidents"]</label></div>
-                <div class="form-check"><input asp-for="CanResolveIncidents" class="form-check-input" /><label asp-for="CanResolveIncidents" class="form-check-label">@Localizer["Resolve incidents"]</label></div>
-            </fieldset>
-            <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
-        </form>
+        </div>
     </div>
 </div>
+
+@if (isEdit)
+{
+    @* ReSharper disable once Razor.SectionNotResolved *@
+    @section scripts {
+        <script src="~/scripts/api-keys.js" asp-append-version="true"></script>
+    }
+}

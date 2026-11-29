@@ -54,6 +54,31 @@ public sealed class PersonalApiKeyAuthenticationHandler(
             !CryptographicOperations.FixedTimeEquals(key.SecretHash, Hash(token)))
             return AuthenticateResult.Fail("Invalid or expired personal API key.");
 
+        if (db.Database.IsRelational())
+        {
+            var updated = await db.PersonalApiKeys
+                .Where(item => item.Id == id && item.ExpiresAtUtc > now)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(item => item.TotalCalls, item => item.TotalCalls + 1)
+                    .SetProperty(item => item.LastUsedAtUtc, item => item.LastUsedAtUtc == null || item.LastUsedAtUtc < now ? now : item.LastUsedAtUtc),
+                    Context.RequestAborted);
+            if (updated != 1)
+                return AuthenticateResult.Fail("Invalid or expired personal API key.");
+        }
+        else
+        {
+            var tracked = await db.PersonalApiKeys
+                .SingleOrDefaultAsync(item => item.Id == id && item.ExpiresAtUtc > now, Context.RequestAborted);
+            if (tracked == null)
+                return AuthenticateResult.Fail("Invalid or expired personal API key.");
+            tracked.TotalCalls += 1;
+            if (tracked.LastUsedAtUtc == null || tracked.LastUsedAtUtc < now)
+            {
+                tracked.LastUsedAtUtc = now;
+            }
+            await db.SaveChangesAsync(Context.RequestAborted);
+        }
+
         var identity = new ClaimsIdentity([new(ClaimTypes.NameIdentifier, key.UserId)], SchemeName);
         if (key.UserName != null) identity.AddClaim(new Claim(ClaimTypes.Name, key.UserName));
         if (key.CanHandleIncidents) identity.AddClaim(new Claim(HandleClaim, "true"));
