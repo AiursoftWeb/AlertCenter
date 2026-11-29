@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
@@ -193,6 +194,77 @@ public partial class IncidentPagesTests
         using var scope = Server!.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
         Assert.AreEqual(8L, (await db.ApplicationApiKeys.SingleAsync()).TotalCalls);
+    }
+
+    [TestMethod]
+    public async Task ApplicationApiKeysEnforceExpiration100YearCapAndExposeUsageGuide()
+    {
+        var key = await CreateApplication();
+        var appId = Guid.Parse(key.Split('.')[0]);
+        var keyId = Guid.Parse(key.Split('.')[1]);
+        var createUrl = $"/ApplicationApiKeys/Create?applicationId={appId}";
+        var editUrl = $"/ApplicationApiKeys/Edit?applicationId={appId}&id={keyId}";
+        var usageUrl = $"/ApplicationApiKeys/Usage?applicationId={appId}&id={keyId}";
+
+        // > 100 years rejected on Create
+        using var tooLongCreate = await PostForm("/ApplicationApiKeys/Create", new()
+        {
+            ["ApplicationId"] = appId.ToString(),
+            ["Name"] = "Too long key",
+            ["IsEnabled"] = "true",
+            ["ExpirationDays"] = "36501"
+        }, createUrl);
+        Assert.AreEqual(HttpStatusCode.OK, tooLongCreate.StatusCode);
+        Assert.Contains("100 years", await tooLongCreate.Content.ReadAsStringAsync());
+
+        // > 100 years rejected on Edit
+        using var tooLongEdit = await PostForm("/ApplicationApiKeys/Edit", new()
+        {
+            ["ApplicationId"] = appId.ToString(),
+            ["Id"] = keyId.ToString(),
+            ["Name"] = "Integration key",
+            ["IsEnabled"] = "true",
+            ["ExpiresAtUtc"] = DateTime.UtcNow.AddDays(36510).ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
+        }, editUrl);
+        Assert.AreEqual(HttpStatusCode.OK, tooLongEdit.StatusCode);
+        Assert.Contains("100 years", await tooLongEdit.Content.ReadAsStringAsync());
+
+        // Usage page returns 200 OK with CLI & curl snippets for authorized user
+        using var usageOk = await Http.GetAsync(usageUrl);
+        usageOk.EnsureSuccessStatusCode();
+        var usageHtml = await usageOk.Content.ReadAsStringAsync();
+        Assert.Contains("alertcenter list", usageHtml);
+        Assert.Contains("/api/v1/incidents", usageHtml);
+
+        // Expiring the key in Edit immediately blocks API calls with 401
+        using var expireEdit = await PostForm("/ApplicationApiKeys/Edit", new()
+        {
+            ["ApplicationId"] = appId.ToString(),
+            ["Id"] = keyId.ToString(),
+            ["Name"] = "Integration key",
+            ["IsEnabled"] = "true",
+            ["CanCreateIncidents"] = "true",
+            ["ExpiresAtUtc"] = DateTime.UtcNow.AddMinutes(-5).ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
+        }, editUrl);
+        Assert.AreEqual(HttpStatusCode.Redirect, expireEdit.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, (await Report(key, Guid.NewGuid())).StatusCode);
+
+        // Extending expiration back into the future (up to 100 years) re-enables the same secret
+        using var extendEdit = await PostForm("/ApplicationApiKeys/Edit", new()
+        {
+            ["ApplicationId"] = appId.ToString(),
+            ["Id"] = keyId.ToString(),
+            ["Name"] = "Integration key",
+            ["IsEnabled"] = "true",
+            ["CanCreateIncidents"] = "true",
+            ["ExpiresAtUtc"] = DateTime.UtcNow.AddDays(36500).ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
+        }, editUrl);
+        Assert.AreEqual(HttpStatusCode.Redirect, extendEdit.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Created, (await Report(key, Guid.NewGuid())).StatusCode);
+
+        // Unauthorized user receives 403 on Usage
+        await RegisterAndLoginAsync();
+        AssertForbidden(await Http.GetAsync(usageUrl));
     }
 
 }

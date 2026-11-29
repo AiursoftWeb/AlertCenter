@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
@@ -16,22 +17,35 @@ namespace Aiursoft.AlertCenter.Tests.IntegrationTests;
 public sealed class PersonalApiKeyTests : TestBase
 {
     private const string KeyPage = "/PersonalApiKeys";
+    private const string CreatePage = "/PersonalApiKeys/Create";
     private const string Api = "/api/v1/personal/incidents";
 
-    private async Task<(Guid Id, string Key)> CreateKey(bool canHandle = false)
+    private async Task<(Guid Id, string Key)> CreateKey(bool canHandle = false, int expirationDays = 30, string name = "Terminal")
     {
-        using var response = await PostForm(KeyPage + "/Create", KeyForm(canHandle), KeyPage);
-        response.EnsureSuccessStatusCode();
-        Assert.IsTrue(response.Headers.CacheControl?.NoStore);
-        var html = await response.Content.ReadAsStringAsync();
+        using var response = await PostForm(CreatePage, KeyForm(canHandle, expirationDays, name), CreatePage);
+        Assert.AreEqual(HttpStatusCode.Found, response.StatusCode);
+        Assert.IsNotNull(response.Headers.Location);
+        Assert.StartsWith("/PersonalApiKeys/Usage/", response.Headers.Location.OriginalString);
+
+        using var usageResponse = await Http.GetAsync(response.Headers.Location);
+        usageResponse.EnsureSuccessStatusCode();
+        Assert.IsTrue(usageResponse.Headers.CacheControl?.NoStore);
+        var html = await usageResponse.Content.ReadAsStringAsync();
         var match = Regex.Match(html, "acpat_([a-f0-9]{32})\\.[A-F0-9]{64}");
-        Assert.IsTrue(match.Success, "The form did not issue a personal key.");
+        Assert.IsTrue(match.Success, "The Usage page did not display the one-time personal key.");
+
+        using var reloadResponse = await Http.GetAsync(response.Headers.Location);
+        reloadResponse.EnsureSuccessStatusCode();
+        Assert.DoesNotContain(match.Value, await reloadResponse.Content.ReadAsStringAsync());
+
         return (Guid.ParseExact(match.Groups[1].Value, "N"), match.Value);
     }
 
-    private static Dictionary<string, string> KeyForm(bool canHandle = false) => new()
+    private static Dictionary<string, string> KeyForm(bool canHandle = false, int expirationDays = 30, string name = "Terminal") => new()
     {
-        ["Input.Name"] = "Terminal", ["Input.LifetimeDays"] = "30", ["Input.CanHandleIncidents"] = canHandle ? "true" : "false"
+        ["Name"] = name,
+        ["ExpirationDays"] = expirationDays.ToString(),
+        ["CanHandleIncidents"] = canHandle ? "true" : "false"
     };
 
     private Task<TestResult> RunCli(string key, string command, params string[] args) => new NestedCommandApp()
@@ -124,7 +138,7 @@ public sealed class PersonalApiKeyTests : TestBase
     public async Task PersonalKeysAreShownOnceAndCannotBeManagedByOtherAccountsOrUsedOutsidePersonalApi()
     {
         var (ownerEmail, ownerPassword) = await RegisterAndLoginAsync();
-        using var noCsrf = await PostForm(KeyPage + "/Create", KeyForm(), KeyPage, includeToken: false);
+        using var noCsrf = await PostForm(CreatePage, KeyForm(), CreatePage, includeToken: false);
         Assert.AreEqual(HttpStatusCode.BadRequest, noCsrf.StatusCode);
         var (id, key) = await CreateKey();
         using var keyPage = await Http.GetAsync(KeyPage);
@@ -147,7 +161,11 @@ public sealed class PersonalApiKeyTests : TestBase
         Assert.AreEqual(HttpStatusCode.Unauthorized, localInPersonal.StatusCode);
 
         await RegisterAndLoginAsync();
-        using var other = await PostForm(KeyPage + "/Revoke", new() { ["id"] = id.ToString() }, KeyPage);
+        using var otherUsage = await Http.GetAsync($"{KeyPage}/Usage/{id}");
+        Assert.AreEqual(HttpStatusCode.NotFound, otherUsage.StatusCode);
+        using var otherEdit = await Http.GetAsync($"{KeyPage}/Edit/{id}");
+        Assert.AreEqual(HttpStatusCode.NotFound, otherEdit.StatusCode);
+        using var other = await PostForm(KeyPage + "/Revoke", new() { ["id"] = id.ToString() }, CreatePage);
         Assert.AreEqual(HttpStatusCode.NotFound, other.StatusCode);
         using var stillValid = await Bearer(key, HttpMethod.Get, Api);
         Assert.AreEqual(HttpStatusCode.OK, stillValid.StatusCode);
@@ -155,9 +173,9 @@ public sealed class PersonalApiKeyTests : TestBase
         using var login = await PostForm("/Account/Login", new()
             { ["EmailOrUserName"] = ownerEmail, ["Password"] = ownerPassword });
         Assert.AreEqual(HttpStatusCode.Found, login.StatusCode);
-        using var noCsrfRevoke = await PostForm(KeyPage + "/Revoke", new() { ["id"] = id.ToString() }, KeyPage, includeToken: false);
+        using var noCsrfRevoke = await PostForm(KeyPage + "/Revoke", new() { ["id"] = id.ToString() }, CreatePage, includeToken: false);
         Assert.AreEqual(HttpStatusCode.BadRequest, noCsrfRevoke.StatusCode);
-        using var revoked = await PostForm(KeyPage + "/Revoke", new() { ["id"] = id.ToString() }, KeyPage);
+        using var revoked = await PostForm(KeyPage + "/Revoke", new() { ["id"] = id.ToString() }, CreatePage);
         Assert.AreEqual(HttpStatusCode.Found, revoked.StatusCode);
         using var after = await Bearer(key, HttpMethod.Get, Api);
         Assert.AreEqual(HttpStatusCode.Unauthorized, after.StatusCode);
@@ -173,6 +191,84 @@ public sealed class PersonalApiKeyTests : TestBase
         }
         using var expired = await Bearer(expiredKey, HttpMethod.Get, Api);
         Assert.AreEqual(HttpStatusCode.Unauthorized, expired.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task PersonalKeyLifecycleSupports100YearCapNonRotatingEditDeleteAndTelemetry()
+    {
+        await RegisterAndLoginAsync();
+
+        // > 100 years rejected on Create
+        using var tooLong = await PostForm(CreatePage, KeyForm(expirationDays: 36501, name: "Too Long"), CreatePage);
+        Assert.AreEqual(HttpStatusCode.OK, tooLong.StatusCode);
+        Assert.Contains("100 years", await tooLong.Content.ReadAsStringAsync());
+
+        // 100 years accepted on Create
+        var (id, rawKey) = await CreateKey(canHandle: false, expirationDays: 36500, name: "Century CLI");
+
+        // Usage telemetry tracked atomically on Bearer call
+        using var call1 = await Bearer(rawKey, HttpMethod.Get, Api);
+        Assert.AreEqual(HttpStatusCode.OK, call1.StatusCode);
+        using var call2 = await Bearer(rawKey, HttpMethod.Get, Api);
+        Assert.AreEqual(HttpStatusCode.OK, call2.StatusCode);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var record = await db.PersonalApiKeys.SingleAsync(item => item.Id == id);
+            Assert.AreEqual(2L, record.TotalCalls);
+            Assert.IsNotNull(record.LastUsedAtUtc);
+        }
+
+        // Edit GET renders metadata & UTC input
+        var editPath = $"{KeyPage}/Edit/{id}";
+        using var editGet = await Http.GetAsync(editPath);
+        editGet.EnsureSuccessStatusCode();
+        Assert.Contains("Century CLI", await editGet.Content.ReadAsStringAsync());
+
+        // Edit > 100 years rejected
+        using var editTooLong = await PostForm(editPath, new()
+        {
+            ["Name"] = "Century CLI",
+            ["CanHandleIncidents"] = "true",
+            ["ExpiresAtUtc"] = DateTime.UtcNow.AddDays(36510).ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
+        }, editPath);
+        Assert.AreEqual(HttpStatusCode.OK, editTooLong.StatusCode);
+        Assert.Contains("100 years", await editTooLong.Content.ReadAsStringAsync());
+
+        // Valid non-rotating Edit updates Name, scope, and expiration while preserving secret
+        var newExpiry = DateTime.UtcNow.AddDays(365);
+        using var editOk = await PostForm(editPath, new()
+        {
+            ["Name"] = "Renamed CLI",
+            ["CanHandleIncidents"] = "true",
+            ["ExpiresAtUtc"] = newExpiry.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
+        }, editPath);
+        Assert.AreEqual(HttpStatusCode.Found, editOk.StatusCode);
+
+        using var afterEditCall = await Bearer(rawKey, HttpMethod.Get, Api);
+        Assert.AreEqual(HttpStatusCode.OK, afterEditCall.StatusCode);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var record = await db.PersonalApiKeys.SingleAsync(item => item.Id == id);
+            Assert.AreEqual("Renamed CLI", record.Name);
+            Assert.IsTrue(record.CanHandleIncidents);
+            Assert.AreEqual(3L, record.TotalCalls);
+        }
+
+        // Dedicated Delete GET & POST revokes key
+        var deletePath = $"{KeyPage}/Delete/{id}";
+        using var deleteGet = await Http.GetAsync(deletePath);
+        deleteGet.EnsureSuccessStatusCode();
+        Assert.Contains("Renamed CLI", await deleteGet.Content.ReadAsStringAsync());
+
+        using var deletePost = await PostForm(deletePath, new(), deletePath);
+        Assert.AreEqual(HttpStatusCode.Found, deletePost.StatusCode);
+
+        using var afterDeleteCall = await Bearer(rawKey, HttpMethod.Get, Api);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, afterDeleteCall.StatusCode);
     }
 
     private static Incident NewIncident(string app, string level, string? owner = null) => new()

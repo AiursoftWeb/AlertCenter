@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using Aiursoft.AlertCenter.Entities;
 using Aiursoft.AlertCenter.Models;
 using Aiursoft.AlertCenter.Services;
+using EFCoreSecondLevelCacheInterceptor;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -12,19 +13,47 @@ namespace Aiursoft.AlertCenter.Controllers;
 
 [Authorize]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class ApplicationApiKeysController(TemplateDbContext db, IApplicationAccessService access,
+public class ApplicationApiKeysController(
+    TemplateDbContext db,
+    IApplicationAccessService access,
     IStringLocalizer<ApplicationApiKeysController> localizer) : Controller
 {
     public async Task<IActionResult> Index(Guid applicationId, CancellationToken cancellationToken)
     {
         if (!await CanManage(applicationId, cancellationToken)) return Forbid();
-        var application = await db.SourceApplications.AsNoTracking().SingleAsync(item => item.Id == applicationId, cancellationToken);
+        var application = await db.SourceApplications.AsNoTracking().NotCacheable()
+            .SingleAsync(item => item.Id == applicationId, cancellationToken);
+        Guid? newKeyId = TempData[$"NewApiKeyId:{applicationId}"] is string idStr && Guid.TryParse(idStr, out var parsed)
+            ? parsed
+            : null;
         return this.StackView(new ApplicationApiKeysViewModel
         {
             Application = application,
-            Keys = await db.ApplicationApiKeys.AsNoTracking().Where(key => key.ApplicationId == applicationId)
-                .OrderByDescending(key => key.CreatedAtUtc).ToListAsync(cancellationToken),
-            NewKey = TempData[$"NewApiKey:{applicationId}"] as string
+            Keys = await db.ApplicationApiKeys.AsNoTracking().NotCacheable()
+                .Where(key => key.ApplicationId == applicationId)
+                .OrderByDescending(key => key.CreatedAtUtc)
+                .ToListAsync(cancellationToken),
+            NewKey = TempData[$"NewApiKey:{applicationId}"] as string,
+            NewKeyId = newKeyId
+        });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Usage(Guid applicationId, Guid id, CancellationToken cancellationToken)
+    {
+        if (!await CanManage(applicationId, cancellationToken)) return Forbid();
+        var application = await db.SourceApplications.AsNoTracking().NotCacheable()
+            .SingleOrDefaultAsync(item => item.Id == applicationId, cancellationToken);
+        if (application == null) return NotFound();
+        var key = await db.ApplicationApiKeys.AsNoTracking().NotCacheable()
+            .SingleOrDefaultAsync(item => item.Id == id && item.ApplicationId == applicationId, cancellationToken);
+        if (key == null) return NotFound();
+
+        return this.StackView(new ApplicationApiKeyUsageViewModel
+        {
+            Application = application,
+            Key = key,
+            BaseUrl = $"{Request.Scheme}://{Request.Host}{Request.PathBase}"
         });
     }
 
@@ -32,7 +61,14 @@ public class ApplicationApiKeysController(TemplateDbContext db, IApplicationAcce
     public async Task<IActionResult> Create(Guid applicationId, CancellationToken cancellationToken)
     {
         if (!await CanManage(applicationId, cancellationToken)) return Forbid();
-        return this.StackView(new ApplicationApiKeyEditViewModel { ApplicationId = applicationId }, "Edit");
+        var application = await db.SourceApplications.AsNoTracking().NotCacheable()
+            .SingleOrDefaultAsync(item => item.Id == applicationId, cancellationToken);
+        return this.StackView(new ApplicationApiKeyEditViewModel
+        {
+            PageTitle = "Create API Key",
+            ApplicationId = applicationId,
+            ApplicationName = application?.Name ?? string.Empty
+        }, "Edit");
     }
 
     [HttpPost, ValidateAntiForgeryToken]
@@ -41,14 +77,30 @@ public class ApplicationApiKeysController(TemplateDbContext db, IApplicationAcce
         if (!await CanManage(model.ApplicationId, cancellationToken)) return Forbid();
         if (model.Id.HasValue) return BadRequest();
         if (!await CanGrant(model, null, cancellationToken)) return Forbid();
-        if (!ModelState.IsValid) return this.StackView(model, "Edit");
-        var key = new ApplicationApiKey { ApplicationId = model.ApplicationId };
+        if (!ModelState.IsValid)
+        {
+            model.PageTitle = "Create API Key";
+            model.ApplicationName = await db.SourceApplications.AsNoTracking()
+                .Where(item => item.Id == model.ApplicationId)
+                .Select(item => item.Name)
+                .SingleOrDefaultAsync(cancellationToken) ?? string.Empty;
+            return this.StackView(model, "Edit");
+        }
+
+        var now = DateTime.UtcNow;
+        var key = new ApplicationApiKey
+        {
+            ApplicationId = model.ApplicationId,
+            CreatedAtUtc = now,
+            ExpiresAtUtc = now.AddDays(model.ExpirationDays)
+        };
         Apply(model, key);
         var secret = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
         key.SecretHash = new PasswordHasher<ApplicationApiKey>().HashPassword(key, secret);
         db.ApplicationApiKeys.Add(key);
         await db.SaveChangesAsync(cancellationToken);
         TempData[$"NewApiKey:{model.ApplicationId}"] = $"{model.ApplicationId}.{key.Id}.{secret}";
+        TempData[$"NewApiKeyId:{model.ApplicationId}"] = key.Id.ToString();
         return RedirectToAction(nameof(Index), new { applicationId = model.ApplicationId });
     }
 
@@ -56,13 +108,30 @@ public class ApplicationApiKeysController(TemplateDbContext db, IApplicationAcce
     public async Task<IActionResult> Edit(Guid applicationId, Guid id, CancellationToken cancellationToken)
     {
         if (!await CanManage(applicationId, cancellationToken)) return Forbid();
-        var key = await db.ApplicationApiKeys.AsNoTracking().SingleOrDefaultAsync(item => item.Id == id && item.ApplicationId == applicationId, cancellationToken);
+        var key = await db.ApplicationApiKeys.AsNoTracking().NotCacheable()
+            .Include(item => item.Application)
+            .SingleOrDefaultAsync(item => item.Id == id && item.ApplicationId == applicationId, cancellationToken);
         if (key == null) return NotFound();
         return this.StackView(new ApplicationApiKeyEditViewModel
         {
-            ApplicationId = applicationId, Id = key.Id, Name = key.Name, IsEnabled = key.IsEnabled,
-            CanQueryIncidents = key.CanQueryIncidents, CanCreateIncidents = key.CanCreateIncidents,
-            CanCommentIncidents = key.CanCommentIncidents, CanReopenIncidents = key.CanReopenIncidents, CanPatchIncidentMetadata = key.CanPatchIncidentMetadata, CanMitigateIncidents = key.CanMitigateIncidents, CanResolveIncidents = key.CanResolveIncidents, CanChangeIncidentSeverity = key.CanChangeIncidentSeverity
+            PageTitle = "Edit API Key",
+            ApplicationId = applicationId,
+            ApplicationName = key.Application.Name,
+            Id = key.Id,
+            Name = key.Name,
+            IsEnabled = key.IsEnabled,
+            CreatedAtUtc = key.CreatedAtUtc,
+            LastUsedAtUtc = key.LastUsedAtUtc,
+            TotalCalls = key.TotalCalls,
+            ExpiresAtUtc = key.ExpiresAtUtc ?? DateTime.UtcNow.AddDays(ApplicationApiKeyEditViewModel.MaxExpirationDays),
+            CanQueryIncidents = key.CanQueryIncidents,
+            CanCreateIncidents = key.CanCreateIncidents,
+            CanCommentIncidents = key.CanCommentIncidents,
+            CanReopenIncidents = key.CanReopenIncidents,
+            CanPatchIncidentMetadata = key.CanPatchIncidentMetadata,
+            CanMitigateIncidents = key.CanMitigateIncidents,
+            CanResolveIncidents = key.CanResolveIncidents,
+            CanChangeIncidentSeverity = key.CanChangeIncidentSeverity
         });
     }
 
@@ -70,12 +139,46 @@ public class ApplicationApiKeysController(TemplateDbContext db, IApplicationAcce
     public async Task<IActionResult> Edit(ApplicationApiKeyEditViewModel model, CancellationToken cancellationToken)
     {
         if (!await CanManage(model.ApplicationId, cancellationToken)) return Forbid();
-        var key = await db.ApplicationApiKeys.SingleOrDefaultAsync(item => item.Id == model.Id && item.ApplicationId == model.ApplicationId, cancellationToken);
+        var key = await db.ApplicationApiKeys.NotCacheable()
+            .Include(item => item.Application)
+            .SingleOrDefaultAsync(item => item.Id == model.Id && item.ApplicationId == model.ApplicationId, cancellationToken);
         if (key == null) return NotFound();
         if (!await CanGrant(model, key, cancellationToken)) return Forbid();
-        if (!ModelState.IsValid) return this.StackView(model);
+
+        DateTime? utcExpiresAt = null;
+        if (model.ExpiresAtUtc.HasValue)
+        {
+            utcExpiresAt = model.ExpiresAtUtc.Value.Kind switch
+            {
+                DateTimeKind.Utc => model.ExpiresAtUtc.Value,
+                DateTimeKind.Local => model.ExpiresAtUtc.Value.ToUniversalTime(),
+                _ => DateTime.SpecifyKind(model.ExpiresAtUtc.Value, DateTimeKind.Utc)
+            };
+
+            if (utcExpiresAt.Value > DateTime.UtcNow.AddDays(ApplicationApiKeyEditViewModel.MaxExpirationDays).AddMinutes(5))
+            {
+                ModelState.AddModelError(nameof(model.ExpiresAtUtc),
+                    localizer["Expiration cannot be more than 100 years from now."]);
+            }
+        }
+
+        if (!ModelState.IsValid)
+        {
+            model.PageTitle = "Edit API Key";
+            model.ApplicationName = key.Application.Name;
+            model.CreatedAtUtc = key.CreatedAtUtc;
+            model.LastUsedAtUtc = key.LastUsedAtUtc;
+            model.TotalCalls = key.TotalCalls;
+            return this.StackView(model);
+        }
+
         Apply(model, key);
+        if (utcExpiresAt.HasValue)
+        {
+            key.ExpiresAtUtc = utcExpiresAt.Value;
+        }
         await db.SaveChangesAsync(cancellationToken);
+        TempData["SuccessMessage"] = "API key updated.";
         return RedirectToAction(nameof(Index), new { applicationId = model.ApplicationId });
     }
 
@@ -83,12 +186,14 @@ public class ApplicationApiKeysController(TemplateDbContext db, IApplicationAcce
     public async Task<IActionResult> Delete(Guid applicationId, Guid id, string? confirmationName, CancellationToken cancellationToken)
     {
         if (!await CanManage(applicationId, cancellationToken)) return Forbid();
-        var key = await db.ApplicationApiKeys.SingleOrDefaultAsync(item => item.Id == id && item.ApplicationId == applicationId, cancellationToken);
+        var key = await db.ApplicationApiKeys.NotCacheable()
+            .SingleOrDefaultAsync(item => item.Id == id && item.ApplicationId == applicationId, cancellationToken);
         if (key == null) return NotFound();
         if (!string.Equals(key.Name, confirmationName, StringComparison.Ordinal))
             return BadRequest(localizer["Enter the exact key name to confirm deletion."].Value);
         db.ApplicationApiKeys.Remove(key);
         await db.SaveChangesAsync(cancellationToken);
+        TempData["SuccessMessage"] = "API key revoked.";
         return RedirectToAction(nameof(Index), new { applicationId });
     }
 

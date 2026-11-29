@@ -349,15 +349,17 @@ public class IncidentReportsController(TemplateDbContext db, IIncidentDispatcher
         var parts = header.Parameter?.Split('.', 3);
         if (parts is not { Length: 3 } || !Guid.TryParse(parts[0], out var applicationId) ||
             !Guid.TryParse(parts[1], out var keyId)) return null;
+        var now = DateTime.UtcNow;
         var key = await db.ApplicationApiKeys.AsNoTracking().SingleOrDefaultAsync(item =>
-            item.Id == keyId && item.ApplicationId == applicationId && item.IsEnabled && item.Application.IsEnabled,
+            item.Id == keyId && item.ApplicationId == applicationId && item.IsEnabled && item.Application.IsEnabled &&
+            (item.ExpiresAtUtc == null || item.ExpiresAtUtc > now),
             cancellationToken);
         if (key == null || new PasswordHasher<ApplicationApiKey>().VerifyHashedPassword(key, key.SecretHash, parts[2]) == PasswordVerificationResult.Failed)
             return null;
-        var now = DateTime.UtcNow;
         // Count authenticated, valid requests, including permission denials and business failures.
         // Atomic SQL updates avoid lost increments and do not overwrite concurrent key edits.
-        var updated = await db.ApplicationApiKeys.Where(item => item.Id == key.Id && item.IsEnabled && item.Application.IsEnabled)
+        var updated = await db.ApplicationApiKeys.Where(item => item.Id == key.Id && item.IsEnabled && item.Application.IsEnabled &&
+                (item.ExpiresAtUtc == null || item.ExpiresAtUtc > now))
             .ExecuteUpdateAsync(setters => setters.SetProperty(item => item.TotalCalls, item => item.TotalCalls + 1)
                 .SetProperty(item => item.LastUsedAtUtc, item => item.LastUsedAtUtc == null || item.LastUsedAtUtc < now ? now : item.LastUsedAtUtc), cancellationToken);
         return updated == 1 ? key : null;
