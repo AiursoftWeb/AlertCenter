@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>Chiave API</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>Chiave API creata!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>Gestione delle chiavi API</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>Chiave API creata</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Chiave API revocata.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Chiave API aggiornata.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Paginazione delle chiavi API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Azioni</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Attivo</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Chiavi attive</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tutte</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>Chiavi API dell&apos;applicazione</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>Le chiamate includono richieste autenticate, comprese le operazioni rifiutate. Gli orari sono visualizzati nel tuo fuso orario locale.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Le chiamate includono richieste autenticate, comprese le operazioni rifiutate. È possibile modificare le autorizzazioni o la data di scadenza (fino a 100 anni) senza ruotare il segreto.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>Cambia gravità</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Cancella filtri</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Ordinamento colonne</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>Commenta</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>Connetti i servizi con chiavi API applicative con ambito definito</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Copiato.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Copia non riuscita. Copia manualmente il comando selezionato.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Crea</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>Crea chiave API</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Crea la tua prima chiave</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Creato</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>Creato il</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>Elimina definitivamente</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Disabilitato</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Modifica</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>Immettere il nome esatto della chiave per confermare l&apos;eliminazione.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Scaduto</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>In scadenza</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Scadenza più imminente</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filtra per stato</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>Chiavi non attive</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Chiave</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>Mitigare</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Più chiamate</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>Nome / Autorizzazioni</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Mai</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Più recenti prima</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Avanti</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Nessuna chiave API corrisponde al filtro corrente.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>Nessuna chiave API ancora. Crea una chiave per ogni integrazione con solo le autorizzazioni degli incidenti di cui ha bisogno.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>Nessuna chiave API al momento. Crea una chiave per ogni integrazione.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Nessuna scadenza impostata</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>Nessuno</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>Permessi</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Copia ora la nuova chiave API. Non potrai più visualizzarla!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Precedente</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>Consultazione</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Usati di recente</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>Riapri</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>Risolvi</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Revoca</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>Revoca chiave API dell&apos;applicazione</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>Salva questa chiave nella configurazione privata della tua applicazione o nel vault dei segreti CI.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Cerca chiavi API</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>Cerca nome o ID...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Mostrata una sola volta</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Ordina chiavi API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Stato</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Stato / Scadenza</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>Chiave di destinazione:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>Questa azione non può essere annullata. Le integrazioni che utilizzano questa chiave perderanno immediatamente l&apos;accesso.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>Questa applicazione è disabilitata. Tutte le sue chiavi API sono inattive.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>Questa chiave viene visualizzata una sola volta. Salvala nella configurazione privata dell&apos;applicazione.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Chiamate totali</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>Guida all&apos;utilizzo</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Usa</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>La tua nuova chiave API</value>
   </data>
 
 </root>

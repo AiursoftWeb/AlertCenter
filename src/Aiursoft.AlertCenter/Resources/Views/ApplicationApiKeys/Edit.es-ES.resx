@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 año</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 años</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100 años</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 días</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1 día</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 mes</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 Semana</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 año</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 años</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 años</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>Un nombre para ayudarte a identificar dónde se utiliza esta clave.</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>Permisos de API</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>Volver a las claves API</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>Cambiar la gravedad del incidente</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>Crear incidencias</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>Creado</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>Habilitada</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Caducidad</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>Fecha de caducidad</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>La fecha de caducidad no puede superar los 100 años a partir de ahora.</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>Nombre descriptivo</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>Generar clave</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>Otorga solo las operaciones que esta integración necesita. Puedes otorgar permisos que tengas para esta aplicación.</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>ID de la clave</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>Nombre de la clave</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Las claves caducan automáticamente (máximo 100 años). Puede ajustar el tiempo de caducidad más tarde sin rotar la clave.</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Último uso</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>Mitigar incidentes</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Nunca</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>Modificar los metadatos de los incidentes</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Guardar</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Guardar cambios</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>Al guardar se mantiene la misma clave. Las integraciones no necesitan actualizar sus credenciales.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Llamadas totales</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>p. ej., GitLab CI Reporter, Monitoring Webhook</value>
   </data>
 
 </root>

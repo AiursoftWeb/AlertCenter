@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1년</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10년</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100년</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30일</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>이 키가 어디에 사용되는지 식별하는 데 도움이 되는 이름입니다.</value>
+  </data>
+  <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
+    <value>인시던트 확인, 완화 및 해결을 허용합니다. 읽기 전용 액세스를 위해 선택을 해제하세요.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>생성일</value>
+  </data>
+  <data name="Edit Personal API Key" xml:space="preserve">
+    <value>개인 API 키 편집</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>만료 시간</value>
+  </data>
+  <data name="Expiration is required and cannot exceed 100 years from now." xml:space="preserve">
+    <value>만료는 필수이며, 현재 시점부터 100년을 초과할 수 없습니다.</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>표시 이름</value>
+  </data>
+  <data name="Key Details" xml:space="preserve">
+    <value>키 상세 정보</value>
+  </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>키 ID</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>마지막 사용</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>미사용</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>변경 사항 저장</value>
+  </data>
+  <data name="Saving keeps the same key. Clients do not need to update their credentials." xml:space="preserve">
+    <value>저장 시 동일한 키가 유지됩니다. 클라이언트는 자격 증명을 업데이트할 필요가 없습니다.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>총 호출 수</value>
+  </data>
+  <data name="Update the key&apos;s friendly name, incident handling scope, or expiration time without rotating the secret." xml:space="preserve">
+    <value>비밀 키를 회전하지 않고 키의 표시 이름, 사건 처리 범위, 또는 만료 시간을 업데이트합니다.</value>
+  </data>
+  <data name="e.g. On-call Laptop CLI, Triage Bot" xml:space="preserve">
+    <value>예: 온콜 노트북 CLI, 트리아지 봇</value>
+  </data>
+
+</root>

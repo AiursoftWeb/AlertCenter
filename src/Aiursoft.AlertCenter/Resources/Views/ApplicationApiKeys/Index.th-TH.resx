@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>คีย์ API</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>สร้าง API Key เรียบร้อยแล้ว!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>การจัดการ API Key</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>สร้างคีย์ API แล้ว</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API key ถูกลบแล้ว</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>อัปเดตคีย์ API แล้ว</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>การแบ่งหน้าของคีย์ API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>การดำเนินการ</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>ใช้งานอยู่</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>คีย์ที่ใช้งานอยู่</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>ทั้งหมด</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>คีย์ API ของแอปพลิเคชัน</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>การเรียกใช้รวมถึงคำขอที่ผ่านการตรวจสอบสิทธิ์ รวมถึงการดำเนินการที่ถูกปฏิเสธ เวลาแสดงตามเขตเวลาท้องถิ่นของคุณ</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>จำนวนการเรียกใช้รวมถึงคำขอที่ผ่านการยืนยันตัวตน รวมถึงการดำเนินการที่ถูกปฏิเสธ คุณสามารถปรับสิทธิ์หรือเวลาหมดอายุ (สูงสุด 100 ปี) ได้โดยไม่ต้องเปลี่ยนคีย์ลับ</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>เปลี่ยนระดับความรุนแรง</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>ล้างตัวกรอง</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>การเรียงลำดับคอลัมน์</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>แสดงความคิดเห็น</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>เชื่อมต่อบริการด้วยคีย์ API ระดับแอปพลิเคชันที่มีขอบเขต</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>คัดลอกแล้ว</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>คัดลอก</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>การคัดลอกล้มเหลว กรุณาคัดลอกคำสั่งที่เลือกด้วยตนเอง</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>สร้าง</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>สร้างคีย์ API</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>สร้างคีย์แรกของคุณ</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>สร้างแล้ว</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>สร้างเมื่อ</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>ลบถาวร</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>ปิดใช้งาน</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>แก้ไข</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>กรอกชื่อคีย์ที่ถูกต้องเพื่อยืนยันการลบ</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>หมดอายุ</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>ใกล้หมดอายุ</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>หมดอายุเร็วที่สุด</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>กรองตามสถานะ</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>คีย์ที่ไม่ได้ใช้งาน</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>คีย์</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>บรรเทา</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>การเรียกใช้มากที่สุด</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>ชื่อ / สิทธิ์</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>ไม่เคย</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>ใหม่ล่าสุดก่อน</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>ถัดไป</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>ไม่มีคีย์ API ที่ตรงกับตัวกรองปัจจุบันของคุณ</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>ยังไม่มีคีย์ API สร้างคีย์สำหรับแต่ละการเชื่อมต่อโดยมีเฉพาะสิทธิ์เหตุการณ์ที่จำเป็นเท่านั้น</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>ยังไม่มี API key สร้างคีย์สำหรับการเชื่อมต่อแต่ละรายการ</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>ไม่มีการกำหนดวันหมดอายุ</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>ไม่มี</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>สิทธิ์</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>กรุณาคัดลอก API key ใหม่ของคุณตอนนี้ คุณจะไม่เห็นมันอีกแล้ว!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>ก่อนหน้า</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>ค้นหา</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>ใช้งานล่าสุด</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>เปิดใหม่</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>แก้ไขให้เสร็จสิ้น</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>เพิกถอน</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>เพิกถอนคีย์ API ของแอปพลิเคชัน</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>บันทึกคีย์นี้ในค่ากำหนดแอปพลิเคชันส่วนตัวหรือคลังข้อมูลลับ CI ของคุณ</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>ค้นหา API keys</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>ค้นหาชื่อหรือ ID...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>แสดงเพียงครั้งเดียว</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>เรียงลำดับคีย์ API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>สถานะ</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>สถานะ / วันหมดอายุ</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>คีย์เป้าหมาย:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>การดำเนินการนี้ไม่สามารถย้อนกลับได้ การบูรณาการที่ใช้คีย์นี้จะสูญเสียการเข้าถึงทันที</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>แอปพลิเคชันนี้ถูกปิดใช้งาน คีย์ API ทั้งหมดของแอปพลิเคชันนี้ไม่สามารถใช้งานได้</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>คีย์นี้จะแสดงเพียงครั้งเดียว โปรดบันทึกไว้ในการกำหนดค่าส่วนตัวของแอปพลิเคชัน</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>จำนวนการเรียกทั้งหมด</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>คู่มือการใช้งาน</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>ใช้</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>API Key ใหม่ของคุณ</value>
   </data>
 
 </root>

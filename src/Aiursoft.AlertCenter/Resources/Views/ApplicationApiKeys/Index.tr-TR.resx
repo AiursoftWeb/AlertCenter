@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>API Anahtarı</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>API Anahtarı Oluşturuldu!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>API Anahtarı Yönetimi</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>API anahtarı oluşturuldu</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API anahtarı iptal edildi.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API anahtarı güncellendi.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API anahtarları sayfalama</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>İşlemler</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktif Anahtarlar</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tümü</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>Uygulama API Anahtarları</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>Çağrılar, reddedilen işlemler dahil olmak üzere kimlik doğrulanmış istekleri içerir. Saatler, yerel saat diliminize göre gösterilir.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Çağrılar, reddedilen işlemler dahil olmak üzere kimliği doğrulanmış istekleri içerir. Sırrı döndürmeden izinleri veya son kullanma süresini (100 yıla kadar) ayarlayabilirsiniz.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>Önem düzeyini değiştir</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Filtreleri Temizle</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sütun Sıralama</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>Yorum yap</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>Kapsamlı uygulama API anahtarlarıyla servisleri bağlayın</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Kopyalandı.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Kopyalama başarısız. Seçili komutu manuel olarak kopyalayın.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Oluştur</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>API Anahtarı Oluştur</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>İlk Anahtarınızı Oluşturun</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Oluşturuldu</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>Oluşturulma tarihi</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>Kalıcı olarak sil</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Devre Dışı</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Düzenle</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>Silme işlemini onaylamak için anahtar adını eksiksiz olarak girin.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Süresi Dolmuş</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Yakında Süresi Dolacak</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>En Yakın Süresi Dolan</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Duruma göre filtrele</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>Pasif Anahtarlar</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Key</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>Azalt</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>En Çok Çağrı</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>Ad / İzinler</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Hiçbir Zaman</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>En Yeniler Önce</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Mevcut filtrenizle eşleşen API anahtarı yok.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>Henüz API anahtarı yok. Her entegrasyon için yalnızca ihtiyacı olan olay izinlerine sahip bir anahtar oluşturun.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>Henüz API anahtarı yok. Her entegrasyon için bir anahtar oluşturun.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Son Kullanma Tarihi Belirtilmedi</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>Yok</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>İzinler</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Lütfen yeni API anahtarınızı şimdi kopyalayın. Bir daha göremeyeceksiniz!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>Sorgu</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Son Kullanılan</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>Yeniden Aç</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>Çöz</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>İptal Et</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>Uygulama API Anahtarını Geri Al</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>Bu anahtarı özel uygulama yapılandırmanıza veya CI sırlar kasenize kaydedin.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>API anahtarlarını ara</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>Ad veya Kimlik ara...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Bir Kez Gösterildi</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>API anahtarlarını sırala</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Durum</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Durum / Son Kullanma</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>Hedef anahtar:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>Bu işlem geri alınamaz. Bu anahtarı kullanan entegrasyonlar derhal erişimlerini kaybedecektir.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>Bu uygulama devre dışı. Tüm API anahtarları etkin değil.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>Bu anahtar yalnızca bir kez görüntülenir. Özel uygulama yapılandırmanızda saklayın.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Toplam Çağrı</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>Kullanım Kılavuzu</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Kullan</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Yeni API Anahtarınız</value>
   </data>
 
 </root>

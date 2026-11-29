@@ -18,23 +18,110 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>คีย์ API ส่วนตัวจะไม่มีสิทธิ์เข้าถึงมากกว่าที่บัญชีของคุณมีอยู่ ส่งคีย์นี้โดยใช้ Authorization: Bearer คุณสามารถปรับขอบเขตหรือเวลาหมดอายุของคีย์ใดก็ได้ (สูงสุด 100 ปี) โดยไม่ต้องเปลี่ยนรหัสลับ</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>คีย์ API ถูกระงับแล้ว</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>อัปเดตคีย์ API แล้ว</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>การนำทางหน้าสำหรับคีย์ API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>การดำเนินการ</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>ใช้งานอยู่</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>คีย์ที่ใช้งานอยู่</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>ทั้งหมด</value>
   </data>
   <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
     <value>อนุญาตให้ยืนยัน รับมือ และแก้ไขปัญหาเหตุการณ์ หากไม่ทำเครื่องหมาย ให้สิทธิ์เข้าถึงแบบอ่านอย่างเดียว</value>
   </data>
+  <data name="Automate incident triage with personal API keys" xml:space="preserve">
+    <value>อัตโนมัติในการจัดลำดับความสำคัญของเหตุการณ์ด้วยคีย์ API ส่วนตัว</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>ล้างตัวกรอง</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>เรียงลำดับคอลัมน์</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>สร้างคีย์ใหม่</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>สร้างคีย์แรกของคุณ</value>
+  </data>
+  <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
+    <value>สร้างคีย์ API ส่วนตัวเพื่อเข้าถึงเหตุการณ์ผ่าน AlertCenter CLI หรือ HTTP API โดยใช้สิทธิ์ปัจจุบันของคุณ</value>
+  </data>
   <data name="Create personal API key" xml:space="preserve">
     <value>สร้างคีย์ API ส่วนตัว</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>สร้างเมื่อ</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>แก้ไข</value>
   </data>
   <data name="Expired" xml:space="preserve">
     <value>หมดอายุ</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>คีย์ที่หมดอายุ</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>หมดอายุ</value>
   </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>ใกล้หมดอายุ</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>ใกล้หมดอายุก่อน</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>กรองตามสถานะ</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>จัดการเหตุการณ์</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>ใช้งานล่าสุด</value>
+  </data>
+  <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
+    <value>จัดการข้อมูลรับรองประจำตัวสำหรับ AlertCenter CLI และ HTTP API โดยใช้สิทธิ์บัญชีของคุณ</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>จำนวนการเรียกใช้มากที่สุด</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>ชื่อ</value>
+  </data>
+  <data name="Name / Scope" xml:space="preserve">
+    <value>ชื่อ / ขอบเขต</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>ไม่เคย</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>ใหม่ล่าสุดก่อน</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>ถัดไป</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>ไม่มีคีย์ API ที่ตรงกับตัวกรองปัจจุบันของคุณ</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>สิทธิ์</value>
@@ -42,17 +129,47 @@
   <data name="Personal API Keys" xml:space="preserve">
     <value>คีย์ API ส่วนตัว</value>
   </data>
+  <data name="Previous" xml:space="preserve">
+    <value>ก่อนหน้า</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>อ่านเท่านั้น</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>ใช้ล่าสุด</value>
+  </data>
   <data name="Revoke" xml:space="preserve">
     <value>เพิกถอน</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>ค้นหา API keys</value>
+  </data>
+  <data name="Search name or scope..." xml:space="preserve">
+    <value>ค้นหาชื่อหรือขอบเขต...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>เรียงลำดับคีย์ API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>สถานะ / หมดอายุ</value>
+  </data>
   <data name="This key is displayed only once. Save it securely now." xml:space="preserve">
     <value>คีย์นี้แสดงเพียงครั้งเดียวเท่านั้น โปรดบันทึกไว้ในที่ที่ปลอดภัยทันที</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>จำนวนการเรียกทั้งหมด</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>ใช้</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
     <value>ใช้คีย์ส่วนตัวกับ AlertCenter CLI เพื่อเข้าถึงเหตุการณ์ในแอปพลิเคชันของคุณ คีย์นี้จะให้สิทธิ์เข้าถึงไม่เกินกว่าบัญชีของคุณมี</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>มีอายุ (วัน)</value>
+  </data>
+  <data name="Your Personal API Keys" xml:space="preserve">
+    <value>คีย์ API ส่วนตัวของคุณ</value>
   </data>
 
 </root>

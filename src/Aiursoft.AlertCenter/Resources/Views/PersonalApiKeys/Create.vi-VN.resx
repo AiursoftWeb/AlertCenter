@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="1 Day" xml:space="preserve">
+    <value>1 Ngày</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 Tháng</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 Tuần</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 Năm</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 Năm</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 Năm</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>Tên để giúp bạn xác định nơi khóa này được sử dụng.</value>
+  </data>
+  <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
+    <value>Cho phép xác nhận, giảm thiểu và giải quyết sự cố. Để không chọn để có quyền truy cập chỉ đọc.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Create Personal API Key" xml:space="preserve">
+    <value>Tạo khóa API cá nhân</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Thời hạn</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>Tên thân thiện</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>Tạo khóa</value>
+  </data>
+  <data name="Generate a personal credential for the AlertCenter CLI or HTTP API using your account permissions." xml:space="preserve">
+    <value>Tạo thông tin xác thực cá nhân cho AlertCenter CLI hoặc HTTP API bằng quyền tài khoản của bạn.</value>
+  </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Khóa sẽ hết hạn tự động (tối đa 100 năm). Bạn có thể điều chỉnh thời gian hết hạn sau mà không cần xoay khóa.</value>
+  </data>
+  <data name="New Key Details" xml:space="preserve">
+    <value>Chi tiết khóa mới</value>
+  </data>
+  <data name="e.g. On-call Laptop CLI, Triage Bot" xml:space="preserve">
+    <value>vd. CLI Laptop trực ca, Bot Phân loại</value>
+  </data>
+
+</root>

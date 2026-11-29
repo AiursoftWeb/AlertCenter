@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 jaar</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 jaar</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100 jaar</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 dagen</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1 dag</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 maand</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 Week</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 jaar</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 jaar</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 jaar</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>Een naam om u te helpen te identificeren waar deze sleutel wordt gebruikt.</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>API-rechten</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>Terug naar API-sleutels</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuleren</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>Incidenterniveau wijzigen</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>Incidenten aanmaken</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>Aangemaakt</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>Ingeschakeld</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Verloopdatum</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>Verlooptijd</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>Vervaldatum kan niet meer dan 100 jaar in de toekomst liggen.</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>Vriendelijke naam</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>Sleutel genereren</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>Ken alleen de bewerkingen toe die deze integratie nodig heeft. Je kunt machtigingen toekennen waarover je voor deze toepassing beschikt.</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>Sleutel-ID</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>Sleutelnaam</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Sleutels verlopen automatisch (maximaal 100 jaar). U kunt de vervaldatum later aanpassen zonder de sleutel te roteren.</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Laatst gebruikt</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>Incidenten mitigeren</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Nooit</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>Patch incident metadata</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Opslaan</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Wijzigingen opslaan</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>Bij het opslaan blijft dezelfde sleutel behouden. Integraties hoeven hun inloggegevens niet bij te werken.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Totaal aantal aanroepen</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>bijv. GitLab CI Reporter, Monitoring Webhook</value>
   </data>
 
 </root>

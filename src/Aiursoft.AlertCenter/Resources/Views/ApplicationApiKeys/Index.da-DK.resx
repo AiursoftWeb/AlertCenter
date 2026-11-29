@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>API-nøgle</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>API-nøgle oprettet!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>Administration af API-nøgler</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>API-nøgle oprettet</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-nøgle ophævet.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API-nøgle opdateret.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API-nøgler paginering</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Handlinger</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktive nøgler</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Alle</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>Applikationens API-nøgler</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>Kald inkluderer godkendte anmodninger, herunder afviste handlinger. Tidspunkterne vises i din lokale tidszone.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Kalder omfatter autentificerede anmodninger, herunder afviste operationer. Du kan justere rettigheder eller udløbstid (op til 100 år) uden at rotere hemmeligheden.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>Skift alvorlighedsgrad</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Ryd filtre</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Kolonne-sortering</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>Kommentar</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>Forbind tjenester med API-nøgler med begrænset adgang</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Kopieret.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiér</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Kopiering mislykkedes. Kopier den valgte kommando manuelt.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Opret</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>Opret API-nøgle</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Opret din første nøgle</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Oprettet</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>Oprettet den</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>Slet permanent</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Deaktiveret</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Rediger</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>Indtast det nøjagtige nøglenavn for at bekræfte sletningen.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Udløbet</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Udløber snart</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Udløber først</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filtrér efter status</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>Inaktive nøgler</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Nøgle</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>Afhjælp</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Flest opkald</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>Navn / Tilladelser</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Aldrig</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Nyeste først</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Næste</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Ingen API-nøgler matcher dit nuværende filter.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>Ingen API-nøgler endnu. Opret en nøgle for hver integration med kun de hændelsesrettigheder, den har brug for.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>Ingen API-nøgler endnu. Opret en nøgle for hver integration.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Ingen udløb angivet</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>Ingen</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>Tilladelser</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Kopiér din nye API-nøgle nu. Du kan ikke se den igen!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Forrige</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>Søg</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Senest brugt</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>Genåbn</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>Løs</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Opræv</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>Opråb applikation API-nøgle</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>Gem denne nøgle i din private applikationskonfiguration eller CI-secrets-vault.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Søg API-nøgler</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>Søg på navn eller ID...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Vist én gang</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sortér API-nøgler</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Status / Udløber</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>Målnøgle:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>Denne handling kan ikke fortrydes. Integrationer, der bruger denne nøgle, mister straks adgangen.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>Denne applikation er deaktiveret. Alle dens API-nøgler er inaktive.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>Denne nøgle vises kun én gang. Gem den i din private applikationskonfiguration.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Samlede opkald</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>Brugsanvisning</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Brug</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Din nye API-nøgle</value>
   </data>
 
 </root>

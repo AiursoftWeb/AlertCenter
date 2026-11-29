@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 år</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 år</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100 år</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 dagar</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1 dag</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 månad</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 vecka</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 år</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 år</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 år</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>Ett namn för att hjälpa dig att identifiera var denna nyckel används.</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>API-behörigheter</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>Tillbaka till API-nycklar</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Avbryt</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>Ändra incidentens allvarlighetsgrad</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>Skapa incidenter</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>Skapad</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>Aktiverad</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Utgång</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>Utgångstid</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>Utgångstid får inte överskrida 100 år från nu.</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>Vänligt namn</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>Generera nyckel</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>Ge endast den här integrationen de behörigheter den behöver. Du kan ge den behörigheter som du själv har för det här programmet.</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>Nyckel-ID</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>Namn på nyckel</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Nycklar går automatiskt ut (maximalt 100 år). Du kan justera utgångstiden senare utan att rotera nyckeln.</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Senast använd</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>Mildra incidenter</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Aldrig</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>Uppdatera incident-metadata</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Spara</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Spara ändringar</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>Sparandet behåller samma nyckel. Integrationer behöver inte uppdatera sina legitimationsuppgifter.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Totalt antal anrop</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>t.ex. GitLab CI Reporter, Monitoring Webhook</value>
   </data>
 
 </root>

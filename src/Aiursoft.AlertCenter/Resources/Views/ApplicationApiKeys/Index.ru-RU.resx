@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>Ключ API</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>Ключ API создан!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>Управление ключами API</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>Ключ API создан</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-ключ отозван.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Ключ API обновлён.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Постраничная навигация по API-ключам</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Действия</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Активные</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Активные ключи</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Все</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>Ключи API приложения</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>В число вызовов входят аутентифицированные запросы, в том числе отклонённые операции. Время указано в вашем местном часовом поясе.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>В число вызовов входят аутентифицированные запросы, включая отклонённые операции. Вы можете изменить разрешения или срок действия (до 100 лет) без ротации секрета.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>Изменение серьёзности</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Сбросить фильтры</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Сортировка столбцов</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>Комментировать</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>Подключайте сервисы с использованием ограниченных API-ключей приложения</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Скопировано.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Копирование не удалось. Скопируйте выбранную команду вручную.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Создать</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>Создать ключ API</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Создайте свой первый ключ</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Создано</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>Дата создания</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>Удалить без возможности восстановления</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Отключен</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Изменить</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>Введите точное имя ключа для подтверждения удаления.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Истёкшие</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Истекают скоро</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Скоро истекает</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Фильтр по статусу</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>Неактивные ключи</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Ключ</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>Митигировать</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Больше всего вызовов</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>Имя / Разрешения</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Никогда</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Сначала новые</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Нет ключей API, соответствующих вашему текущему фильтру.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>Пока нет API-ключей. Создайте ключ для каждой интеграции, предоставив только необходимые разрешения для инцидентов.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>API-ключей пока нет. Создайте ключ для каждой интеграции.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Срок действия не установлен</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>Нет</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>Разрешения</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Скопируйте ваш новый ключ API сейчас. Вы не сможете увидеть его снова!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Предыдущая</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>Запрос</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Недавно использованные</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>Переоткрытие</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>Решить</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Отозвать</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>Отозвать ключ API приложения</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>Сохраните этот ключ в вашем частном конфигурационном файле приложения или в хранилище секретов CI.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Поиск API-ключей</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>Поиск по имени или ID...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Отображается один раз</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Сортировка API-ключей</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Статус</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Статус / Срок действия</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>Целевой ключ:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>Это действие нельзя отменить. Интеграции, использующие этот ключ, немедленно потеряют доступ.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>Это приложение отключено. Все его ключи API неактивны.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>Этот ключ отображается только один раз. Сохраните его в своей личной конфигурации приложения.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Всего вызовов</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>Руководство по использованию</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Использовать</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Ваш новый API-ключ</value>
   </data>
 
 </root>

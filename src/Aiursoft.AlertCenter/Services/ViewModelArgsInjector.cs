@@ -113,6 +113,13 @@ public class ViewModelArgsInjector(
     
         _ = localizer["Severity policy"];
         _ = localizer["Bind Phone Number"];
+        _ = localizer["API Key Usage"];
+        _ = localizer["Create API Key"];
+        _ = localizer["Create Personal API Key"];
+        _ = localizer["Edit API Key"];
+        _ = localizer["Edit Personal API Key"];
+        _ = localizer["Personal API Key Usage"];
+        _ = localizer["Revoke Personal API Key"];
     }
 
     public void InjectSimple(

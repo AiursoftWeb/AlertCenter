@@ -24,6 +24,9 @@
   <data name="API Key Management" xml:space="preserve">
     <value>APIキー管理</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>APIキーの使用状況</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>APIキー</value>
   </data>
@@ -81,8 +84,14 @@
   <data name="Console Overview" xml:space="preserve">
     <value>コンソールの概要</value>
   </data>
+  <data name="Create API Key" xml:space="preserve">
+    <value>APIキーの作成</value>
+  </data>
   <data name="Create Incident" xml:space="preserve">
     <value>インシデント作成</value>
+  </data>
+  <data name="Create Personal API Key" xml:space="preserve">
+    <value>個人用APIキーを作成</value>
   </data>
   <data name="Create Role" xml:space="preserve">
     <value>ロールの作成</value>
@@ -104,6 +113,12 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>ディレクトリ</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>APIキーの編集</value>
+  </data>
+  <data name="Edit Personal API Key" xml:space="preserve">
+    <value>個人用APIキーを編集</value>
   </data>
   <data name="Edit Role" xml:space="preserve">
     <value>ロールを編集</value>
@@ -189,6 +204,9 @@
   <data name="Personal" xml:space="preserve">
     <value>個人</value>
   </data>
+  <data name="Personal API Key Usage" xml:space="preserve">
+    <value>個人用APIキーの使用状況</value>
+  </data>
   <data name="Personal API Keys" xml:space="preserve">
     <value>パーソナルAPIキー</value>
   </data>
@@ -209,6 +227,9 @@
   </data>
   <data name="Rename application" xml:space="preserve">
     <value>アプリケーション名を変更</value>
+  </data>
+  <data name="Revoke Personal API Key" xml:space="preserve">
+    <value>個人APIキーの失効</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>ロール詳細</value>

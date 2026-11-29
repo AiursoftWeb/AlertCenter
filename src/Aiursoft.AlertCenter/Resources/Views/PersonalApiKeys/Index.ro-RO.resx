@@ -18,23 +18,110 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>O cheie API personală nu acordă niciodată mai mult acces decât deține contul dvs. Trimiteți-o folosind Authorization: Bearer. Puteți ajusta domeniul sau timpul de expirare (până la 100 de ani) al oricărei chei fără a modifica secretul.</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Cheia API a fost revocată.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Cheia API a fost actualizată.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Paginare chei API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>Acțiuni</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Activă</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Chei active</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Toate</value>
   </data>
   <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
     <value>Permite recunoașterea, atenuarea și rezolvarea incidentelor. Lăsați neselectat pentru acces doar în citire.</value>
   </data>
+  <data name="Automate incident triage with personal API keys" xml:space="preserve">
+    <value>Automatizați triajul incidentelor cu chei API personale</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Șterge filtrele</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sortare pe coloană</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Creează cheie nouă</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Creați prima cheie</value>
+  </data>
+  <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
+    <value>Creați o cheie API personală pentru a accesa incidente prin CLI-ul AlertCenter sau API-ul HTTP, utilizând permisiunile dvs. actuale.</value>
+  </data>
   <data name="Create personal API key" xml:space="preserve">
     <value>Creați cheie personală API</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Creat</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Modificare</value>
   </data>
   <data name="Expired" xml:space="preserve">
     <value>Expirat</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Chei expirate</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>Expiră</value>
   </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Expiră curând</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Expire cel mai curând</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filtrează după stare</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>Gestione incidente</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Ultima utilizare</value>
+  </data>
+  <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
+    <value>Gestiona acreditările personale pentru CLI-ul și API-ul HTTP al AlertCenter folosind permisiunile contului tău.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Cele mai multe apeluri</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Nume</value>
+  </data>
+  <data name="Name / Scope" xml:space="preserve">
+    <value>Nume / Domeniu</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Niciodată</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Cele mai noi</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Următorul</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Nicio cheie API nu corespunde filtrului dumneavoastră actual.</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>Permisiuni</value>
@@ -42,17 +129,47 @@
   <data name="Personal API Keys" xml:space="preserve">
     <value>Chei API personale</value>
   </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>Doar citire</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Folosit recent</value>
+  </data>
   <data name="Revoke" xml:space="preserve">
     <value>Revocare</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Căutați chei API</value>
+  </data>
+  <data name="Search name or scope..." xml:space="preserve">
+    <value>Caută nume sau domeniu...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sortare chei API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Stare / Expiră</value>
+  </data>
   <data name="This key is displayed only once. Save it securely now." xml:space="preserve">
     <value>Această cheie este afișată o singură dată. Salvați-o în mod sigur acum.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Total apeluri</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Folosiți</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
     <value>Folosiți o cheie personală cu CLI-ul AlertCenter pentru a accesa incidentele din aplicațiile dvs. Cheia nu acordă niciodată mai mult acces decât cel pe care îl are contul dvs.</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>Valabil pentru (zile)</value>
+  </data>
+  <data name="Your Personal API Keys" xml:space="preserve">
+    <value>Cheile dvs. personale API</value>
   </data>
 
 </root>

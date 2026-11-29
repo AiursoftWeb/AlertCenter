@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>API 金鑰</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>API 金鑰已建立！</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>API 金鑰管理</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>已建立 API 金鑰</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API 金鑰已撤銷。</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API 金鑰已更新。</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API 金鑰分頁</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>操作</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>啟用中</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>活躍金鑰</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>全部</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>應用程式 API 金鑰</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>呼叫包括已驗證的請求，包括被拒絕的操作。時間以您所在的時區顯示。</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>呼叫包括已驗證的請求，包括被拒絕的操作。您可以調整權限或到期時間（最長 100 年），而無需重新生成密鑰。</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>更改嚴重程度</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>清除篩選</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>欄位排序</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>留言</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>使用範圍限定的應用程式 API 金鑰連接服務</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>已複製。</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>複製失敗。請手動複製選取的指令。</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>建立</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>建立 API 金鑰</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>建立你嘅第一個金鑰</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>已建立</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>建立於</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>永久刪除</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已停用</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>編輯</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>請輸入完全相同的金鑰名稱以確認刪除。</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>已過期</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>即將過期</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>最快到期</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>按狀態篩選</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>非活躍金鑰</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>金鑰</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>緩解</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>最多呼叫</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>名稱 / 權限</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>從未</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>最新優先</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一頁</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>冇 API 金鑰符合你而家嘅篩選條件。</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>目前尚未建立任何 API 金鑰。請為每個整合建立金鑰，並只授予其所需的事件權限。</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>目前尚未有 API 金鑰。請為每個整合建立一個金鑰。</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>未設定到期時間</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>無</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>權限</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>請立即複製你的新 API 金鑰。你將無法再看到它！</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>上一頁</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>查詢</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>最近使用</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>重新開啟</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>解決</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>撤銷</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>撤銷應用程式 API 金鑰</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>請將此金鑰儲存於您的私有應用程式設定或 CI 機密儲存庫中。</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>搜尋 API 金鑰</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>搜尋名稱或 ID...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>僅顯示一次</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>排序 API 金鑰</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>狀態</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>狀態 / 過期</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>目標金鑰：</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>此操作無法撤銷。使用此金鑰的整合將立即失去存取權限。</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>此應用程式已停用。其所有 API 金鑰均處於非活動狀態。</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>此金鑰只會顯示一次。請將其儲存於您的私人應用程式設定中。</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>總調用次數</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>使用指南</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>你的新 API 金鑰</value>
   </data>
 
 </root>

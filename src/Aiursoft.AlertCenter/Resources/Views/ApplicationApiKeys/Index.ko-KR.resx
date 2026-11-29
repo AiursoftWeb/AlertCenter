@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>API 키</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>API 키가 생성되었습니다!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>API 키 관리</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>API 키가 생성되었습니다</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API 키가 폐기되었습니다.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API 키가 업데이트되었습니다.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API 키 페이지네이션</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>작업</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>활성</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>활성 키</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>모두</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>애플리케이션 API 키</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>호출 수에는 거부된 작업을 포함한 인증된 요청이 포함됩니다. 시간은 현지 시간대로 표시됩니다.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>호출에는 거부된 작업을 포함한 인증된 요청이 포함됩니다. 시크릿을 회전하지 않고도 권한 또는 만료 시간(최대 100년)을 조정할 수 있습니다.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>심각도 변경</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>필터 지우기</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>열 정렬</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>댓글</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>범위 지정 애플리케이션 API 키로 서비스 연결</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>복사됨.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>복사 실패. 선택된 명령을 수동으로 복사하세요.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>생성</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>API 키 만들기</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>첫 번째 키 만들기</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>생성됨</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>생성일</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>영구 삭제</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>비활성</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>편집</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>삭제를 확인하려면 키 이름을 정확히 입력하세요.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>만료됨</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>곧 만료 예정</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>만료 임박순</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>상태별로 필터링</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>비활성 키</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>키</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>완화</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>최다 호출</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>이름 / 권한</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>사용 기록 없음</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>최신순</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>현재 필터와 일치하는 API 키가 없습니다.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>아직 API 키가 없습니다. 각 통합에 필요한 인시던트 권한만 포함하여 키를 생성하세요.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>아직 API 키가 없습니다. 각 통합에 대해 키를 생성하세요.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>만료일 미설정</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>없음</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>권한</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>새 API 키를 지금 복사하세요. 다시 볼 수 없습니다!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>이전</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>조회</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>최근 사용</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>다시 열기</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>해결</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>애플리케이션 API 키 폐기</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>이 키를 비공개 애플리케이션 설정이나 CI 시크릿 저장소에 저장하세요.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>API 키 검색</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>이름 또는 ID 검색...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>1회만 표시</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>API 키 정렬</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>상태</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>상태 / 만료</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>대상 키:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>이 작업은 되돌릴 수 없습니다. 이 키를 사용하는 통합은 즉시 액세스를 잃습니다.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>이 애플리케이션은 비활성화되어 있습니다. 모든 API 키가 비활성 상태입니다.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>이 키는 한 번만 표시됩니다. 애플리케이션의 비공개 설정에 저장하세요.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>총 호출 수</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>사용 가이드</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>사용</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>새로운 API 키</value>
   </data>
 
 </root>

@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>مفتاح واجهة برمجة التطبيقات</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>تم إنشاء مفتاح API!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>إدارة مفاتيح API</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>تم إنشاء مفتاح واجهة برمجة التطبيقات</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>تم إلغاء مفتاح API.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>تم تحديث مفتاح API.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>ترقيم صفحات مفاتيح API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>إجراءات</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>المفاتيح النشطة</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>الكل</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>مفاتيح API للتطبيق</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>تشمل المكالمات الطلبات الموثَّقة، بما فيها العمليات المرفوضة. تُعرض الأوقات حسب منطقتك الزمنية المحلية.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>تشمل الاستدعاءات الطلبات المصادقة، بما في ذلك العمليات المرفوضة. يمكنك تعديل الصلاحيات أو وقت انتهاء الصلاحية (حتى 100 سنة) دون تدوير السر.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>تغيير مستوى الخطورة</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>مسح عوامل التصفية</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>ترتيب العمود</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>التعليق</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>اربط الخدمات بمفاتيح API محدّدة النطاق للتطبيق</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>تم النسخ.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>فشل النسخ. انسخ الأمر المحدد يدويًا.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>إنشاء</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>إنشاء مفتاح API</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>أنشئ مفتاحك الأول</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>تم الإنشاء</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>تاريخ الإنشاء:</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>حذف نهائي</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>معطّل</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>تعديل</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>أدخل اسم المفتاح تمامًا كما هو لتأكيد الحذف.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>منتهية الصلاحية</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>قريب الانتهاء</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>تنتهي صلاحيتها قريباً</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>تصفية حسب الحالة</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>المفاتيح غير النشطة</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>مفتاح</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>التخفيف من الحوادث</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>أعلى عدد من المكالمات</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>الاسم / الأذونات</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>أبدًا</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>الأحدث أولاً</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>لا تطابق أي مفاتيح API مرشحك الحالي.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>لا توجد مفاتيح API بعد. أنشئ مفتاحًا لكل تكامل مع صلاحيات الأحداث التي يحتاجها فقط.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>لا توجد مفاتيح API بعد. أنشئ مفتاحًا لكل تكامل.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>لم يتم تحديد تاريخ انتهاء</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>لا شيء</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>الصلاحيات</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>يرجى نسخ مفتاح API الجديد الآن. لن تتمكن من رؤيته مرة أخرى!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>استعلام</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>المستخدمة مؤخراً</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>إعادة الفتح</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>حُل</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>إلغاء مفتاح API للتطبيق</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>احفظ هذا المفتاح في إعدادات التطبيق الخاصة بك أو في مخزن أسرار CI.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>البحث في مفاتيح API</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>ابحث بالاسم أو المعرّف...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>يُعرض مرة واحدة</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>فرز مفاتيح API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>الحالة</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>الحالة / تاريخ الانتهاء</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>المفتاح المستهدف:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>لا يمكن التراجع عن هذا الإجراء. ستفقد التكاملات التي تستخدم هذا المفتاح الوصول فورًا.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>هذا التطبيق معطّل. جميع مفاتيح واجهة برمجياته (API) غير نشطة.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>يتم عرض هذا المفتاح مرة واحدة فقط. احفظه في إعدادات التطبيق الخاصة بك.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>إجمالي المكالمات</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>دليل الاستخدام</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>استخدام</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>مفتاح API الجديد الخاص بك</value>
   </data>
 
 </root>
