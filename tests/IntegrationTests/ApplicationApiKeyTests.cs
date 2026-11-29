@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
@@ -223,7 +224,7 @@ public partial class IncidentPagesTests
             ["Id"] = keyId.ToString(),
             ["Name"] = "Integration key",
             ["IsEnabled"] = "true",
-            ["ExpiresAtUtc"] = DateTime.UtcNow.AddDays(36510).ToString("yyyy-MM-ddTHH:mm:ss")
+            ["ExpiresAtUtc"] = DateTime.UtcNow.AddDays(36510).ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
         }, editUrl);
         Assert.AreEqual(HttpStatusCode.OK, tooLongEdit.StatusCode);
         Assert.Contains("100 years", await tooLongEdit.Content.ReadAsStringAsync());
@@ -243,7 +244,7 @@ public partial class IncidentPagesTests
             ["Name"] = "Integration key",
             ["IsEnabled"] = "true",
             ["CanCreateIncidents"] = "true",
-            ["ExpiresAtUtc"] = DateTime.UtcNow.AddMinutes(-5).ToString("yyyy-MM-ddTHH:mm:ss")
+            ["ExpiresAtUtc"] = DateTime.UtcNow.AddMinutes(-5).ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
         }, editUrl);
         Assert.AreEqual(HttpStatusCode.Redirect, expireEdit.StatusCode);
         Assert.AreEqual(HttpStatusCode.Unauthorized, (await Report(key, Guid.NewGuid())).StatusCode);
@@ -256,7 +257,7 @@ public partial class IncidentPagesTests
             ["Name"] = "Integration key",
             ["IsEnabled"] = "true",
             ["CanCreateIncidents"] = "true",
-            ["ExpiresAtUtc"] = DateTime.UtcNow.AddDays(36500).ToString("yyyy-MM-ddTHH:mm:ss")
+            ["ExpiresAtUtc"] = DateTime.UtcNow.AddDays(36500).ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
         }, editUrl);
         Assert.AreEqual(HttpStatusCode.Redirect, extendEdit.StatusCode);
         Assert.AreEqual(HttpStatusCode.Created, (await Report(key, Guid.NewGuid())).StatusCode);

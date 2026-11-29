@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
@@ -230,7 +231,7 @@ public sealed class PersonalApiKeyTests : TestBase
         {
             ["Name"] = "Century CLI",
             ["CanHandleIncidents"] = "true",
-            ["ExpiresAtUtc"] = DateTime.UtcNow.AddDays(36510).ToString("yyyy-MM-ddTHH:mm:ss")
+            ["ExpiresAtUtc"] = DateTime.UtcNow.AddDays(36510).ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
         }, editPath);
         Assert.AreEqual(HttpStatusCode.OK, editTooLong.StatusCode);
         Assert.Contains("100 years", await editTooLong.Content.ReadAsStringAsync());
@@ -241,7 +242,7 @@ public sealed class PersonalApiKeyTests : TestBase
         {
             ["Name"] = "Renamed CLI",
             ["CanHandleIncidents"] = "true",
-            ["ExpiresAtUtc"] = newExpiry.ToString("yyyy-MM-ddTHH:mm:ss")
+            ["ExpiresAtUtc"] = newExpiry.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
         }, editPath);
         Assert.AreEqual(HttpStatusCode.Found, editOk.StatusCode);
 
