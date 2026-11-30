@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 vuosi</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 vuotta</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100 vuotta</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 päivää</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1 päivä</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 kuukausi</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 viikko</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 vuosi</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 vuotta</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 vuotta</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>Nimi, joka auttaa sinua tunnistamaan, missä tätä avainta käytetään.</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>API-käyttöoikeudet</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>Takaisin API-avaimiin</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Peruuta</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>Muuta häiriön vakavuutta</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>Luo häiriöitä</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>Luotu</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>Käytössä</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Vanhenee</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>Vanhentumisaika</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>Vanhenevaan ajankohtaan ei voi asettaa aikaa, joka ylittää 100 vuotta nykyhetkestä.</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>Ystävällinen nimi</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>Luo avain</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>Myönnä vain tämän integraation tarvitsemat toiminnot. Voit myöntää sille tässä sovelluksessa ne käyttöoikeudet, jotka sinulla itselläsi on.</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>Avain-ID</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>Avaimen nimi</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Avaimet vanhenevat automaattisesti (enintään 100 vuotta). Voit myöhemmin säätää vanhenemisaikaa ilman, että avainta on pyöritettävä.</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Viimeksi käytetty</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>Lievennä poikkeamia</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ei koskaan</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>Päivitä häiriön metatietoja</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Tallenna</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Tallenna muutokset</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>Tallennus säilyttää saman avaimen. Integraatioiden ei tarvitse päivittää tunnuksiaan.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Yhteensä kutsuja</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>esim. GitLab CI Reporter, Monitoring Webhook</value>
   </data>
 
 </root>

@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>Ключ API</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>API-ключ створено!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>Керування ключами API</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>Ключ API створено</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-ключ відкликано.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API-ключ оновлено.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Пагінація API-ключів</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Дії</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Активні</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Активні ключі</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Усі</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>Ключі API застосунку</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>До викликів належать автентифіковані запити, зокрема відхилені операції. Час указано відповідно до вашого місцевого часового поясу.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Виклики включають автентифіковані запити, зокрема відхилені операції. Ви можете змінити дозволи або час дії (до 100 років) без заміни секретного ключа.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>Змінити важливість</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Очистити фільтри</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Сортування за стовпцем</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>Коментувати</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>Підключайте сервіси за допомогою API-ключів застосунку з обмеженими правами</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Скопійовано.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Копіювати</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Не вдалося скопіювати. Скопіюйте вибрану команду вручну.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Створити</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>Створити API-ключ</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Створіть свій перший ключ</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Створено</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>Створено</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>Видалити назавжди</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Редагувати</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>Введіть точну назву ключа для підтвердження видалення.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Протерміновано</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Скоро закінчаться</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Найближче до завершення</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Фільтр за статусом</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>Неактивні ключі</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Ключ</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>Мітигувати</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Найбільше викликів</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>Назва / Дозволи</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ніколи</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Спершу нові</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Далі</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Жоден API-ключ не відповідає вашому поточному фільтру.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>API-ключів ще немає. Створіть ключ для кожної інтеграції лише з необхідними для неї дозволами на інциденти.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>Поки немає ключів API. Створіть ключ для кожної інтеграції.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Безстрокове</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>Немає</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>Дозволи</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Будь ласка, скопіюйте ваш новий API-ключ зараз. Ви більше не зможете його побачити!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Попередня</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>Запити</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Нещодавно використані</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>Повторно відкрити</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>Вирішити</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Відкликати</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>Відкликати API-ключ застосунку</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>Збережіть цей ключ у конфігурації приватного застосунку або сховищі секретів CI.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Пошук API-ключів</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>Пошук за назвою або ID...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Показано один раз</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Сортування API-ключів</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Статус</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Статус / Діє до</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>Цільовий ключ:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>Цю дію неможливо скасувати. Інтеграції, які використовують цей ключ, негайно втратять доступ.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>Цю програму вимкнено. Усі її ключі API неактивні.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>Цей ключ відображається лише один раз. Збережіть його у конфігурації приватного застосунку.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Загальна кількість викликів</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>Підручник з використання</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Використати</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Ваш новий API-ключ</value>
   </data>
 
 </root>

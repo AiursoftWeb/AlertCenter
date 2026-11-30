@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 рік</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 років</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100 років</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 днів</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1 день</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 місяць</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 тиждень</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 рік</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 років</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 років</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>Назва, яка допоможе вам визначити, де використовується цей ключ.</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>Дозволи API</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>Повернутися до ключів API</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Скасувати</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>Змінювати рівень критичності інциденту</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>Створювати інциденти</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>Створено</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>Увімкнено</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Термін дії</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>Час закінчення дії</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>Термін дії не може перевищувати 100 років від поточної дати.</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>Зрозуміла назва</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>Згенерувати ключ</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>Надайте лише ті операції, які потрібні для цієї інтеграції. Ви можете надати дозволи, які у вас є для цього застосунку.</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>Ідентифікатор ключа</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>Назва ключа</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Ключі автоматично закінчують дію (максимально 100 років). Ви можете пізніше змінити час закінчення дії без ротації ключа.</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Останнє використання</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>Пом’якшувати наслідки інцидентів</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ніколи</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>Змінювати метадані інциденту</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Зберегти</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Зберегти зміни</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>Збереження зберігає той самий ключ. Інтеграціям не потрібно оновлювати їхні облікові дані.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Загальна кількість викликів</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>напр. GitLab CI Reporter, Monitoring Webhook</value>
   </data>
 
 </root>

@@ -18,23 +18,110 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>एक व्यक्तिगत API कुंजी आपके खाते द्वारा रखे गए अधिकारों से अधिक पहुंच कभी नहीं प्रदान करती है। इसे Authorization: Bearer का उपयोग करके भेजें। आप बिना रहस्य बदले किसी भी कुंजी की दायरा या समाप्ति समय (100 वर्षों तक) को समायोजित कर सकते हैं।</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API कुंजी रद्द कर दी गई।</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API कुंजी अपडेट की गई।</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API कुंजियों पृष्ठन</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>कार्रवाइयाँ</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>सक्रिय</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>सक्रिय कुंजियाँ</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>सभी</value>
   </data>
   <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
     <value>इसकी अनुमति दें कि आप घटनाओं को स्वीकार, कम और हल कर सकें। केवल पठन-अभिगमन के लिए इसे अचकित छोड़ दें।</value>
   </data>
+  <data name="Automate incident triage with personal API keys" xml:space="preserve">
+    <value>व्यक्तिगत API कीज़ के साथ इन्सिडेंट ट्रायज ऑटोमेट करें</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>फ़िल्टर हटाएं</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>कॉलम क्रम</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>नया की बनाएं</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>अपना पहला कुंजी बनाएं</value>
+  </data>
+  <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
+    <value>अपने वर्तमान अनुमतियों का उपयोग करके AlertCenter CLI या HTTP API के माध्यम से घटनाओं (incidents) तक पहुंचने के लिए एक व्यक्तिगत API कुंजी बनाएं।</value>
+  </data>
   <data name="Create personal API key" xml:space="preserve">
     <value>व्यक्तिगत API कुंजी बनाएं</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>निर्मित</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>संपादित करें</value>
   </data>
   <data name="Expired" xml:space="preserve">
     <value>समाप्त</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>समाप्त कुंजियाँ</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>समाप्ति तिथि</value>
   </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>जल्द समाप्त हो रहे</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>सबसे पहले समाप्त होने वाला</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>स्थिति के अनुसार फ़िल्टर करें</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>घटनाओं का प्रबंधन करें</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>अंतिम उपयोग</value>
+  </data>
+  <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
+    <value>अपने खाता अनुमतियों का उपयोग करके AlertCenter CLI और HTTP API के लिए व्यक्तिगत प्रमाणपत्र प्रबंधित करें।</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>सबसे अधिक कॉल</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>नाम</value>
+  </data>
+  <data name="Name / Scope" xml:space="preserve">
+    <value>नाम / दायरा</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>कभी नहीं</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>नवीनतम पहले</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>अगला</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>कोई API कुंजी आपके वर्तमान फ़िल्टर से मेल नहीं खाती।</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>अनुमतियाँ</value>
@@ -42,17 +129,47 @@
   <data name="Personal API Keys" xml:space="preserve">
     <value>व्यक्तिगत API कुंजियाँ</value>
   </data>
+  <data name="Previous" xml:space="preserve">
+    <value>पिछला</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>केवल पठन</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>हाल में उपयोग किया गया</value>
+  </data>
   <data name="Revoke" xml:space="preserve">
     <value>रद्द करें</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>API कीज़ खोजें</value>
+  </data>
+  <data name="Search name or scope..." xml:space="preserve">
+    <value>नाम या दायरा खोजें...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>API कुंजियों को क्रमबद्ध करें</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>स्थिति / समाप्ति</value>
+  </data>
   <data name="This key is displayed only once. Save it securely now." xml:space="preserve">
     <value>यह कुंजी केवल एक बार प्रदर्शित की जाती है। इसे अभी सुरक्षित रूप से सहेजें।</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>कुल कॉल</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>उपयोग</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
     <value>अपने एप्लिकेशन में घटनाओं (incidents) तक पहुंचने के लिए AlertCenter CLI के साथ एक व्यक्तिगत कुंजी का उपयोग करें। यह कुंजी कभी भी आपके खाते से अधिक पहुंच नहीं प्रदान करती है।</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>मान्यता अवधि (दिन)</value>
+  </data>
+  <data name="Your Personal API Keys" xml:space="preserve">
+    <value>आपके व्यक्तिगत API कीज़</value>
   </data>
 
 </root>

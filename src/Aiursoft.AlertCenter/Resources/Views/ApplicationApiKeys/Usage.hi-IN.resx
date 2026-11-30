@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Active" xml:space="preserve">
+    <value>सक्रिय</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>API कुंजियों पर वापस जाएँ</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>curl के साथ HTTP API को कॉल करें</value>
+  </data>
+  <data name="Change severity" xml:space="preserve">
+    <value>गंभीरता बदलें</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>टिप्पणी</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>कॉपी किया गया।</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>कॉपी</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>कॉपी विफल रहा। चयनित कमांड को मैनुअली कॉपी करें।</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>सृष्टि</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>निष्क्रिय</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>समाप्त</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>समाप्ति</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>शीघ्र समाप्त हो रहा है</value>
+  </data>
+  <data name="Granted Permissions:" xml:space="preserve">
+    <value>प्रदान की गई अनुमतियाँ:</value>
+  </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>की आईडी</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>अंतिम उपयोग</value>
+  </data>
+  <data name="Mitigate" xml:space="preserve">
+    <value>संवारना</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>कभी नहीं</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>कोई समाप्ति तारीख सेट नहीं है</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>कोई नहीं</value>
+  </data>
+  <data name="Patch metadata" xml:space="preserve">
+    <value>मेटाडेटा में पैच करें</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>क्वायरी</value>
+  </data>
+  <data name="Reopen" xml:space="preserve">
+    <value>फिर से खोलें</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.AlertCenter.Client." xml:space="preserve">
+    <value>YOUR_API_KEY को अपने सहेजे गए कुंजी से बदलें। dotnet tool install -g Aiursoft.AlertCenter.Client के साथ CLI को वैश्विक रूप से इंस्टॉल करें।</value>
+  </data>
+  <data name="Resolve" xml:space="preserve">
+    <value>समाधान करें</value>
+  </data>
+  <data name="Send the application API key in the Authorization: Bearer header for incident ingestion or query endpoints." xml:space="preserve">
+    <value>इнциडेंट इंगेस्टेशन या क्वेरी एंडपॉइंट्स के लिए Authorization: Bearer हेडर में एप्लिकेशन API कुंजी भेजें।</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>की को सोर्स कंट्रोल में कमीट करने के बजाय एक मास्क्ड CI सीक्रेट के रूप में स्टोर करें।</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>कुल कॉल</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>CI / Environment Variables में उपयोग करें</value>
+  </data>
+  <data name="Use this application key to report, query, or update incidents via the AlertCenter CLI, SDK, or HTTP API." xml:space="preserve">
+    <value>इस एप्लिकेशन की कोइ का प्रयोग AlertCenter CLI, SDK या HTTP API के माध्यम से इन्सिडेंट्स की रिपोर्ट, क्वेरी या अपडेट करने के लिए करें।</value>
+  </data>
+  <data name="Use with AlertCenter CLI (Recommended)" xml:space="preserve">
+    <value>AlertCenter CLI के साथ उपयोग करें (अनुशंसित)</value>
+  </data>
+
+</root>

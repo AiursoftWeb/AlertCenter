@@ -18,23 +18,110 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>Henkilökohtainen API-avain ei koskaan myönnä enempää pääsyä kuin tililläsi on. Lähetä se käyttäen Authorization: Bearer. Voit muuttaa minkä tahansa avaimen soveltamisalaa tai voimassaoloaikaa (enintään 100 vuotta) muuttamatta salaisuutta.</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-avain kumottu.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API-avain päivitetty.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API-avainten sivutus</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>Toiminnot</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiivinen</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktiiviset avaimet</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Kaikki</value>
   </data>
   <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
     <value>Salli tapahtumien myöntäminen, lieventäminen ja ratkaiseminen. Jätä valitsematta vain luku -oikeuden saamiseksi.</value>
   </data>
+  <data name="Automate incident triage with personal API keys" xml:space="preserve">
+    <value>Automaatisoi ongelmatapahtumien lajittelu henkilökohtaisilla API-avaimilla</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Tyhjennä suodattimet</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sarakkeen järjestys</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Luo uusi avain</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Luo ensimmäinen avaimesi</value>
+  </data>
+  <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
+    <value>Luo henkilökohtainen API-avain tapahtumien käyttöön AlertCenter CLI:n tai HTTP API:n kautta nykyisillä oikeuksillasi.</value>
+  </data>
   <data name="Create personal API key" xml:space="preserve">
     <value>Luo henkilökohtainen API-avain</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Luotu</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Muokkaa</value>
   </data>
   <data name="Expired" xml:space="preserve">
     <value>Vanhentunut</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Vanhentuneet avaimet</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>Vaihtoehto</value>
   </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Loppumassa pian</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Vanhentuu ensimmäisenä</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Suodata tilan mukaan</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>Käsittele tapahtumia</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Viimeksi käytetty</value>
+  </data>
+  <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
+    <value>Hallinnoi henkilökohtaisia tunnistetietoja AlertCenter CLI:lle ja HTTP API:lle käyttäen tilisi oikeuksia.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Eniten kutsuja</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Nimi</value>
+  </data>
+  <data name="Name / Scope" xml:space="preserve">
+    <value>Nimi / Laajuus</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ei koskaan</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Uusimmat ensin</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Yhtään API-avainta ei vastaa nykyistä suodatinta.</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>Oikeudet</value>
@@ -42,17 +129,47 @@
   <data name="Personal API Keys" xml:space="preserve">
     <value>Henkilökohtaiset API-avaimet</value>
   </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Edellinen</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>Vain luku</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Viimeksi käytetty</value>
+  </data>
   <data name="Revoke" xml:space="preserve">
     <value>Kumoa</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Hae API-avaimet</value>
+  </data>
+  <data name="Search name or scope..." xml:space="preserve">
+    <value>Hae nimeä tai aluetta...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Järjestä API-avaimet</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Tila / Vastaanotto</value>
+  </data>
   <data name="This key is displayed only once. Save it securely now." xml:space="preserve">
     <value>Tämä avain näytetään vain kerran. Tallenna se turvallisesti nyt.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Yhteensä kutsuja</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Käytä</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
     <value>Käytä henkilökohtaista avainta AlertCenter CLI:ssä päästäksesi sovellustesi ongelmiin. Avain ei koskaan myönnä enempää pääsyä kuin tililläsi on.</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>Voimassa (päivinä)</value>
+  </data>
+  <data name="Your Personal API Keys" xml:space="preserve">
+    <value>Henkilökohtaiset API-avaimet</value>
   </data>
 
 </root>

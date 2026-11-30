@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>Kunci API</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>Kunci API Dibuat!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>Manajemen Kunci API</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>Kunci API berhasil dibuat</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Kunci API dicabut.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Kunci API diperbarui.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Paginasi kunci API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Tindakan</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Kunci Aktif</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Semua</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>Kunci API Aplikasi</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>Jumlah panggilan mencakup permintaan yang diautentikasi, termasuk operasi yang ditolak. Waktu ditampilkan sesuai zona waktu lokal Anda.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Panggilan mencakup permintaan terautentikasi, termasuk operasi yang ditolak. Anda dapat menyesuaikan izin atau waktu kedaluwarsa (hingga 100 tahun) tanpa memutar ulang rahasia.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>Ubah tingkat keparahan</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Hapus Filter</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Urutan Kolom</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>Beri komentar</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>Hubungkan layanan dengan kunci API aplikasi yang berscope</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Disalin.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Gagal menyalin. Salin perintah yang dipilih secara manual.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Buat</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>Buat Kunci API</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Buat Kunci Pertama Anda</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Dibuat</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>Dibuat pada</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>Hapus secara permanen</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Edit</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>Masukkan nama kunci yang tepat untuk mengonfirmasi penghapusan.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Kedaluwarsa</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Segera Kedaluwarsa</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Segera Kedaluwarsa</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Saring berdasarkan status</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>Kunci Tidak Aktif</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Kunci</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>Mitigasi</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Panggilan Terbanyak</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>Nama / Izin</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Tidak Pernah</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Terbaru Dulu</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Tidak ada kunci API yang cocok dengan filter Anda saat ini.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>Belum ada kunci API. Buat kunci untuk setiap integrasi hanya dengan izin insiden yang dibutuhkan.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>Belum ada kunci API. Buat satu kunci untuk setiap integrasi.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Tidak Ada Kedaluwarsa</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>Tidak ada</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>Izin</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Silakan salin kunci API baru Anda sekarang. Anda tidak akan dapat melihatnya lagi!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Sebelumnya</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>Kueri</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Baru Saja Digunakan</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>Buka kembali</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>Selesaikan</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Cabut</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>Cabut Kunci API Aplikasi</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>Simpan kunci ini di konfigurasi aplikasi privat Anda atau brankas rahasia CI.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Cari kunci API</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>Cari nama atau ID...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Ditampilkan Sekali</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Urutkan kunci API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Status / Kedaluwarsa</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>Kunci target:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>Tindakan ini tidak dapat dibatalkan. Integrasi yang menggunakan kunci ini akan segera kehilangan akses.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>Aplikasi ini dinonaktifkan. Semua kunci API-nya tidak aktif.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>Kunci ini hanya ditampilkan sekali. Simpan di konfigurasi privat aplikasi Anda.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Total Panggilan</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>Panduan Penggunaan</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Gunakan</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>API Key Baru Anda</value>
   </data>
 
 </root>
