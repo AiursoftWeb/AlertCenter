@@ -18,23 +18,110 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>Kunci API pribadi tidak pernah memberikan akses lebih banyak daripada yang dimiliki akun Anda. Kirimkan menggunakan Authorization: Bearer. Anda dapat menyesuaikan cakupan atau waktu kedaluwarsa (hingga 100 tahun) untuk kunci mana pun tanpa mengubah rahasianya.</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Kunci API dicabut.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Kunci API diperbarui.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Navigasi kunci API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>Aksi</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Kunci Aktif</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Semua</value>
   </data>
   <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
     <value>Izukan pengakuan, mitigasi, dan resolusi insiden. Biarkan tidak dicentang untuk akses hanya-baca.</value>
   </data>
+  <data name="Automate incident triage with personal API keys" xml:space="preserve">
+    <value>Otomatisasi triase insiden dengan kunci API pribadi</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Hapus Filter</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Urutan Kolom</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Buat Kunci Baru</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Buat Kunci Pertama Anda</value>
+  </data>
+  <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
+    <value>Buat kunci API pribadi untuk mengakses insiden melalui CLI AlertCenter atau API HTTP menggunakan izin Anda saat ini.</value>
+  </data>
   <data name="Create personal API key" xml:space="preserve">
     <value>Buat kunci API pribadi</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Dibuat</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
   </data>
   <data name="Expired" xml:space="preserve">
     <value>Kedaluwarsa</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Kunci Kedaluwarsa</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>Kedaluwarsa</value>
   </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Segera Kedaluwarsa</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Yang Segera Kedaluwarsa</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Saring berdasarkan status</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>Mengelola Insiden</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Terakhir Digunakan</value>
+  </data>
+  <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
+    <value>Kelola kredensial pribadi untuk CLI AlertCenter dan API HTTP menggunakan izin akun Anda.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Panggilan Terbanyak</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Nama</value>
+  </data>
+  <data name="Name / Scope" xml:space="preserve">
+    <value>Nama / Cakupan</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Tidak Pernah</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Terbaru Pertama</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Tidak ada kunci API yang cocok dengan filter Anda saat ini.</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>Izin</value>
@@ -42,17 +129,47 @@
   <data name="Personal API Keys" xml:space="preserve">
     <value>Kunci API Pribadi</value>
   </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Sebelumnya</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>Hanya Baca</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Baru Saja Digunakan</value>
+  </data>
   <data name="Revoke" xml:space="preserve">
     <value>Cabut</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Cari kunci API</value>
+  </data>
+  <data name="Search name or scope..." xml:space="preserve">
+    <value>Cari nama atau cakupan...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Urutkan kunci API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Status / Kedaluwarsa</value>
+  </data>
   <data name="This key is displayed only once. Save it securely now." xml:space="preserve">
     <value>Kunci ini hanya ditampilkan sekali. Simpan dengan aman sekarang.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Total Panggilan</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Gunakan</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
     <value>Gunakan kunci pribadi dengan CLI AlertCenter untuk mengakses insiden di aplikasi Anda. Kunci ini tidak pernah memberikan akses lebih banyak daripada yang dimiliki akun Anda.</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>Berlaku untuk (hari)</value>
+  </data>
+  <data name="Your Personal API Keys" xml:space="preserve">
+    <value>Kunci API Pribadi Anda</value>
   </data>
 
 </root>

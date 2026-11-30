@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>एपीआई कुंजी</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>API कुंजी बनाई गई!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>API कुंजी प्रबंधन</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>API कुंजी बनाई गई</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API कुंजी रद्द कर दी गई।</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API कुंजी अपडेट की गई।</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API कुंजियों पृष्ठन</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>कार्रवाइयाँ</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>सक्रिय</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>सक्रिय कुंजियाँ</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>सभी</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>एप्लिकेशन API कुंजियाँ</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>कॉल में प्रमाणित अनुरोध शामिल हैं, जिनमें अस्वीकृत कार्रवाइयाँ भी शामिल हैं। समय आपके स्थानीय समय क्षेत्र के अनुसार दिखाए जाते हैं।</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>कॉल में प्रमाणीकृत अनुरोध शामिल हैं, जिसमें अस्वीकृत ऑपरेशन भी शामिल हैं। आप सिरिटी को रोटेट किए बिना अनुमतियाँ या समाप्ति समय (100 वर्षों तक) समायोजित कर सकते हैं।</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>गंभीरता बदलें</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>फ़िल्टर हटाएँ</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>कॉलम क्रम</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>टिप्पणी</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>स्कोप्ड एप्लिकेशन API कीज़ के साथ सेवाओं को कनेक्ट करें</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>कॉपी हो गया।</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>कॉपी करें</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>कॉपी विफल रहा। चयनित कमांड को मैन्युअल रूप से कॉपी करें।</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>बनाएँ</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>एपीआई कुंजी बनाएँ</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>अपना पहला की बनाएं</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>सृजित</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>बनाने की तारीख</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>स्थायी रूप से हटाएँ</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>अक्षम</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>संपादित करें</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>हटाने की पुष्टि के लिए कुंजी का सटीक नाम दर्ज करें।</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>समाप्त</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>जल्द समाप्त हो रहे</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>सबसे जल्दी समाप्त होने वाला</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>स्थिति द्वारा फ़िल्टर करें</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>निष्क्रिय कुंजियाँ</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>कुंजी</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>प्रभाव कम करना</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>सबसे अधिक कॉल</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>नाम / अनुमतियाँ</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>कभी नहीं</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>नवीनतम पहले</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>अगला</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>कोई API कुंजियाँ आपके वर्तमान फ़िल्टर से मेल नहीं खातीं।</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>अभी तक कोई API की नहीं है। प्रत्येक एकीकरण के लिए केवल आवश्यक इन्सिडेंट अनुमतियों के साथ एक की बनाएं।</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>अभी तक कोई API key नहीं है। हर इंटीग्रेशन के लिए एक key बनाएँ।</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>कोई समाप्ति तारीख सेट नहीं की गई</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>कोई नहीं</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>अनुमतियाँ</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>कृपया अपने नए API कुंजी को अभी कॉपी करें। आप इसे फिर से देख नहीं पाएंगे!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>पिछला</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>खोजें</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>हाल में उपयोग किया गया</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>फिर से खोलें</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>समाधान करें</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>एप्लिकेशन API कुंजी रद्द करें</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>इस कुंजी को अपने निजी एप्लिकेशन कॉन्फ़िगरेशन या CI सीक्रेट्स वॉल्ट में सहेजें।</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>API कुंजियों को खोजें</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>नाम या ID खोजें...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>एक बार दिखाया गया</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>API कुंजियों को क्रमबद्ध करें</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>स्थिति</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>स्थिति / समाप्ति</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>लक्षित कुंजी:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>यह क्रिया पूर्ववत नहीं की जा सकती। इस कुंजी का उपयोग करने वाले एकीकरण तुरंत पहुंच खो देंगे।</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>यह एप्लिकेशन अक्षम है। इसकी सभी API कुंजियाँ निष्क्रिय हैं।</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>यह कुंजी केवल एक बार दिखाई जाती है। इसे अपने निजी एप्लिकेशन कॉन्फ़िगरेशन में सहेजें।</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>कुल कॉल</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>उपयोग गाइड</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>उपयोग</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>आपकी नई API कुंजी</value>
   </data>
 
 </root>

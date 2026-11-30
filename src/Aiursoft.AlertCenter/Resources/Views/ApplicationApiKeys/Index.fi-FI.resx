@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>API-avain</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>API-avain luotu!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>API-avainten hallinta</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>API-avain luotu</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-avain kumottu.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API-avain päivitetty.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API-avainten sivutus</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Toiminnot</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiivinen</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktiiviset avaimet</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Kaikki</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>Sovelluksen API-avaimet</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>Kutsuihin sisältyvät todennetut pyynnöt, myös hylätyt toiminnot. Ajat näytetään paikallisella aikavyöhykkeelläsi.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Kutsut sisältävät todennetut pyynnöt, mukaan lukien hylätyt operaatiot. Voit säätää oikeuksia tai vanhentumisaikaa (enintään 100 vuotta) ilman, että salaisuus pyöritetään.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>Muuta vakavuutta</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Tyhjennä suodattimet</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sarakkeen järjestys</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>Kommentoi</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>Yhdistä palvelut sovelluksen API-avaimilla, joilla on rajattu toimintapiiri</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Kopioitu.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopioi</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Kopiointi epäonnistui. Kopioi valittu komento manuaalisesti.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Luo</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>Luo API-avain</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Luo ensimmäinen avaimesi</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Luotu</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>Luotu</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>Poista pysyvästi</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Ei käytössä</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Muokkaa</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>Vahvista poistaminen kirjoittamalla avaimen nimi täsmälleen.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Vanhentunut</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Loppumassa pian</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Lyhyin voimassaoloaika</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Suodata tilan mukaan</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>Ei aktiivisia avaimia</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Avain</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>Lieventää</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Eniten kutsuja</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>Nimi / Oikeudet</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ei koskaan</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Uusimmat ensin</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Yhtään API-avainta ei vastaa nykyistä suodatintasi.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>Ei vielä API-avaimia. Luo avain jokaiselle integraatiolle, jossa on vain tarvittavat tapahtumaoikeudet.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>API-avaimia ei ole vielä. Luo avain jokaista integraatiota varten.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Ei vanhenemisaikaa asetettu</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>Ei mitään</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>Käyttöoikeudet</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Kopioi uusi API-avaimesi nyt. Et näe sitä enää!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Edellinen</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>Kysely</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Viimeksi käytetty</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>Avaa uudelleen</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>Ratkaista</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Kumoa</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>Kumoa sovelluksen API-avain</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>Tallenna tämä avain yksityiseen sovellusasetukseesi tai CI-salavien varastoon.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Hae API-avaimia</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>Hae nimeä tai ID:tä...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Näytetään kerran</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Järjestä API-avaimet</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Tila</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Tila / Vastaanotto</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>Kohdeavain:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>Tätä toimintoa ei voi kumota. Integraatiot, jotka käyttävät tätä avainta, menettävät pääsyn välittömästi.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>Tämä sovellus on poistettu käytöstä. Kaikki sen API-avaimet eivät ole aktiivisia.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>Tämä avain näytetään vain kerran. Tallenna se sovelluksesi yksityiseen kokoonpanoon.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Yhteensä kutsuja</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>Käyttöohje</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Käytä</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Uusi API-avain</value>
   </data>
 
 </root>

@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 वर्ष</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 वर्ष</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100 वर्ष</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 दिन</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1 दिन</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 माह</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 सप्ताह</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 वर्ष</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 वर्ष</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 वर्ष</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>यह नाम आपको यह पहचानने में मदद करता है कि यह कुंजी कहाँ उपयोग की गई है।</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>API अनुमतियाँ</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>API कुंजियों पर वापस जाएँ</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>रद्द करें</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>घटना की गंभीरता बदलें</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>घटनाएँ बनाएँ</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>निर्मित</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>सक्षम</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>समाप्ति</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>समाप्ति समय</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>समाप्ति अवधि वर्तमान से 100 वर्षों से अधिक नहीं हो सकती।</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>सहयोगी नाम</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>की जनरेट करें</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>इस इंटीग्रेशन को केवल वे ऑपरेशन दें जिनकी इसे ज़रूरत है। आप इस एप्लिकेशन के लिए केवल वही अनुमतियाँ दे सकते हैं जो आपके पास हैं।</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>की आईडी</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>की का नाम</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>कुंजियाँ स्वतः समाप्त हो जाती हैं (अधिकतम 100 वर्ष)। आप बाद में कुंजी को रोटेट किए बिना समाप्ति समय को समायोजित कर सकते हैं।</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>अंतिम उपयोग</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>घटनाओं का प्रभाव कम करें</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>कभी नहीं</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>घटना का मेटाडेटा अपडेट करें</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>सहेजें</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>परिवर्तन सहेजें</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>सहेजने पर वही कुंजी बनाई रहती है। एकीकरणों को अपनी प्रमाणपत्रों को अपडेट करने की आवश्यकता नहीं है।</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>कुल कॉल</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>उदा. GitLab CI रिपोर्टर, मॉनिटरिंग वेबहुक</value>
   </data>
 
 </root>

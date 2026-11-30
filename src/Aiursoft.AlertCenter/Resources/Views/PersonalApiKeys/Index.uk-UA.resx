@@ -18,23 +18,110 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>Особистий API-ключ ніколи не надає більше доступу, ніж має ваш обліковий запис. Надсилайте його за допомогою Authorization: Bearer. Ви можете змінити область дії або час завершення дії будь-якого ключа (до 100 років), не змінюючи секрет.</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-ключ відкликано.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Ключ API оновлено.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Навігація по сторінках API-ключів</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>Дії</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Активний</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Активні ключі</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Усі</value>
   </data>
   <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
     <value>Дозволити визнання, пом&apos;якшення та розв&apos;язання інцидентів. Залиште незазначеним для доступу лише для читання.</value>
   </data>
+  <data name="Automate incident triage with personal API keys" xml:space="preserve">
+    <value>Автоматизуйте триаж інцидентів за допомогою особистих API-ключів</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Очистити фільтри</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Сортування за стовпцем</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Створити новий ключ</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Створіть свою першу ключ</value>
+  </data>
+  <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
+    <value>Створіть особистий ключ API для доступу до інцидентів через CLI або HTTP API AlertCenter, використовуючи ваші поточні дозволи.</value>
+  </data>
   <data name="Create personal API key" xml:space="preserve">
     <value>Створити особистий API-ключ</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Створено</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Редагувати</value>
   </data>
   <data name="Expired" xml:space="preserve">
     <value>Прострочено</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Прострочені ключі</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>Діє до</value>
   </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Скорочений термін дії</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Найближчий строк дії</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Фільтр за статусом</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>Обробка інцидентів</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Останнє використання</value>
+  </data>
+  <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
+    <value>Керуйте особистими обліковими даними для AlertCenter CLI та HTTP API, використовуючи права вашого облікового запису.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Найбільше викликів</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Назва</value>
+  </data>
+  <data name="Name / Scope" xml:space="preserve">
+    <value>Назва / Область</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ніколи</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Спочатку найновіші</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Далі</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Жоден API-ключ не відповідає вашому поточному фільтру.</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>Дозволи</value>
@@ -42,17 +129,47 @@
   <data name="Personal API Keys" xml:space="preserve">
     <value>Особисті API-ключі</value>
   </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Попередній</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>Тільки для читання</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Нещодавно використані</value>
+  </data>
   <data name="Revoke" xml:space="preserve">
     <value>Відкликати</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Пошук API-ключів</value>
+  </data>
+  <data name="Search name or scope..." xml:space="preserve">
+    <value>Пошук за назвою або областю дії...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Сортування API-ключів</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Статус / Термін дії</value>
+  </data>
   <data name="This key is displayed only once. Save it securely now." xml:space="preserve">
     <value>Цей ключ відображається лише один раз. Збережіть його в надійному місці зараз.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Загальна кількість викликів</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Використати</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
     <value>Використовуйте особистий ключ із CLI AlertCenter для доступу до інцидентів у ваших застосунках. Ключ ніколи не надає більше доступу, ніж має ваш акаунт.</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>Дійсний протягом (днів)</value>
+  </data>
+  <data name="Your Personal API Keys" xml:space="preserve">
+    <value>Ваші особисті API-ключі</value>
   </data>
 
 </root>
