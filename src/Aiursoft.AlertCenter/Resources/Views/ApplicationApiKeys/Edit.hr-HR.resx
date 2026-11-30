@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 godina</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 godina</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100 godina</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 dana</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1 dan</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 mjesec</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 tjedan</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 godina</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 godina</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 godina</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>Ime koje vam pomaže identificirati gdje se ovaj ključ koristi.</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>API dopuštenja</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>Natrag na API ključeve</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Odustani</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>Promjena ozbiljnosti incidenta</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>Stvaranje incidenta</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>Kreirano</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>Omogućeno</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Istek</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>Vrijeme isteka</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>Vrijeme isteka ne smije biti duže od 100 godina od sada.</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>Prijateljski naziv</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>Generiraj ključ</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>Odobrite samo operacije koje ova integracija zahtijeva. Možete odobriti dopuštenja koja imate za ovu aplikaciju.</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>ID ključa</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>Naziv ključa</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Ključevi istječu automatski (najviše 100 godina). Vrijeme istjecanja možete kasnije prilagoditi bez rotacije ključa.</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Zadnje korišteno</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>Mitigirati incidente</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Nikada</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>Izmjena metapodataka incidenta</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Spremi</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Spremi promjene</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>Spremanje zadržava isti ključ. Integracije ne moraju ažurirati svoje vjerodajnice.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Ukupni pozivi</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>npr. GitLab CI Reporter, Monitoring Webhook</value>
   </data>
 
 </root>

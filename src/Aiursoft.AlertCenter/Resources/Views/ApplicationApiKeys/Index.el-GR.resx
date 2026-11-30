@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>API Key</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>Δημιουργήθηκε κλειδί API!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>Διαχείριση κλειδιών API</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>Δημιουργήθηκε κλειδί API</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Το κλειδί API ακυρώθηκε.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Το κλειδί API ενημερώθηκε.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Σελιδοποίηση κλειδιών API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Ενέργειες</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Ενεργό</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Ενεργά κλειδιά</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Όλα</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>Κλειδιά API εφαρμογής</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>Οι κλήσεις περιλαμβάνουν αυθεντικοποιημένα αιτήματα, ακόμη και απορριφθείσες λειτουργίες. Οι ώρες εμφανίζονται στην τοπική σας ζώνη ώρας.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Οι κλήσεις περιλαμβάνουν εγκεκριμένα αιτήματα, συμπεριλαμβανομένων των απορριφθέντων λειτουργιών. Μπορείτε να προσαρμόσετε τις άδειες ή τον χρόνο λήξης (έως 100 έτη) χωρίς να αντικαταστήσετε το μυστικό.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>Αλλαγή σοβαρότητας</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Καθαρισμός Φίλτρων</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Ταξινόμηση Στήλης</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>Σχολιασμός</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>Συνδέστε υπηρεσίες με περιορισμένα κλειδιά API εφαρμογής</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Αντιγράφηκε.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Αντιγραφή</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Η αντιγραφή απέτυχε. Αντιγράψτε χειροκίνητα την επιλεγμένη εντολή.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Δημιουργία</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>Δημιουργία κλειδιού API</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Δημιουργήστε το πρώτο σας κλειδί</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Δημιουργήθηκε</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>Δημιουργήθηκε στις</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>Οριστική διαγραφή</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Απενεργοποιημένο</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Επεξεργασία</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>Πληκτρολογήστε το ακριβές όνομα του κλειδιού για να επιβεβαιώσετε τη διαγραφή.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Ληγμένο</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Λήξη Σύντομα</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Λήξη σύντομα</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Φιλτράρισμα κατά κατάσταση</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>Ανενεργά Κλειδιά</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Κλειδί</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>Μετριασμός</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Περισσότερες κλήσεις</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>Όνομα / Άδειες</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ποτέ</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Νεότερα πρώτα</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Κανένα κλειδί API δεν ταιριάζει με τον τρέχοντα φίλτρο σας.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>Δεν υπάρχουν ακόμα κλειδιά API. Δημιουργήστε ένα κλειδί για κάθε ολοκλήρωση, με μόνο τις άδειες συμβατότητας συμβάντων που χρειάζεται.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>Δεν υπάρχουν ακόμη κλειδιά API. Δημιουργήστε ένα κλειδί για κάθε διασύνδεση.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Χωρίς καθορισμένη λήξη</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>Κανένα</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>Δικαιώματα</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Παρακαλώ αντιγράψτε το νέο σας κλειδί API τώρα. Δεν θα μπορείτε να το δείτε ξανά!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Προηγούμενο</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>Αναζήτηση</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Πρόσφατα Χρησιμοποιημένα</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>Επαναφορά σε εξέλιξη</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>Επίλυση</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>Ακύρωση κλειδιού API εφαρμογής</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>Αποθηκεύστε αυτόν τον κλειδί στην ιδιωτική ρύθμιση της εφαρμογής σας ή στο αμυντήριο μυστικών CI.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Αναζήτηση κλειδιών API</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>Αναζήτηση ονόματος ή ID...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Εμφανίζεται μία φορά</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Ταξινόμηση κλειδιών API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Κατάσταση</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Κατάσταση / Λήξη</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>Συμβολή κλειδιού:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>Αυτή η ενέργεια δεν μπορεί να αναιρεθεί. Οι ολοκληρώσεις που χρησιμοποιούν αυτόν τον κλειδί θα χάσουν άμεσα την πρόσβαση.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>Αυτή η εφαρμογή είναι απενεργοποιημένη. Όλα τα κλειδιά API της είναι ανενεργά.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>Αυτό το κλειδί εμφανίζεται μόνο μία φορά. Αποθηκεύστε το στην ιδιωτική διαμόρφωση της εφαρμογής σας.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Σύνολο Κλήσεων</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>Οδηγός χρήσης</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Χρήση</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Ο νέος κλειδί API σας</value>
   </data>
 
 </root>

@@ -18,23 +18,110 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>Μια προσωπική κλειδιά API δεν χορηγεί ποτέ περισσότερη πρόσβαση από αυτή που διαθέτει ο λογαριασμός σας. Στείλτε τη χρησιμοποιώντας Authorization: Bearer. Μπορείτε να ρυθμίσετε το πεδίο δράσης ή τη διάρκεια ισχύος οποιασδήποτε κλειδιά (έως 100 χρόνια) χωρίς να αλλάξετε το μυστικό.</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Το κλειδί API αποσύρθηκε.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Το κλειδί API ενημερώθηκε.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Σελιδοποίηση κλειδιών API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>Ενέργειες</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Ενεργά</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Ενεργά Κλειδιά</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Όλα</value>
   </data>
   <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
     <value>Επιτρέπεται η επιβεβαίωση, η μετριασμός και η επίλυση περιστατικών. Αφήστε ανασημασμένο για πρόσβαση μόνο ανάγνωσης.</value>
   </data>
+  <data name="Automate incident triage with personal API keys" xml:space="preserve">
+    <value>Αυτοματοποιήστε την ταξινόμηση περιστατικών με προσωπικά κλειδιά API</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Καθαρισμός Φίλτρων</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Ταξινόμηση στήλης</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Δημιουργία Νέου Κλειδιού</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Δημιουργήστε το πρώτο σας κλειδί</value>
+  </data>
+  <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
+    <value>Δημιουργήστε ένα προσωπικό κλειδί API για πρόσβαση σε περιστατικά μέσω του CLI ή της HTTP API του AlertCenter, χρησιμοποιώντας τις τρέχουσες άδειές σας.</value>
+  </data>
   <data name="Create personal API key" xml:space="preserve">
     <value>Δημιουργία προσωπικού κλειδιού API</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Δημιουργήθηκε</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Επεξεργασία</value>
   </data>
   <data name="Expired" xml:space="preserve">
     <value>Λήξη</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Ληγμένες Κλειδιά</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>Λήξη</value>
   </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Λήξη σύντομα</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Προσφορές με τη μικρότερη διάρκεια</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Φιλτράρισμα κατά κατάσταση</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>Χειρισμός Περιστατικών</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Τελευταία Χρήση</value>
+  </data>
+  <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
+    <value>Διαχειριστείτε τα προσωπικά διαπιστευτήρια για το AlertCenter CLI και το HTTP API χρησιμοποιώντας τα δικαιώματα του λογαριασμού σας.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Πιο πολλές κλήσεις</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Όνομα</value>
+  </data>
+  <data name="Name / Scope" xml:space="preserve">
+    <value>Όνομα / Εμβέλεια</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ποτέ</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Νεότερα πρώτα</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Κανένα κλειδί API δεν ταιριάζει με τον τρέχοντα φίλτρο σας.</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>Δικαιώματα</value>
@@ -42,17 +129,47 @@
   <data name="Personal API Keys" xml:space="preserve">
     <value>Προσωπικά κλειδιά API</value>
   </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Προηγούμενο</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>Μόνο ανάγνωση</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Χρησιμοποιήθηκαν πρόσφατα</value>
+  </data>
   <data name="Revoke" xml:space="preserve">
     <value>Ακύρωση</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Αναζήτηση κλειδιών API</value>
+  </data>
+  <data name="Search name or scope..." xml:space="preserve">
+    <value>Αναζήτηση ονόματος ή πεδίου εφαρμογής...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Ταξινόμηση κλειδιών API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Κατάσταση / Λήξη</value>
+  </data>
   <data name="This key is displayed only once. Save it securely now." xml:space="preserve">
     <value>Αυτός ο κωδικός εμφανίζεται μόνο μία φορά. Αποθηκεύστε τον με ασφάλεια τώρα.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Σύνολο Κλήσεων</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Χρήση</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
     <value>Χρησιμοποιήστε έναν προσωπικό κλειδί με το CLI του AlertCenter για να accedείτε σε συμβάντα στις εφαρμογές σας. Το κλειδί δεν παρέχει ποτέ περισσότερη πρόσβαση από ό,τι έχει ο λογαριασμός σας.</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>Ισχύει για (ημέρες)</value>
+  </data>
+  <data name="Your Personal API Keys" xml:space="preserve">
+    <value>Οι Προσωπικοί Κλειδιά API σας</value>
   </data>
 
 </root>

@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 Έτος</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 Χρόνια</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100 Χρόνια</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 Ημέρες</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1 Ημέρα</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 Μήνας</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 Εβδομάδα</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 Έτος</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 Χρόνια</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 Χρόνια</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>Ένα όνομα για να σας βοηθήσει να εντοπίσετε πού χρησιμοποιείται αυτό το κλειδί.</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>Δικαιώματα API</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>Επιστροφή στα κλειδιά API</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ακύρωση</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>Αλλαγή σοβαρότητας περιστατικού</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>Δημιουργία περιστατικών</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>Δημιουργήθηκε</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>Ενεργοποιημένο</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Λήξη</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>Ώρα λήξης</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>Η λήξη δεν μπορεί να υπερβαίνει τα 100 χρόνια από τώρα.</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>Φιλικά Όνομα</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>Δημιουργία κλειδιού</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>Χορηγήστε μόνο τις λειτουργίες που απαιτεί αυτή η ολοκλήρωση. Μπορείτε να χορηγήσετε άδειες που κατέχετε για αυτή την εφαρμογή.</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>Αναγνωριστικό κλειδιού</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>Όνομα κλειδιού</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Τα κλειδιά λήγουν αυτόματα (μέγιστο 100 έτη). Μπορείτε να προσαρμόσετε τον χρόνο λήξης αργότερα χωρίς να περιστρέφετε το κλειδί.</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Τελευταία χρήση</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>Μετριασμός περιστατικών</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ποτέ</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>Ενημέρωση μεταδεδομένων συμβάντος</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Αποθήκευση</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Αποθήκευση αλλαγών</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>Η αποθήκευση διατηρεί το ίδιο κλειδί. Οι ενσωματώσεις δεν χρειάζεται να ενημερώσουν τα διαπιστευτήριά τους.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Συνολικές Κλήσεις</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>π.χ. GitLab CI Reporter, Monitoring Webhook</value>
   </data>
 
 </root>
