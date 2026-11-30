@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Key Created!" xml:space="preserve">
+    <value>APIキーが作成されました！</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>APIキーに戻る</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>curlでHTTP APIを呼び出す</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>コピーしました。</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>コピーに失敗しました。選択したコマンドを手動でコピーしてください。</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>期限切れ</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>期限</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>まもなく期限切れ</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>インシデント処理</value>
+  </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>キーID</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>最終使用</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>未使用</value>
+  </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>新しいAPIキーを今すぐコピーしてください。二度と表示されません！</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>読み取り専用</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.AlertCenter.Client." xml:space="preserve">
+    <value>YOUR_API_KEY を保存したキーに置き換えてください。CLI は dotnet tool install -g Aiursoft.AlertCenter.Client を使用してグローバルにインストールしてください。</value>
+  </data>
+  <data name="Send the personal API key in the Authorization: Bearer header for any personal incident endpoint." xml:space="preserve">
+    <value>すべての個人インシデントエンドポイントで、Authorization: Bearer ヘッダーに個人用 API キーを指定してください。</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>一度だけ表示</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>キーをソース管理にコミットする代わりに、マスクされた CI シークレットとして保存してください。</value>
+  </data>
+  <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
+    <value>このシークレットをパスワードマネージャーまたはCIシークレット保管所に保存してください。</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>総呼び出し数</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>CI / 環境変数での使用</value>
+  </data>
+  <data name="Use this key to authenticate the AlertCenter CLI or HTTP API requests with your current account permissions." xml:space="preserve">
+    <value>このキーを使用して、現在のアカウントの権限で AlertCenter CLI または HTTP API リクエストを認証してください。</value>
+  </data>
+  <data name="Use with AlertCenter CLI (Recommended)" xml:space="preserve">
+    <value>AlertCenter CLI での使用（推奨）</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>新しいAPIキー</value>
+  </data>
+
+</root>

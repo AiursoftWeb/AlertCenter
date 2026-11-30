@@ -18,23 +18,110 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>Khóa API cá nhân không bao giờ cấp quyền truy cập nhiều hơn những gì tài khoản của bạn có. Gửi nó bằng cách sử dụng Authorization: Bearer. Bạn có thể điều chỉnh phạm vi hoặc thời hạn (tối đa 100 năm) của bất kỳ khóa nào mà không cần thay đổi bí mật.</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Đã thu hồi khóa API.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Đã cập nhật khóa API.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Phân trang khóa API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>Thao tác</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Hoạt động</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Khóa hoạt động</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tất cả</value>
   </data>
   <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
     <value>Cho phép xác nhận, giảm thiểu và giải quyết sự cố. Để bỏ chọn để chỉ có quyền truy cập đọc.</value>
   </data>
+  <data name="Automate incident triage with personal API keys" xml:space="preserve">
+    <value>Tự động hóa phân loại sự cố bằng khóa API cá nhân</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sắp xếp cột</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Tạo khóa mới</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Tạo Khóa Đầu Tiên Của Bạn</value>
+  </data>
+  <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
+    <value>Tạo một khóa API cá nhân để truy cập các sự cố thông qua CLI hoặc API HTTP của AlertCenter bằng quyền hiện tại của bạn.</value>
+  </data>
   <data name="Create personal API key" xml:space="preserve">
     <value>Tạo khóa API cá nhân</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Đã tạo</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Chỉnh sửa</value>
   </data>
   <data name="Expired" xml:space="preserve">
     <value>Đã hết hạn</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Khóa đã hết hạn</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>Hết hạn</value>
   </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Sắp hết hạn</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Hết hạn sớm nhất</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Lọc theo trạng thái</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>Xử lý sự cố</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Lần cuối sử dụng</value>
+  </data>
+  <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
+    <value>Quản lý thông tin xác thực cá nhân cho AlertCenter CLI và HTTP API bằng quyền tài khoản của bạn.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Nhiều cuộc gọi nhất</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Tên</value>
+  </data>
+  <data name="Name / Scope" xml:space="preserve">
+    <value>Tên / Phạm vi</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Chưa bao giờ</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Mới nhất trước</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Tiếp theo</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Không có khóa API nào khớp với bộ lọc hiện tại của bạn.</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>Quyền</value>
@@ -42,17 +129,47 @@
   <data name="Personal API Keys" xml:space="preserve">
     <value>Khóa API cá nhân</value>
   </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Trước</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>Chỉ đọc</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Đã sử dụng gần đây</value>
+  </data>
   <data name="Revoke" xml:space="preserve">
     <value>Thu hồi</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Tìm kiếm khóa API</value>
+  </data>
+  <data name="Search name or scope..." xml:space="preserve">
+    <value>Tìm kiếm tên hoặc phạm vi...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sắp xếp khóa API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Trạng thái / Hết hạn</value>
+  </data>
   <data name="This key is displayed only once. Save it securely now." xml:space="preserve">
     <value>Khóa này chỉ được hiển thị một lần. Hãy lưu trữ nó một cách an toàn ngay bây giờ.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Tổng số cuộc gọi</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Sử dụng</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
     <value>Sử dụng khóa cá nhân với AlertCenter CLI để truy cập sự cố trong các ứng dụng của bạn. Khóa này không bao giờ cấp quyền truy cập nhiều hơn những gì tài khoản của bạn có.</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>Hiệu lực (số ngày)</value>
+  </data>
+  <data name="Your Personal API Keys" xml:space="preserve">
+    <value>Khóa API cá nhân của bạn</value>
   </data>
 
 </root>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Active" xml:space="preserve">
+    <value>Ativo</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>Voltar para as Chaves de API</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>Chamar a API HTTP com curl</value>
+  </data>
+  <data name="Change severity" xml:space="preserve">
+    <value>Alterar severidade</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>Comentar</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Copiado.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Falha na cópia. Copie o comando selecionado manualmente.</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Criar</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Desativado</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Expirado</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>Expira</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Expirando em breve</value>
+  </data>
+  <data name="Granted Permissions:" xml:space="preserve">
+    <value>Permissões Concedidas:</value>
+  </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>ID da Chave</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Último Uso</value>
+  </data>
+  <data name="Mitigate" xml:space="preserve">
+    <value>Mitigar</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Nunca</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Sem validade definida</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Nenhum</value>
+  </data>
+  <data name="Patch metadata" xml:space="preserve">
+    <value>Correção de metadados</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Consultar</value>
+  </data>
+  <data name="Reopen" xml:space="preserve">
+    <value>Reabrir</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.AlertCenter.Client." xml:space="preserve">
+    <value>Substitua YOUR_API_KEY pela sua chave salva. Instale o CLI globalmente com dotnet tool install -g Aiursoft.AlertCenter.Client.</value>
+  </data>
+  <data name="Resolve" xml:space="preserve">
+    <value>Resolver</value>
+  </data>
+  <data name="Send the application API key in the Authorization: Bearer header for incident ingestion or query endpoints." xml:space="preserve">
+    <value>Envie a chave de API do aplicativo no cabeçalho Authorization: Bearer para os endpoints de ingestão ou consulta de incidentes.</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>Armazene a chave como um segredo mascarado do CI em vez de commitá-la no controle de versão.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Total de Chamadas</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>Usar em CI / Variáveis de Ambiente</value>
+  </data>
+  <data name="Use this application key to report, query, or update incidents via the AlertCenter CLI, SDK, or HTTP API." xml:space="preserve">
+    <value>Use esta chave de aplicativo para relatar, consultar ou atualizar incidentes via CLI, SDK ou API HTTP do AlertCenter.</value>
+  </data>
+  <data name="Use with AlertCenter CLI (Recommended)" xml:space="preserve">
+    <value>Usar com o CLI do AlertCenter (Recomendado)</value>
+  </data>
+
+</root>

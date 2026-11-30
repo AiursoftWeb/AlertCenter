@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 Yıl</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 Yıl</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100 Yıl</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 Gün</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1 Gün</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 Ay</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 Hafta</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 Yıl</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 Yıl</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 Yıl</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>Bu anahtarın nerede kullanıldığını belirlemenize yardımcı olacak bir ad.</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>API izinleri</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>API Anahtarlarına Geri Dön</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>İptal</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>Olay önem düzeyini değiştir</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>Olayları oluşturma</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>Oluşturulma Tarihi</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>Etkin</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Son Kullanma</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>Bitiş Zamanı</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>Son kullanma tarihi, bugünden itibaren 100 yılı aşamaz.</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>Dostça Ad</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>Anahtar Oluştur</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>Bu entegrasyonun yalnızca ihtiyaç duyduğu işlemlere izin verin. Bu uygulama için sahip olduğunuz izinleri verebilirsiniz.</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>Anahtar Kimliği</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>Anahtar adı</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Anahtarlar otomatik olarak sona erer (en fazla 100 yıl). Anahtarı döndürmeden sona erme süresini daha sonra ayarlayabilirsiniz.</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Son Kullanım</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>Olayları hafiflet</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Hiçbir Zaman</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>Olay meta verilerini yama</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Kaydet</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Değişiklikleri Kaydet</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>Kaydetme aynı anahtarı korur. Entegrasyonların kimlik bilgilerini güncellemeleri gerekmez.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Toplam Çağrı</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>örn. GitLab CI Reporter, İzleme Webhook</value>
   </data>
 
 </root>

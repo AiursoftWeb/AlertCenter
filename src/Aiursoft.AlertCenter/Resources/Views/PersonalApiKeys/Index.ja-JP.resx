@@ -18,23 +18,110 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>個人用APIキーは、アカウントが保有する権限を超えるアクセスを付与することはありません。Authorization: Bearer を使用して送信してください。シークレットを変更せずに、任意のキーのスコープや有効期限（最長100年）を調整できます。</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>APIキーが失効しました。</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>APIキーが更新されました。</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>APIキーのページネーション</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>操作</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>有効なキー</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>すべて</value>
   </data>
   <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
     <value>インシデントの確認、軽減、および解決を許可します。未選択の場合は読み取り専用アクセスになります。</value>
   </data>
+  <data name="Automate incident triage with personal API keys" xml:space="preserve">
+    <value>個人用APIキーでインシデントのトリアージを自動化</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>列の並び替え</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>新しいキーを作成</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>最初のキーを作成</value>
+  </data>
+  <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
+    <value>現在の権限を使用して、AlertCenter CLIまたはHTTP API経由でインシデントにアクセスするための個人用APIキーを作成します。</value>
+  </data>
   <data name="Create personal API key" xml:space="preserve">
     <value>個人用APIキーを作成</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>編集</value>
   </data>
   <data name="Expired" xml:space="preserve">
     <value>期限切れ</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>期限切れのキー</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>有効期限</value>
   </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>まもなく期限切れ</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>期限が最も近い順</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>ステータスで絞り込む</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>インシデント処理</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>最終使用</value>
+  </data>
+  <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
+    <value>アカウントの権限を使用して、AlertCenter CLI および HTTP API の個人認証情報を管理します。</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>呼び出し数が多い順</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>名前</value>
+  </data>
+  <data name="Name / Scope" xml:space="preserve">
+    <value>名前 / スコープ</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>新しい順</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>現在のフィルターに一致するAPIキーがありません。</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>権限</value>
@@ -42,17 +129,47 @@
   <data name="Personal API Keys" xml:space="preserve">
     <value>個人用APIキー</value>
   </data>
+  <data name="Previous" xml:space="preserve">
+    <value>前へ</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>読み取り専用</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>最近使用</value>
+  </data>
   <data name="Revoke" xml:space="preserve">
     <value>失効</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>APIキーを検索</value>
+  </data>
+  <data name="Search name or scope..." xml:space="preserve">
+    <value>名前またはスコープを検索...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>APIキーの並べ替え</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>ステータス / 有効期限</value>
+  </data>
   <data name="This key is displayed only once. Save it securely now." xml:space="preserve">
     <value>このキーは一度だけ表示されます。安全に保存してください。</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>総呼び出し数</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>使用</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
     <value>AlertCenter CLIを使用してパーソナルキーでアプリケーションのインシデントにアクセスします。このキーは、アカウントが持つ権限以上のアクセスを付与することはありません。</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>有効期限（日数）</value>
+  </data>
+  <data name="Your Personal API Keys" xml:space="preserve">
+    <value>あなたのパーソナルAPIキー</value>
   </data>
 
 </root>

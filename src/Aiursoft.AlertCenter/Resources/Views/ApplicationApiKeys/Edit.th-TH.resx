@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 ปี</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 ปี</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100 ปี</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 วัน</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1 วัน</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 เดือน</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 สัปดาห์</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 ปี</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 ปี</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 ปี</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>ชื่อเพื่อช่วยคุณระบุตำแหน่งที่ใช้งานคีย์นี้</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>สิทธิ์การใช้งาน API</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>กลับไปที่ API Keys</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>ยกเลิก</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>เปลี่ยนระดับความรุนแรงของเหตุการณ์</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>สร้างเหตุการณ์</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>สร้างเมื่อ</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>เปิดใช้งาน</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>วันหมดอายุ</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>เวลาหมดอายุ</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>วันหมดอายุไม่สามารถเกิน 100 ปีจากปัจจุบันได้</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>ชื่อที่ใช้งานง่าย</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>สร้างคีย์</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>ให้สิทธิ์เฉพาะการดำเนินการที่การเชื่อมต่อนี้จำเป็นต้องใช้เท่านั้น คุณสามารถให้สิทธิ์ได้เฉพาะเท่าที่คุณมีสิทธิ์สำหรับแอปพลิเคชันนี้</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>รหัสประจำตัวคีย์</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>ชื่อคีย์</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>คีย์จะหมดอายุโดยอัตโนมัติ (สูงสุด 100 ปี) คุณสามารถปรับเวลาหมดอายุได้ในภายหลังโดยไม่ต้องหมุนคีย์ใหม่</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>ใช้งานล่าสุด</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>บรรเทาเหตุการณ์</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>ไม่เคย</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>แก้ไขข้อมูลเมตาดาต้าของเหตุการณ์</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>บันทึก</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>บันทึกการเปลี่ยนแปลง</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>การบันทึกจะคงคีย์เดิมไว้ อินทิเกรชันไม่จำเป็นต้องอัปเดตข้อมูลรับรองความถูกต้อง</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>จำนวนการเรียกใช้ทั้งหมด</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>เช่น GitLab CI Reporter, Monitoring Webhook</value>
   </data>
 
 </root>

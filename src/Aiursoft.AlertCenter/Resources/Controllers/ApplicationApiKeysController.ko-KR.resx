@@ -21,5 +21,8 @@
       <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>삭제를 확인하려면 키 이름을 정확히 입력하세요.</value>
   </data>
+  <data name="Expiration cannot be more than 100 years from now." xml:space="preserve">
+    <value>만료일은 현재 시점으로부터 100년 이내여야 합니다.</value>
+  </data>
 
 </root>

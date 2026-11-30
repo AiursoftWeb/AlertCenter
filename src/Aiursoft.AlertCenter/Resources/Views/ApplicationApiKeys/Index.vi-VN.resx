@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>Chìa khóa API</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>Đã tạo API Key!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>Quản lý khóa API</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>Đã tạo API Key</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Đã thu hồi khóa API.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Đã cập nhật khóa API.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Phân trang khóa API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Thao tác</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Đang hoạt động</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Khóa hoạt động</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tất cả</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>Khóa API của ứng dụng</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>Lượt gọi bao gồm các yêu cầu đã xác thực, kể cả những thao tác bị từ chối. Thời gian được hiển thị theo múi giờ địa phương của bạn.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Các cuộc gọi bao gồm các yêu cầu đã xác thực, bao gồm cả các thao tác bị từ chối. Bạn có thể điều chỉnh quyền hoặc thời gian hết hạn (tối đa 100 năm) mà không cần xoay vòng bí mật.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>Thay đổi mức độ nghiêm trọng</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sắp xếp theo cột</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>Bình luận</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>Kết nối dịch vụ với các khóa API ứng dụng có phạm vi</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Đã sao chép.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Sao chép</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Sao chép thất bại. Hãy sao chép thủ công lệnh đã chọn.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Tạo</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>Tạo khóa API</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Tạo Chìa Khóa Đầu Tiên Của Bạn</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Đã tạo</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>Được tạo vào</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>Xóa vĩnh viễn</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Bị vô hiệu</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Chỉnh sửa</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>Nhập chính xác tên khóa để xác nhận xóa.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Đã hết hạn</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Sắp Hết Hạn</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Hết hạn sớm nhất</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Lọc theo trạng thái</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>Chìa khóa không hoạt động</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Khóa</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>Giảm thiểu</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Nhiều cuộc gọi nhất</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>Tên / Quyền</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Chưa bao giờ</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Mới nhất trước</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Tiếp theo</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Không có khóa API nào khớp với bộ lọc hiện tại của bạn.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>Chưa có khóa API nào. Hãy tạo một khóa cho mỗi tích hợp với chỉ các quyền sự cố cần thiết.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>Chưa có khóa API nào. Hãy tạo một khóa cho mỗi tích hợp.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Không đặt thời hạn</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>Không có</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>Quyền</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Vui lòng sao chép khóa API mới của bạn ngay bây giờ. Bạn sẽ không thể xem lại nó nữa!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Trước</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>Truy vấn</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Đã sử dụng gần đây</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>Mở lại</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>Khắc phục</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Thu hồi</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>Thu hồi Khóa API của Ứng dụng</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>Lưu trữ khóa này trong cấu hình ứng dụng riêng tư hoặc kho bí mật CI của bạn.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Tìm kiếm khóa API</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>Tìm kiếm tên hoặc ID...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Chỉ hiển thị một lần</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sắp xếp khóa API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Trạng thái</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Trạng thái / Hết hạn</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>Khóa đích:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>Hành động này không thể hoàn tác. Các tích hợp đang sử dụng khóa này sẽ ngay lập tức mất quyền truy cập.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>Ứng dụng này đã bị vô hiệu hóa. Tất cả các khóa API của nó đều không hoạt động.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>Khóa này chỉ được hiển thị một lần. Hãy lưu nó trong cấu hình ứng dụng riêng tư của bạn.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Tổng số cuộc gọi</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>Hướng dẫn sử dụng</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Sử dụng</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Khóa API Mới Của Bạn</value>
   </data>
 
 </root>

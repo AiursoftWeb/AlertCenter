@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Active" xml:space="preserve">
+    <value>ใช้งานอยู่</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>กลับไปที่ API Keys</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>เรียก HTTP API ด้วย curl</value>
+  </data>
+  <data name="Change severity" xml:space="preserve">
+    <value>เปลี่ยนระดับความรุนแรง</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>แสดงความคิดเห็น</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>คัดลอกแล้ว</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>คัดลอก</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>การคัดลอกไม่สำเร็จ กรุณาคัดลอกคำสั่งที่เลือกด้วยตนเอง</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>สร้าง</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>ปิดใช้งาน</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>แก้ไข</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>หมดอายุ</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>หมดอายุ</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>ใกล้หมดอายุ</value>
+  </data>
+  <data name="Granted Permissions:" xml:space="preserve">
+    <value>สิทธิ์ที่ได้รับมอบหมาย:</value>
+  </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>รหัส ID ของคีย์</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>ครั้งสุดท้ายที่ใช้</value>
+  </data>
+  <data name="Mitigate" xml:space="preserve">
+    <value>บรรเทา</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>ไม่เคย</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>ไม่ได้ตั้งค่าวันหมดอายุ</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>ไม่มี</value>
+  </data>
+  <data name="Patch metadata" xml:space="preserve">
+    <value>แก้ไขข้อมูลเมตา</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Query</value>
+  </data>
+  <data name="Reopen" xml:space="preserve">
+    <value>เปิดใหม่</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.AlertCenter.Client." xml:space="preserve">
+    <value>แทนที่ YOUR_API_KEY ด้วยคีย์ที่คุณบันทึกไว้ ติดตั้ง CLI ทั่วโลกด้วยคำสั่ง dotnet tool install -g Aiursoft.AlertCenter.Client.</value>
+  </data>
+  <data name="Resolve" xml:space="preserve">
+    <value>ปิดการแก้ไข</value>
+  </data>
+  <data name="Send the application API key in the Authorization: Bearer header for incident ingestion or query endpoints." xml:space="preserve">
+    <value>ส่งคีย์ API ของแอปพลิเคชันในหัว Authorization: Bearer สำหรับจุดปลายทางในการรับเหตุการณ์หรือการสอบถาม</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>จัดเก็บคีย์เป็นความลับ CI แบบถูกซ่อนแทนการคอมมิทไปยังระบบควบคุมเวอร์ชัน</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>จำนวนการเรียกทั้งหมด</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>ใช้งานใน CI / ตัวแปรสภาพแวดล้อม</value>
+  </data>
+  <data name="Use this application key to report, query, or update incidents via the AlertCenter CLI, SDK, or HTTP API." xml:space="preserve">
+    <value>ใช้คีย์แอปพลิเคชันนี้เพื่อรายงาน สอบถาม หรืออัปเดตเหตุการณ์ผ่าน AlertCenter CLI, SDK หรือ HTTP API</value>
+  </data>
+  <data name="Use with AlertCenter CLI (Recommended)" xml:space="preserve">
+    <value>ใช้กับ AlertCenter CLI (แนะนำ)</value>
+  </data>
+
+</root>

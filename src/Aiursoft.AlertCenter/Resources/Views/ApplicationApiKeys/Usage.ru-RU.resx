@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Active" xml:space="preserve">
+    <value>Активен</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>Назад к API-ключам</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>Вызов HTTP API с помощью curl</value>
+  </data>
+  <data name="Change severity" xml:space="preserve">
+    <value>Изменение серьёзности</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>Комментарий</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Скопировано.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Копирование не удалось. Скопируйте выбранную команду вручную.</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Создание</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Отключена</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Редактировать</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Истёк</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>Срок действия</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Скоро истекает</value>
+  </data>
+  <data name="Granted Permissions:" xml:space="preserve">
+    <value>Выданные разрешения:</value>
+  </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>ID ключа</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Последнее использование</value>
+  </data>
+  <data name="Mitigate" xml:space="preserve">
+    <value>Митигация</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Никогда</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Срок действия не установлен</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Patch metadata" xml:space="preserve">
+    <value>Изменить метаданные</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Запрос</value>
+  </data>
+  <data name="Reopen" xml:space="preserve">
+    <value>Повторное открытие</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.AlertCenter.Client." xml:space="preserve">
+    <value>Замените YOUR_API_KEY на сохранённый вами ключ. Установите CLI глобально с помощью команды dotnet tool install -g Aiursoft.AlertCenter.Client.</value>
+  </data>
+  <data name="Resolve" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Send the application API key in the Authorization: Bearer header for incident ingestion or query endpoints." xml:space="preserve">
+    <value>Передавайте ключ API приложения в заголовке Authorization: Bearer для конечных точек приёма или запроса инцидентов.</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>Сохраните ключ как замаскированный секрет CI, а не коммитьте его в систему контроля версий.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Всего вызовов</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>Использование в CI / переменных окружения</value>
+  </data>
+  <data name="Use this application key to report, query, or update incidents via the AlertCenter CLI, SDK, or HTTP API." xml:space="preserve">
+    <value>Используйте этот ключ приложения для отчёта, запроса или обновления инцидентов через CLI, SDK или HTTP API AlertCenter.</value>
+  </data>
+  <data name="Use with AlertCenter CLI (Recommended)" xml:space="preserve">
+    <value>Использование с AlertCenter CLI (рекомендуется)</value>
+  </data>
+
+</root>

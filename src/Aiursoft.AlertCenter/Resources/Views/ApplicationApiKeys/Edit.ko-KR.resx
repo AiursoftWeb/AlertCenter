@@ -18,11 +18,47 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="API permissions" xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1년</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10년</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100년</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30일</value>
+  </data>
+  <data name="1 Day" xml:space="preserve">
+    <value>1일</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1개월</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1주</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1년</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10년</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100년</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>이 키가 어디에 사용되는지 식별하는 데 도움이 되는 이름입니다.</value>
+  </data>
+  <data name="API permissions" xml:space="preserve">
     <value>API 권한</value>
   </data>
   <data name="Back to API Keys" xml:space="preserve">
     <value>API 키로 돌아가기</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>취소</value>
   </data>
   <data name="Change incident severity" xml:space="preserve">
     <value>사건 심각도 변경</value>
@@ -33,17 +69,47 @@
   <data name="Create incidents" xml:space="preserve">
     <value>이벤트 생성</value>
   </data>
+  <data name="Created" xml:space="preserve">
+    <value>생성됨</value>
+  </data>
   <data name="Enabled" xml:space="preserve">
     <value>사용 가능</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>만료</value>
+  </data>
+  <data name="Expiration Time" xml:space="preserve">
+    <value>만료 시간</value>
+  </data>
+  <data name="Expiration cannot exceed 100 years from now." xml:space="preserve">
+    <value>만료일은 현재로부터 100년을 초과할 수 없습니다.</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>표시 이름</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>키 생성</value>
   </data>
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>이 통합에 필요한 작업만 부여하세요. 이 애플리케이션에 대해 보유 중인 권한만 부여할 수 있습니다.</value>
   </data>
+  <data name="Key ID" xml:space="preserve">
+    <value>키 ID</value>
+  </data>
   <data name="Key name" xml:space="preserve">
     <value>키 이름</value>
   </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>키는 자동으로 만료됩니다(최대 100년). 키를 교체하지 않고 나중에 만료 시간을 조정할 수 있습니다.</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>마지막 사용</value>
+  </data>
   <data name="Mitigate incidents" xml:space="preserve">
     <value>인시던트 완화</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>사용되지 않음</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>인시던트 메타데이터 패치</value>
@@ -59,6 +125,18 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>저장</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>변경 사항 저장</value>
+  </data>
+  <data name="Saving keeps the same key. Integrations do not need to update their credentials." xml:space="preserve">
+    <value>저장하면 동일한 키가 유지됩니다. 통합은 자격 증명을 업데이트할 필요가 없습니다.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>총 호출 수</value>
+  </data>
+  <data name="e.g. GitLab CI Reporter, Monitoring Webhook" xml:space="preserve">
+    <value>예: GitLab CI 리포터, 모니터링 웹훅</value>
   </data>
 
 </root>

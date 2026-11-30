@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="1 Day" xml:space="preserve">
+    <value>يوم واحد</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>شهر واحد</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>أسبوع واحد</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>سنة واحدة</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 سنوات</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 سنوات</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
+    <value>اسم يساعدك على تحديد مكان استخدام هذا المفتاح.</value>
+  </data>
+  <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
+    <value>السماح بالاعتراف بالحالات وتخفيفها وحلها. اتركه غير محدد للوصول للقراءة فقط.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Create Personal API Key" xml:space="preserve">
+    <value>إنشاء مفتاح API شخصي</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>تاريخ الانتهاء</value>
+  </data>
+  <data name="Friendly Name" xml:space="preserve">
+    <value>الاسم الوصفي</value>
+  </data>
+  <data name="Generate Key" xml:space="preserve">
+    <value>توليد المفتاح</value>
+  </data>
+  <data name="Generate a personal credential for the AlertCenter CLI or HTTP API using your account permissions." xml:space="preserve">
+    <value>أنشئ بيانات اعتماد شخصية لواجهة سطر الأوامر (CLI) أو واجهة HTTP API الخاصة بـ AlertCenter باستخدام صلاحيات حسابك.</value>
+  </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>تنتهي صلاحية المفاتيح تلقائيًا (بحد أقصى 100 سنوات). يمكنك تعديل وقت الانتهاء لاحقًا دون تدوير المفتاح.</value>
+  </data>
+  <data name="New Key Details" xml:space="preserve">
+    <value>تفاصيل المفتاح الجديد</value>
+  </data>
+  <data name="e.g. On-call Laptop CLI, Triage Bot" xml:space="preserve">
+    <value>مثال: سطر أوامر الحاسوب المحمول المناوب، روبوت الفرز</value>
+  </data>
+
+</root>

@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>API-sleutel</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>API-sleutel aangemaakt!</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>API-sleutelbeheer</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>API-sleutel aangemaakt</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-sleutel ingetrokken.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API-sleutel bijgewerkt.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Paginering van API-sleutels</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Acties</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Actief</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Actieve sleutels</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Alle</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>API-sleutels van de applicatie</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>Bij het aantal aanroepen tellen geauthenticeerde verzoeken mee, ook afgewezen bewerkingen. De tijden worden weergegeven in uw lokale tijdzone.</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Aanroepen omvatten geauthenticeerde verzoeken, inclusief afgewezen bewerkingen. U kunt de machtigingen of de vervaldatum (tot 100 jaar) aanpassen zonder de sleutel te roteren.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>Ernst wijzigen</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Filters wissen</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Kolomsortering</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>Opmerking</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>Koppel services met gescopeerde API-sleutels voor de applicatie</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Gekopieerd.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiëren</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Kopiëren mislukt. Kopieer het geselecteerde commando handmatig.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Aanmaken</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>API-sleutel aanmaken</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Maak je eerste sleutel</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Gemaakt</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>Aangemaakt op</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>Definitief verwijderen</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Ingeschakeld</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Bewerken</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>Voer de exacte sleutelnaam in om de verwijdering te bevestigen.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Verlopen</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Binnenkort verlopen</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Snelst verlopen</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filter op status</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>Inactieve sleutels</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Sleutel</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>Mitigeren</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Meeste aanroepen</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>Naam / Rechten</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Nooit</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Nieuwste eerst</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Volgende</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Geen API-sleutels komen overeen met uw huidige filter.</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>Nog geen API-sleutels. Maak een sleutel aan voor elke integratie met alleen de incidentrechten die nodig zijn.</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>Nog geen API-sleutels. Maak voor elke integratie een sleutel aan.</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>Geen vervaldatum ingesteld</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>Geen</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>Machtigingen</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Kopieer je nieuwe API-sleutel nu. Je kunt deze niet meer bekijken!</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Vorige</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>Opvragen</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Onlangs gebruikt</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>Opnieuw openen</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>Oplossen</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Intrekken</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>Toepassing-API-sleutel intrekken</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>Sla deze sleutel op in uw privéapplicatieconfiguratie of CI-secretskluis.</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Zoek API-sleutels</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>Zoek op naam of ID...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Eén keer weergegeven</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sorteer API-sleutels</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Status / Verlooptijd</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>Doel sleutel:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>Deze actie kan niet ongedaan worden gemaakt. Integraties die deze sleutel gebruiken, verliezen onmiddellijk toegang.</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>Deze toepassing is uitgeschakeld. Al zijn API-sleutels zijn inactief.</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>Deze sleutel wordt slechts één keer weergegeven. Sla deze op in de privéconfiguratie van je toepassing.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Totaal aantal oproepen</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>Gebruiksaanwijzing</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Gebruik</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Uw nieuwe API-sleutel</value>
   </data>
 
 </root>

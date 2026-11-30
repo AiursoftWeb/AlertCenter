@@ -21,14 +21,35 @@
       <data name="API Key" xml:space="preserve">
     <value>APIキー</value>
   </data>
+  <data name="API Key Created!" xml:space="preserve">
+    <value>APIキーが作成されました！</value>
+  </data>
   <data name="API Key Management" xml:space="preserve">
     <value>APIキー管理</value>
   </data>
   <data name="API Key created" xml:space="preserve">
     <value>APIキーを作成しました</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>APIキーは無効化されました。</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>APIキーが更新されました。</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>APIキーのページネーション</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>操作</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>アクティブ</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>有効なキー</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>すべて</value>
   </data>
   <data name="Application API Keys" xml:space="preserve">
     <value>アプリケーションのAPIキー</value>
@@ -42,17 +63,50 @@
   <data name="Calls include authenticated requests, including rejected operations. Times are shown in your local time zone." xml:space="preserve">
     <value>呼び出し数には、拒否された操作を含む認証済みリクエストが含まれます。時刻はお使いのローカルタイムゾーンで表示されます。</value>
   </data>
+  <data name="Calls include authenticated requests, including rejected operations. You can adjust permissions or expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>呼び出しには、認証済みリクエスト（拒否された操作を含む）が含まれます。シークレットのローテーションなしで、権限や有効期限（最大100年）を調整できます。</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
   <data name="Change severity" xml:space="preserve">
     <value>重要度を変更</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>列の並べ替え</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>コメント</value>
+  </data>
+  <data name="Connect services with scoped application API keys" xml:space="preserve">
+    <value>スコープ付きアプリケーションAPIキーでサービスに接続</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>コピーしました。</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>コピーに失敗しました。選択したコマンドを手動でコピーしてください。</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>作成</value>
   </data>
   <data name="Create API Key" xml:space="preserve">
     <value>APIキーを作成</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>最初のキーを作成する</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>作成</value>
   </data>
   <data name="Created on" xml:space="preserve">
     <value>作成日</value>
@@ -63,11 +117,29 @@
   <data name="Delete permanently" xml:space="preserve">
     <value>完全に削除</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>編集</value>
   </data>
   <data name="Enter the exact key name to confirm deletion." xml:space="preserve">
     <value>削除を確認するには、正確なキー名を入力してください。</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>期限切れ</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>まもなく期限切れ</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>最も早く期限切れ</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>ステータスで絞り込む</value>
+  </data>
+  <data name="Inactive Keys" xml:space="preserve">
+    <value>無効なキー</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>キー</value>
@@ -78,8 +150,32 @@
   <data name="Mitigate" xml:space="preserve">
     <value>緩和</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>呼び出し数が多い順</value>
+  </data>
+  <data name="Name / Permissions" xml:space="preserve">
+    <value>名前 / 権限</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>新しい順</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>現在のフィルターに一致するAPIキーはありません。</value>
+  </data>
+  <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
+    <value>APIキーはまだありません。各統合に対して、必要なインシデント権限のみを付与したキーを作成してください。</value>
+  </data>
   <data name="No API keys yet. Create a key for each integration." xml:space="preserve">
     <value>APIキーはまだありません。連携ごとにキーを作成してください。</value>
+  </data>
+  <data name="No Expiration Set" xml:space="preserve">
+    <value>有効期限なし</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>なし</value>
@@ -90,8 +186,17 @@
   <data name="Permissions" xml:space="preserve">
     <value>権限</value>
   </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>新しいAPIキーを今すぐコピーしてください。再度表示されることはありません！</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>前へ</value>
+  </data>
   <data name="Query" xml:space="preserve">
     <value>クエリ</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>最近使用</value>
   </data>
   <data name="Reopen" xml:space="preserve">
     <value>再開</value>
@@ -99,14 +204,56 @@
   <data name="Resolve" xml:space="preserve">
     <value>解決</value>
   </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>失効</value>
+  </data>
+  <data name="Revoke Application API Key" xml:space="preserve">
+    <value>アプリケーション API キーの失効</value>
+  </data>
+  <data name="Save this key in your private application configuration or CI secrets vault." xml:space="preserve">
+    <value>このキーは、アプリケーションの非公開設定やCIシークレット保管庫に保存してください。</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>APIキーを検索</value>
+  </data>
+  <data name="Search name or ID..." xml:space="preserve">
+    <value>名前またはIDを検索...</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>一度だけ表示</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>APIキーの並び替え</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>ステータス</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>ステータス / 有効期限</value>
+  </data>
+  <data name="Target key:" xml:space="preserve">
+    <value>対象キー:</value>
+  </data>
+  <data name="This action cannot be undone. Integrations using this key will immediately lose access." xml:space="preserve">
+    <value>この操作は元に戻せません。このキーを使用している統合は、すぐにアクセス権を失います。</value>
   </data>
   <data name="This application is disabled. All of its API keys are inactive." xml:space="preserve">
     <value>このアプリケーションは無効になっています。すべてのAPIキーが非アクティブです。</value>
   </data>
   <data name="This key is displayed only once. Save it in your private application configuration." xml:space="preserve">
     <value>このキーは一度だけ表示されます。アプリケーションの非公開設定に保存してください。</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>総呼び出し数</value>
+  </data>
+  <data name="Usage Guide" xml:space="preserve">
+    <value>使い方ガイド</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>新しいAPIキー</value>
   </data>
 
 </root>

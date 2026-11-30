@@ -18,23 +18,110 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>Kişisel bir API anahtarı, hesabınızın sahip olduğu yetkilerden daha fazla erişim hakkı vermez. Bunu Authorization: Bearer kullanarak gönderin. Gizli anahtarı değiştirmeden herhangi bir anahtarın kapsamını veya son kullanma süresini (en fazla 100 yıl) ayarlayabilirsiniz.</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API anahtarı iptal edildi.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API anahtarı güncellendi.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API anahtarları sayfalama</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>İşlemler</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktif Anahtarlar</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tümü</value>
   </data>
   <data name="Allow acknowledging, mitigating and resolving incidents. Leave unchecked for read-only access." xml:space="preserve">
     <value>Olayların onaylanmasına, azaltılmasına ve çözülmesine izin verin. Salt okunur erişim için işaretsiz bırakın.</value>
   </data>
+  <data name="Automate incident triage with personal API keys" xml:space="preserve">
+    <value>Kişisel API anahtarlarıyla olay triyajını otomatikleştirin</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Filtreleri Temizle</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sütun Sıralama</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Yeni Anahtar Oluştur</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>İlk Anahtarınızı Oluşturun</value>
+  </data>
+  <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
+    <value>Mevcut izinlerinizle AlertCenter CLI veya HTTP API üzerinden olaylara erişmek için kişisel bir API anahtarı oluşturun.</value>
+  </data>
   <data name="Create personal API key" xml:space="preserve">
     <value>Kişisel API anahtarı oluştur</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Oluşturulma</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Düzenle</value>
   </data>
   <data name="Expired" xml:space="preserve">
     <value>Süresi Doldu</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Süresi Dolmuş Anahtarlar</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>Son Kullanma</value>
   </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Yakında Sonlanacak</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>En Yakın Süresi Dolan</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Duruma göre filtrele</value>
+  </data>
+  <data name="Handle Incidents" xml:space="preserve">
+    <value>Olayları Yönet</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Son Kullanım</value>
+  </data>
+  <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
+    <value>Hesap yetkilerinizi kullanarak AlertCenter CLI ve HTTP API için kişisel kimlik bilgilerini yönetin.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>En Çok Çağrı</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Ad</value>
+  </data>
+  <data name="Name / Scope" xml:space="preserve">
+    <value>Ad / Kapsam</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Hiç</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>En Yeni Önce</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Güncel filtrenizle eşleşen API anahtarı yok.</value>
   </data>
   <data name="Permissions" xml:space="preserve">
     <value>İzinler</value>
@@ -42,17 +129,47 @@
   <data name="Personal API Keys" xml:space="preserve">
     <value>Kişisel API Anahtarları</value>
   </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="Read Only" xml:space="preserve">
+    <value>Salt Okunur</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Son Kullanılan</value>
+  </data>
   <data name="Revoke" xml:space="preserve">
     <value>Geri Al</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>API anahtarlarını ara</value>
+  </data>
+  <data name="Search name or scope..." xml:space="preserve">
+    <value>Ad veya kapsam ara...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>API anahtarlarını sırala</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Durum / Bitiş</value>
+  </data>
   <data name="This key is displayed only once. Save it securely now." xml:space="preserve">
     <value>Bu anahtar yalnızca bir kez görüntülenir. Şimdi güvenli bir şekilde kaydedin.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Toplam Çağrılar</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Kullan</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
     <value>Uygulamalarınızdaki olaylara erişmek için AlertCenter CLI ile kişisel bir anahtar kullanın. Anahtar, hesabınızın sahip olduğundan daha fazla erişim hakkı asla vermez.</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>Geçerlilik süresi (gün)</value>
+  </data>
+  <data name="Your Personal API Keys" xml:space="preserve">
+    <value>Kişisel API Anahtarlarınız</value>
   </data>
 
 </root>
