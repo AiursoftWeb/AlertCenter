@@ -16,7 +16,8 @@ public sealed class PersonalHandler : NavigationCommandHandlerBuilder
     protected override string Name => "personal";
     protected override string Description => "View and handle incidents across applications with a personal API key.";
     protected override CommandHandlerBuilder[] GetSubCommandHandlers() =>
-        [new PersonalListHandler(), new PersonalGetHandler(), new PersonalActionHandler("ack", "Acknowledge and take ownership."),
+        [new PersonalListHandler(), new PersonalGetHandler(), new PersonalCommentHandler(),
+            new PersonalActionHandler("ack", "Acknowledge and take ownership."),
             new PersonalActionHandler("mitigate", "Mark an acknowledged incident as mitigated."),
             new PersonalActionHandler("resolve", "Mark a mitigated incident as resolved.")];
 }
@@ -26,6 +27,8 @@ internal abstract class PersonalCommandHandler : ExecutableCommandHandlerBuilder
     private readonly Option<string> _server = new("--server") { Required = true, Description = "AlertCenter server base URL." };
     private readonly Option<string?> _apiKey = new("--api-key") { Description = "Personal key. Defaults to ALERTCENTER_PERSONAL_API_KEY. Never saved." };
     private readonly Option<bool> _json = new("--json") { Description = "Write the complete response as JSON." };
+
+    protected virtual bool SuggestVersionRefreshOnSuccess => true;
 
     protected override IEnumerable<Option> GetCommandOptions() => [_server, _apiKey, _json, .. PersonalOptions()];
     protected abstract IEnumerable<Option> PersonalOptions();
@@ -62,7 +65,7 @@ internal abstract class PersonalCommandHandler : ExecutableCommandHandlerBuilder
         else WriteHuman(output, response);
     }
 
-    private static void WriteHuman(TextWriter output, AiurResponse response)
+    private void WriteHuman(TextWriter output, AiurResponse response)
     {
         switch (response)
         {
@@ -88,7 +91,8 @@ internal abstract class PersonalCommandHandler : ExecutableCommandHandlerBuilder
                 break;
             default:
                 output.WriteLine(SafeLine(response.Message));
-                output.WriteLine("Run personal get to fetch the updated version before another change.");
+                if (SuggestVersionRefreshOnSuccess)
+                    output.WriteLine("Run personal get to fetch the updated version before another change.");
                 break;
         }
     }
@@ -131,6 +135,18 @@ internal sealed class PersonalGetHandler : PersonalCommandHandler
     protected override IEnumerable<Option> PersonalOptions() => [_id, _page];
     protected override async Task<AiurResponse> InvokeAsync(AlertCenterPersonalClient client, ParseResult context) =>
         await client.GetAsync(context.GetValue(_id), context.GetValue(_page));
+}
+
+internal sealed class PersonalCommentHandler : PersonalCommandHandler
+{
+    private readonly Option<Guid> _id = new("--id") { Required = true, Description = "Incident ID." };
+    private readonly Option<string> _markdown = new("--markdown") { Required = true, Description = "Comment Markdown, up to 4,000 characters." };
+    protected override string Name => "comment";
+    protected override string Description => "Append a Markdown comment without changing the incident state or sending notifications.";
+    protected override bool SuggestVersionRefreshOnSuccess => false;
+    protected override IEnumerable<Option> PersonalOptions() => [_id, _markdown];
+    protected override Task<AiurResponse> InvokeAsync(AlertCenterPersonalClient client, ParseResult context) =>
+        client.CommentAsync(context.GetValue(_id), context.GetValue(_markdown)!);
 }
 
 internal sealed class PersonalActionHandler(string name, string description) : PersonalCommandHandler

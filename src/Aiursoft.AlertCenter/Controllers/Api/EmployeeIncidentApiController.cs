@@ -148,10 +148,18 @@ public abstract class EmployeeIncidentApiController(
         return ActionResult(result.StatusCode, result.Error);
     }
 
-    protected IActionResult ActionResult(int status, string? error) => this.Protocol(status switch
+    protected async Task<IActionResult> AddComment(Guid id, MobileCommentRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await new IncidentCommentService(Db, Access, new StringLocalizer<IncidentCommentService>(Localizers))
+            .AddAsync(User, new AddIncidentCommentRequest { IncidentId = id, Markdown = request.Markdown }, cancellationToken);
+        return ActionResult(result.StatusCode, result.Error, "Comment added.");
+    }
+
+    protected IActionResult ActionResult(int status, string? error, string? successMessage = null) => this.Protocol(status switch
     {
         200 => Code.JobDone, 403 => Code.Unauthorized, 404 => Code.NotFound, 409 => Code.Conflict, _ => Code.InvalidInput
-    }, error ?? (status == 200 ? "Incident updated." : "The incident could not be updated."));
+    }, error ?? (status == 200 ? successMessage ?? "Incident updated." : "The incident could not be updated."));
 
     private static DateTimeOffset Utc(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));
     private static DateTimeOffset? Utc(DateTime? value) => value.HasValue ? Utc(value.Value) : null;

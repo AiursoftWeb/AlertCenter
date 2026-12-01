@@ -14,6 +14,40 @@ namespace Aiursoft.AlertCenter.Tests.Sdk;
 public sealed class AlertCenterApiClientTests
 {
     [TestMethod]
+    public async Task PersonalClientCommentUsesBearerJsonAndDoesNotRetryAppends()
+    {
+        using var handler = new RecordingHandler();
+        await using var services = BuildProvider(handler, new RotatingKeyProvider());
+        var client = new AlertCenterPersonalClient(
+            services.GetRequiredService<AiurProtocolClient>(),
+            "https://alerts.example/center/",
+            "acpat_personal_key");
+        var id = Guid.NewGuid();
+        const string markdown = "**Root cause:** Runner graceful shutdown";
+
+        await client.CommentAsync(id, markdown);
+        Assert.AreEqual($"https://alerts.example/center/api/v1/personal/incidents/{id}/comments", handler.RequestUri?.ToString());
+        Assert.AreEqual(HttpMethod.Post, handler.Method);
+        Assert.AreEqual("application/json", handler.ContentType);
+        Assert.AreEqual("Bearer acpat_personal_key", handler.Authorization);
+        Assert.AreEqual(markdown, JObject.Parse(handler.Body!)["markdown"]!.Value<string>());
+
+        var request = new MobileCommentRequest { Markdown = "Follow-up verification" };
+        await client.CommentAsync(id, request);
+        Assert.AreEqual(request.Markdown, JObject.Parse(handler.Body!)["markdown"]!.Value<string>());
+        Assert.AreEqual(2, handler.CallCount);
+
+        using var failedHandler = new RecordingHandler { Fail = true };
+        await using var failedServices = BuildProvider(failedHandler, new RotatingKeyProvider());
+        var failingClient = new AlertCenterPersonalClient(
+            failedServices.GetRequiredService<AiurProtocolClient>(),
+            "https://alerts.example/center/",
+            "acpat_personal_key");
+        await Assert.ThrowsAsync<HttpRequestException>(() => failingClient.CommentAsync(id, markdown));
+        Assert.AreEqual(1, failedHandler.CallCount);
+    }
+
+    [TestMethod]
     public async Task CommentUsesJsonCurrentCredentialAndDoesNotRetryAppends()
     {
         using var handler = new RecordingHandler();
