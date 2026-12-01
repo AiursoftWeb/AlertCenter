@@ -18,8 +18,29 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="View by application:" xml:space="preserve">
+      <data name="My on-call shifts: {0}" xml:space="preserve">
+    <value>Moji smjene dežurstva: {0}</value>
+  </data>
+  <data name="Shift: {0} – {1} ({2})" xml:space="preserve">
+    <value>Smjena: {0} – {1} ({2})</value>
+  </data>
+  <data name="Team schedule: {0}" xml:space="preserve">
+    <value>Raspored tima: {0}</value>
+  </data>
+  <data name="Unresolved incidents: {0} total ({1}), {2} unacknowledged" xml:space="preserve">
+    <value>Neriješeni incidenti: {0} ukupno ({1}), {2} nepotvrđeno</value>
+  </data>
+  <data name="View by application:" xml:space="preserve">
     <value>Pregled po aplikaciji:</value>
+  </data>
+  <data name="You are now on call: {0}" xml:space="preserve">
+    <value>Sada ste na dežurstvu: {0}</value>
+  </data>
+  <data name="{0} ({1} incidents)" xml:space="preserve">
+    <value>{0} ({1} incidenata)</value>
+  </data>
+  <data name="{0} more applications" xml:space="preserve">
+    <value>{0} dodatnih aplikacija</value>
   </data>
 
 </root>

@@ -30,6 +30,9 @@
   <data name="Back to Team List" xml:space="preserve">
     <value>Retour à la liste des équipes</value>
   </data>
+  <data name="Bind a scheduling template before regenerating shifts." xml:space="preserve">
+    <value>Liez un modèle de planification avant de régénérer les créneaux.</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>SMS d&apos;appel intégré</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Regenerate schedule" xml:space="preserve">
     <value>Régénérer le planning</value>
+  </data>
+  <data name="Regeneration requires at least {0} rotation queue members." xml:space="preserve">
+    <value>La régénération nécessite au moins {0} membres de la file de rotation.</value>
   </data>
   <data name="Reset saved schedule" xml:space="preserve">
     <value>Réinitialiser l&apos;horaire enregistré</value>

@@ -30,6 +30,9 @@
   <data name="Back to Team List" xml:space="preserve">
     <value>팀 목록으로 돌아가기</value>
   </data>
+  <data name="Bind a scheduling template before regenerating shifts." xml:space="preserve">
+    <value>교대를 재생성하기 전에 일정 템플릿을 연결하세요.</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>내장 온콜 SMS</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Regenerate schedule" xml:space="preserve">
     <value>스케줄 재생성</value>
+  </data>
+  <data name="Regeneration requires at least {0} rotation queue members." xml:space="preserve">
+    <value>재생성하려면 최소 {0}명의 로테이션 대기열 멤버가 필요합니다.</value>
   </data>
   <data name="Reset saved schedule" xml:space="preserve">
     <value>저장된 일정 초기화</value>

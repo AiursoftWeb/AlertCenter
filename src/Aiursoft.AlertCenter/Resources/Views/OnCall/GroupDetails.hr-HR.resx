@@ -30,6 +30,9 @@
   <data name="Back to Team List" xml:space="preserve">
     <value>Natrag na popis timova</value>
   </data>
+  <data name="Bind a scheduling template before regenerating shifts." xml:space="preserve">
+    <value>Povežite predložak rasporeda prije ponovnog generiranja smjena.</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>Ugrađene SMS poruke za dežurstvo</value>
   </data>
@@ -117,6 +120,9 @@
   <data name="Regenerate schedule" xml:space="preserve">
     <value>Regeneriraj raspored</value>
   </data>
+  <data name="Regeneration requires at least {0} rotation queue members." xml:space="preserve">
+    <value>Regeneracija zahtijeva najmanje {0} članova rotacijske redoslijeda.</value>
+  </data>
   <data name="Reset saved schedule" xml:space="preserve">
     <value>Poništi sprema raspored</value>
   </data>
@@ -167,6 +173,9 @@
   </data>
   <data name="View on-call schedule" xml:space="preserve">
     <value>Pogledaj raspored dežurstava</value>
+  </data>
+  <data name="Will delete {0} future shifts and {1} historical shifts. Existing incidents retain their on-call records." xml:space="preserve">
+    <value>Bit će izbrisano {0} budućih smjena i {1} povijesnih smjena. Postojeći incidenti zadržavaju svoje zapise o dežurstvu.</value>
   </data>
 
 </root>

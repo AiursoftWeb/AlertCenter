@@ -129,6 +129,9 @@
   <data name="Incident resolved: {0}" xml:space="preserve">
     <value>Το περιστατικό επιλύθηκε: {0}</value>
   </data>
+  <data name="Incomplete" xml:space="preserve">
+    <value>Ανεπίλυτο</value>
+  </data>
   <data name="Initiate dispatch request" xml:space="preserve">
     <value>Έναρξη αιτήματος αποστολής</value>
   </data>
@@ -155,6 +158,9 @@
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Οι επαναλήψεις αποστολής email για την εφημερία χρησιμοποιούν πάντα τα στιγμιότυπα OCE και CC που καταγράφηκαν κατά την τοποθέτηση του μηνύματος στην ουρά και δεν ανακατευθύνονται στο τρέχον προσωπικό εφημερίας. Δεν είναι δυνατές επαναλήψεις αν δεν υπάρχει έγκυρο στιγμιότυπο.</value>
+  </data>
+  <data name="Pending dispatch" xml:space="preserve">
+    <value>Πεندینگ αποστολή</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Ενεργοποιήστε πρώτα το κανάλι προορισμού.</value>

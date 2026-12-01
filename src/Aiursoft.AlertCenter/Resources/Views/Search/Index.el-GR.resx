@@ -33,17 +33,26 @@
   <data name="Keyword search" xml:space="preserve">
     <value>Αναζήτηση λέξεων-κλειδιών</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>Μετριασμένο</value>
+  </data>
   <data name="Next page" xml:space="preserve">
     <value>Επόμενη σελίδα</value>
   </data>
   <data name="No matching incidents" xml:space="preserve">
     <value>Καμία ταιριακή περιστατική</value>
   </data>
+  <data name="Page {0}" xml:space="preserve">
+    <value>Σελίδα {0}</value>
+  </data>
   <data name="Previous page" xml:space="preserve">
     <value>Προηγούμενη σελίδα</value>
   </data>
   <data name="Received at" xml:space="preserve">
     <value>Λήφθηκε στις</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Επιλυμένο</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Αναζήτηση</value>
@@ -71,6 +80,12 @@
   </data>
   <data name="Try different search terms." xml:space="preserve">
     <value>Δοκιμάστε διαφορετικούς όρους αναζήτησης.</value>
+  </data>
+  <data name="Unmitigated" xml:space="preserve">
+    <value>Χωρίς μετριασμό</value>
+  </data>
+  <data name="{0} matching incidents you can access" xml:space="preserve">
+    <value>{0} συμβάντα που ταιριάζουν και μπορείτε να προσεγγίσετε</value>
   </data>
 
 </root>

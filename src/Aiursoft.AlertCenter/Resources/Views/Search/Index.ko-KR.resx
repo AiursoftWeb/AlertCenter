@@ -33,17 +33,26 @@
   <data name="Keyword search" xml:space="preserve">
     <value>키워드 검색</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>완화됨</value>
+  </data>
   <data name="Next page" xml:space="preserve">
     <value>다음 페이지</value>
   </data>
   <data name="No matching incidents" xml:space="preserve">
     <value>일치하는 인시던트가 없습니다</value>
   </data>
+  <data name="Page {0}" xml:space="preserve">
+    <value>페이지 {0}</value>
+  </data>
   <data name="Previous page" xml:space="preserve">
     <value>이전 페이지</value>
   </data>
   <data name="Received at" xml:space="preserve">
     <value>수신일</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>해결됨</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>검색</value>
@@ -71,6 +80,12 @@
   </data>
   <data name="Try different search terms." xml:space="preserve">
     <value>다른 검색어로 시도해 보세요.</value>
+  </data>
+  <data name="Unmitigated" xml:space="preserve">
+    <value>미완화</value>
+  </data>
+  <data name="{0} matching incidents you can access" xml:space="preserve">
+    <value>{0}개의 액세스 가능한 일치하는 사건</value>
   </data>
 
 </root>

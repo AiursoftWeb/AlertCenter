@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>Ηλεκτρονικό ταχυδρομείο</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>Email για {0}</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>Πώς λειτουργεί αυτή η πολιτική</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>Εντός εφαρμογής</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>Ειδοποιήσεις εντός εφαρμογής για {0}</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>Επιλύθηκε συμβάν</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>SMS για {0}</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>Γεγονότα ειδοποιήσεων SMS</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>Η ρύθμιση «Εμφάνιση στις λίστες» καθορίζει την προεπιλεγμένη λίστα περιστατικών, τον πίνακα ελέγχου και τις καταμετρήσεις στις εφαρμογές. Τα ρητά φίλτρα σοβαρότητας μπορούν να εντοπίσουν και τα κρυφά περιστατικά. Τα δικαιώματα πρόσβασης εφαρμόζονται πάντα.</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>Εμφάνιση {0} στις λίστες</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Αυτή είναι η παγκόσμια οροφή ειδοποιήσεων. Μια εφαρμογή πρέπει επίσης να έχει ενεργοποιημένο κανάλι και να εγγραφεί στο επίπεδο βαρύτητας. Το email on-call χρησιμοποιεί τη στήλη Email, και το SMS on-call (όταν είναι ενεργοποιημένο στην ομάδα on-call) χρησιμοποιεί τη στήλη SMS μαζί με τους διακόπτες συμβάντων ειδοποίησης SMS.</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>Webhook για {0}</value>
   </data>
 
 </root>

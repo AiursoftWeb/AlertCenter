@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>อีเมล</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>อีเมลสำหรับ {0}</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>วิธีการทำงานของนโยบายนี้</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>ภายในแอป</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>การแจ้งเตือนในแอปสำหรับ {0}</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>เหตุการณ์ได้รับการบรรเทาแล้ว</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>SMS สำหรับ {0}</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>เหตุการณ์การแจ้งเตือน SMS</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>การแสดงในรายการจะกำหนดรายการเหตุการณ์ แดชบอร์ด และจำนวนแอปพลิเคชันที่แสดงเป็นค่าเริ่มต้น ตัวกรองระดับความรุนแรงที่ระบุโดยตรงยังคงค้นหาเหตุการณ์ที่ซ่อนอยู่ได้ ระบบจะบังคับใช้สิทธิ์การเข้าถึงเสมอ</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>แสดง {0} ในรายการ</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>นี่คือเพดานการแจ้งเตือนระดับทั่วโลก แอปพลิเคชันต้องมีช่องทางการแจ้งเตือนที่เปิดใช้งานอยู่และสมัครรับความรุนแรงระดับนั้นด้วย อีเมลสำหรับทีมเวรจะใช้คอลัมน์ Email และ SMS สำหรับทีมเวร (เมื่อเปิดใช้งานในทีมเวร) จะใช้คอลัมน์ SMS ร่วมกับสวิตช์เหตุการณ์การแจ้งเตือน SMS</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>Webhook สำหรับ {0}</value>
   </data>
 
 </root>

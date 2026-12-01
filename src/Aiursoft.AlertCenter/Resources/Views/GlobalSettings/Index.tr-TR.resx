@@ -21,6 +21,12 @@
       <data name="Actions" xml:space="preserve">
     <value>Eylemler</value>
   </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Yapılandırıldı</value>
+  </data>
+  <data name="Configured - enter a new value to replace" xml:space="preserve">
+    <value>Yapılandırıldı - değiştirmek için yeni bir değer girin</value>
+  </data>
   <data name="Description" xml:space="preserve">
     <value>Açıklama</value>
   </data>
@@ -30,11 +36,17 @@
   <data name="Enabled" xml:space="preserve">
     <value>Etkin</value>
   </data>
+  <data name="Enter secret" xml:space="preserve">
+    <value>Gizli değeri girin</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Genel Ayarlar</value>
   </data>
   <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
     <value>Genel uygulama ayarlarını yönetin. Yapılandırma geçersiz kılmaları salt okunurdur.</value>
+  </data>
+  <data name="Not configured" xml:space="preserve">
+    <value>Yapılandırılmadı</value>
   </data>
   <data name="Reset" xml:space="preserve">
     <value>Sıfırla</value>
@@ -53,6 +65,9 @@
   </data>
   <data name="This setting is overridden by configuration." xml:space="preserve">
     <value>Bu ayar yapılandırması tarafından geçersiz kılınmıştır.</value>
+  </data>
+  <data name="Validation errors" xml:space="preserve">
+    <value>Doğrulama hataları</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>Değer</value>

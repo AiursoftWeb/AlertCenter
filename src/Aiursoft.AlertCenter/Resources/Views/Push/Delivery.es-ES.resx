@@ -129,6 +129,9 @@
   <data name="Incident resolved: {0}" xml:space="preserve">
     <value>Incidente resuelto: {0}</value>
   </data>
+  <data name="Incomplete" xml:space="preserve">
+    <value>Incompleto</value>
+  </data>
   <data name="Initiate dispatch request" xml:space="preserve">
     <value>Iniciar solicitud de envío</value>
   </data>
@@ -155,6 +158,9 @@
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Los reintentos de correo electrónico de guardia siempre utilizan las instantáneas de OCE y CC tomadas cuando se puso el mensaje en cola, y no se redirigen al personal de guardia actual. No se pueden realizar reintentos si no existe ninguna instantánea válida.</value>
+  </data>
+  <data name="Pending dispatch" xml:space="preserve">
+    <value>Pendiente de envío</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Activa primero el canal de destino.</value>

@@ -33,17 +33,26 @@
   <data name="Keyword search" xml:space="preserve">
     <value>Avainsanasets</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>Mitigoitu</value>
+  </data>
   <data name="Next page" xml:space="preserve">
     <value>Seuraava sivu</value>
   </data>
   <data name="No matching incidents" xml:space="preserve">
     <value>Ei vastaavia tapahtumia</value>
   </data>
+  <data name="Page {0}" xml:space="preserve">
+    <value>Sivu {0}</value>
+  </data>
   <data name="Previous page" xml:space="preserve">
     <value>Edellinen sivu</value>
   </data>
   <data name="Received at" xml:space="preserve">
     <value>Vastaanotettu</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Ratkaistu</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Hae</value>
@@ -71,6 +80,12 @@
   </data>
   <data name="Try different search terms." xml:space="preserve">
     <value>Kokeile eri hakusanoja.</value>
+  </data>
+  <data name="Unmitigated" xml:space="preserve">
+    <value>Ei lievennetty</value>
+  </data>
+  <data name="{0} matching incidents you can access" xml:space="preserve">
+    <value>{0} hakua vastaavaa tapahtumaa, joihin sinulla on pääsy</value>
   </data>
 
 </root>

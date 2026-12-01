@@ -66,11 +66,17 @@
   <data name="Comment on incidents" xml:space="preserve">
     <value>사고에 댓글 달기</value>
   </data>
+  <data name="Create API Key" xml:space="preserve">
+    <value>API 키 생성</value>
+  </data>
   <data name="Create incidents" xml:space="preserve">
     <value>이벤트 생성</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>생성됨</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>API 키 편집</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>사용 가능</value>
@@ -93,6 +99,9 @@
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>이 통합에 필요한 작업만 부여하세요. 이 애플리케이션에 대해 보유 중인 권한만 부여할 수 있습니다.</value>
   </data>
+  <data name="Key Details" xml:space="preserve">
+    <value>키 정보</value>
+  </data>
   <data name="Key ID" xml:space="preserve">
     <value>키 ID</value>
   </data>
@@ -110,6 +119,9 @@
   </data>
   <data name="Never" xml:space="preserve">
     <value>사용되지 않음</value>
+  </data>
+  <data name="New Key Details" xml:space="preserve">
+    <value>새로운 키 세부 정보</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>인시던트 메타데이터 패치</value>

@@ -84,6 +84,9 @@
   <data name="Shift end must be after its start." xml:space="preserve">
     <value>Kraj smjene mora biti nakon početka.</value>
   </data>
+  <data name="Staff per shift exceeds the member count of these teams with automatic extension enabled: {0}." xml:space="preserve">
+    <value>Broj osoblja po smjeni premašuje broj članova ovih timova s omogućenim automatskim produženjem: {0}.</value>
+  </data>
   <data name="Staff per shift must not exceed the rotation queue size." xml:space="preserve">
     <value>Broj osoblja po smjeni ne smije premašiti veličinu rotacijske redoslijeda.</value>
   </data>

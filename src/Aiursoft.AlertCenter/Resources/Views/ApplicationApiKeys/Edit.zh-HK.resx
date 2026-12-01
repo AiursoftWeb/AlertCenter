@@ -66,11 +66,17 @@
   <data name="Comment on incidents" xml:space="preserve">
     <value>對事件作出註釋</value>
   </data>
+  <data name="Create API Key" xml:space="preserve">
+    <value>建立 API 金鑰</value>
+  </data>
   <data name="Create incidents" xml:space="preserve">
     <value>建立事故</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>建立時間</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>編輯 API 金鑰</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>已啟用</value>
@@ -93,6 +99,9 @@
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>只授予此整合所需的操作。你可以授予你在此應用程式中持有的權限。</value>
   </data>
+  <data name="Key Details" xml:space="preserve">
+    <value>金鑰詳情</value>
+  </data>
   <data name="Key ID" xml:space="preserve">
     <value>金鑰 ID</value>
   </data>
@@ -110,6 +119,9 @@
   </data>
   <data name="Never" xml:space="preserve">
     <value>從未</value>
+  </data>
+  <data name="New Key Details" xml:space="preserve">
+    <value>新金鑰詳情</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>更新事故中繼資料</value>

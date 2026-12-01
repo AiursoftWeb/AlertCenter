@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>E-mail</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>E-mail dla {0}</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>Jak działa ta zasada</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>W aplikacji</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>Powiadomienia w aplikacji dla {0}</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>Wydarzenie złagodzone</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>SMS dla {0}</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>Zdarzenia powiadomień SMS</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>Opcja „Wyświetlaj na listach” określa domyślną listę incydentów oraz liczniki na pulpicie i przy aplikacjach. Incydenty ukryte na listach nadal można znaleźć za pomocą jawnych filtrów ważności. Uprawnienia dostępu są zawsze egzekwowane.</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>Pokaż {0} na listach</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>To jest globalny limit powiadomień. Aplikacja musi również mieć włączony kanał i subskrybować odpowiednią wagę zdarzenia. E-mail dyżurujący używa kolumny E-mail, a SMS dyżurujący (gdy jest włączony w zespole dyżurującym) używa kolumny SMS wraz z przełącznikami zdarzeń powiadomień SMS.</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>Webhook dla {0}</value>
   </data>
 
 </root>

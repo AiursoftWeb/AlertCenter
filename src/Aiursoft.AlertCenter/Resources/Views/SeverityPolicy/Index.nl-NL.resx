@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>E-mail</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>E-mail voor {0}</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>Hoe dit beleid werkt</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>In-app</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>In-app-meldingen voor {0}</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>Incident gemitigeerd</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>SMS voor {0}</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>SMS-meldingsgebeurtenissen</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>Toon in lijsten beheert de standaard incidentenlijst, dashboard- en applicatieaantallen. Expliciete ernstfilters kunnen nog steeds verborgen incidenten vinden. Toegangsrechten worden altijd afgedwongen.</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>Toon {0} in lijsten</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Dit is het globale meldingsplafond. Een toepassing moet ook een ingeschakeld kanaal hebben en zich abonneren op de ernst. On-call e-mail gebruikt de kolom E-mail, en on-call SMS (wanneer ingeschakeld op het on-call team) gebruikt de kolom SMS samen met de SMS-meldingsgebeurtenisschakelaars.</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>Webhook voor {0}</value>
   </data>
 
 </root>

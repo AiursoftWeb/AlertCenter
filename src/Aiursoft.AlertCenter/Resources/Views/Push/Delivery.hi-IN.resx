@@ -129,6 +129,9 @@
   <data name="Incident resolved: {0}" xml:space="preserve">
     <value>घटना का समाधान हो गया: {0}</value>
   </data>
+  <data name="Incomplete" xml:space="preserve">
+    <value>अपूर्ण</value>
+  </data>
   <data name="Initiate dispatch request" xml:space="preserve">
     <value>डिस्पैच अनुरोध प्रारंभ करें</value>
   </data>
@@ -155,6 +158,9 @@
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>ऑन-कॉल ईमेल के पुनः प्रयासों में हमेशा संदेश कतार में डाले जाने के समय के OCE और CC स्नैपशॉट का ही उपयोग होता है; इन्हें मौजूदा ऑन-कॉल कर्मियों की ओर पुनर्निर्देशित नहीं किया जाता। कोई मान्य स्नैपशॉट उपलब्ध न होने पर पुनः प्रयास नहीं किए जा सकते।</value>
+  </data>
+  <data name="Pending dispatch" xml:space="preserve">
+    <value>डिस्पैच लंबित</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>कृपया पहले लक्ष्य चैनल सक्षम करें।</value>

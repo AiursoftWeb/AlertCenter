@@ -18,8 +18,29 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="View by application:" xml:space="preserve">
+      <data name="My on-call shifts: {0}" xml:space="preserve">
+    <value>My on-call shifts: {0}</value>
+  </data>
+  <data name="Shift: {0} – {1} ({2})" xml:space="preserve">
+    <value>Shift: {0} – {1} ({2})</value>
+  </data>
+  <data name="Team schedule: {0}" xml:space="preserve">
+    <value>Team schedule: {0}</value>
+  </data>
+  <data name="Unresolved incidents: {0} total ({1}), {2} unacknowledged" xml:space="preserve">
+    <value>Unresolved incidents: {0} total ({1}), {2} unacknowledged</value>
+  </data>
+  <data name="View by application:" xml:space="preserve">
     <value>View by application:</value>
+  </data>
+  <data name="You are now on call: {0}" xml:space="preserve">
+    <value>You are now on call: {0}</value>
+  </data>
+  <data name="{0} ({1} incidents)" xml:space="preserve">
+    <value>{0} ({1} incidents)</value>
+  </data>
+  <data name="{0} more applications" xml:space="preserve">
+    <value>{0} more applications</value>
   </data>
 
 </root>

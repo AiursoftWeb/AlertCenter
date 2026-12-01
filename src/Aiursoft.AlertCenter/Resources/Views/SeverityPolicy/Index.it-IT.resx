@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>E-mail</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>Email per {0}</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>Come funziona questa norma</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>Nell’app</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>Notifiche in-app per {0}</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>Incident mitigato</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>SMS per {0}</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>Eventi di notifica SMS</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>Mostra negli elenchi determina l’elenco predefinito degli incidenti, i conteggi nella dashboard e quelli delle applicazioni. I filtri espliciti per gravità possono comunque trovare gli incidenti nascosti. Le autorizzazioni di accesso vengono sempre applicate.</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>Mostra {0} nelle liste</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Questo è il limite globale delle notifiche. Un&apos;applicazione deve anche disporre di un canale abilitato e essere abbonata alla gravità. L&apos;email on-call utilizza la colonna Email, e l&apos;SMS on-call (quando abilitato sul team on-call) utilizza la colonna SMS insieme agli interruttori di evento di notifica SMS.</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>Webhook per {0}</value>
   </data>
 
 </root>

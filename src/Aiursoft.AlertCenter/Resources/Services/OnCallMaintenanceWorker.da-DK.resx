@@ -18,8 +18,29 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="View by application:" xml:space="preserve">
+      <data name="My on-call shifts: {0}" xml:space="preserve">
+    <value>Mine vagter: {0}</value>
+  </data>
+  <data name="Shift: {0} – {1} ({2})" xml:space="preserve">
+    <value>Vagt: {0} – {1} ({2})</value>
+  </data>
+  <data name="Team schedule: {0}" xml:space="preserve">
+    <value>Holdets plan: {0}</value>
+  </data>
+  <data name="Unresolved incidents: {0} total ({1}), {2} unacknowledged" xml:space="preserve">
+    <value>Udløste hændelser: {0} i alt ({1}), {2} ubekræftet</value>
+  </data>
+  <data name="View by application:" xml:space="preserve">
     <value>Vis efter applikation:</value>
+  </data>
+  <data name="You are now on call: {0}" xml:space="preserve">
+    <value>Du er nu vagt: {0}</value>
+  </data>
+  <data name="{0} ({1} incidents)" xml:space="preserve">
+    <value>{0} ({1} hændelser)</value>
+  </data>
+  <data name="{0} more applications" xml:space="preserve">
+    <value>{0} flere applikationer</value>
   </data>
 
 </root>

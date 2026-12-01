@@ -33,17 +33,26 @@
   <data name="Keyword search" xml:space="preserve">
     <value>Поисковый запрос по ключевым словам</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>Снижено</value>
+  </data>
   <data name="Next page" xml:space="preserve">
     <value>Следующая страница</value>
   </data>
   <data name="No matching incidents" xml:space="preserve">
     <value>Нет соответствующих инцидентов</value>
   </data>
+  <data name="Page {0}" xml:space="preserve">
+    <value>Страница {0}</value>
+  </data>
   <data name="Previous page" xml:space="preserve">
     <value>Предыдущая страница</value>
   </data>
   <data name="Received at" xml:space="preserve">
     <value>Получено</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Устранено</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Поиск</value>
@@ -71,6 +80,12 @@
   </data>
   <data name="Try different search terms." xml:space="preserve">
     <value>Попробуйте другие поисковые запросы.</value>
+  </data>
+  <data name="Unmitigated" xml:space="preserve">
+    <value>Неустранённый</value>
+  </data>
+  <data name="{0} matching incidents you can access" xml:space="preserve">
+    <value>{0} доступных вам инцидентов, соответствующих запросу</value>
   </data>
 
 </root>

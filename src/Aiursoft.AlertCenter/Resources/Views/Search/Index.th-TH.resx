@@ -33,17 +33,26 @@
   <data name="Keyword search" xml:space="preserve">
     <value>การค้นหาด้วยคำหลัก</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>ได้รับการบรรเทาแล้ว</value>
+  </data>
   <data name="Next page" xml:space="preserve">
     <value>หน้าถัดไป</value>
   </data>
   <data name="No matching incidents" xml:space="preserve">
     <value>ไม่พบเหตุการณ์ที่ตรงกับเงื่อนไข</value>
   </data>
+  <data name="Page {0}" xml:space="preserve">
+    <value>หน้า {0}</value>
+  </data>
   <data name="Previous page" xml:space="preserve">
     <value>หน้าก่อนหน้า</value>
   </data>
   <data name="Received at" xml:space="preserve">
     <value>วันที่รับ</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>แก้ไขแล้ว</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>ค้นหา</value>
@@ -71,6 +80,12 @@
   </data>
   <data name="Try different search terms." xml:space="preserve">
     <value>ลองใช้คำค้นหาอื่น ๆ ดู</value>
+  </data>
+  <data name="Unmitigated" xml:space="preserve">
+    <value>ยังไม่ได้รับการบรรเทา</value>
+  </data>
+  <data name="{0} matching incidents you can access" xml:space="preserve">
+    <value>เหตุการณ์ที่ตรงกัน {0} รายการที่คุณสามารถเข้าถึงได้</value>
   </data>
 
 </root>

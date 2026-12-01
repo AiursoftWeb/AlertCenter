@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>電郵</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>{0} 的電子郵件</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>此政策的運作方式</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>應用程式內</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>{0} 嘅應用程式內通知</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>事故已緩解</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>{0} 嘅 SMS</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>SMS 通知事件</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>「在清單中顯示」會控制預設事故清單、儀表板及應用程式中的數量。明確指定嚴重程度的篩選條件仍可找到隱藏的事故。系統一律會強制執行存取權限。</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>在列表中顯示 {0}</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>這是全局通知上限。應用程式必須啟用頻道並訂閱嚴重程度。值班電郵使用「電郵」欄，值班短訊（當值班團隊啟用時）則使用「短訊」欄，並配合短訊通知事件開關。</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>{0} 的 Webhook</value>
   </data>
 
 </root>

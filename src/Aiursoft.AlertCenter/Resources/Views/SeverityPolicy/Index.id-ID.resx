@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>Email</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>Email untuk {0}</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>Cara kerja kebijakan ini</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>Di aplikasi</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>Notifikasi dalam aplikasi untuk {0}</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>Insiden dimitigasi</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>SMS untuk {0}</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>Peristiwa notifikasi SMS</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>&quot;Tampilkan dalam daftar&quot; mengontrol daftar insiden default, dasbor, dan penghitungan aplikasi. Filter tingkat keparahan eksplisit masih dapat menemukan insiden yang tersembunyi. Izin akses selalu diberlakukan.</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>Tampilkan {0} dalam daftar</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Ini adalah batas atas notifikasi global. Aplikasi juga harus memiliki saluran yang diaktifkan dan berlangganan ke tingkat keparahan. Email on-call menggunakan kolom Email, dan SMS on-call (jika diaktifkan pada tim on-call) menggunakan kolom SMS bersama dengan sakelar peristiwa notifikasi SMS.</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>Webhook untuk {0}</value>
   </data>
 
 </root>

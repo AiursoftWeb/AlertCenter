@@ -30,6 +30,9 @@
   <data name="Back to Team List" xml:space="preserve">
     <value>返回團隊列表</value>
   </data>
+  <data name="Bind a scheduling template before regenerating shifts." xml:space="preserve">
+    <value>重新生成班次前，請先綁定排班模板。</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>內建值班短訊</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Regenerate schedule" xml:space="preserve">
     <value>重新生成排班</value>
+  </data>
+  <data name="Regeneration requires at least {0} rotation queue members." xml:space="preserve">
+    <value>重新生成至少需要 {0} 名輪值隊列成員。</value>
   </data>
   <data name="Reset saved schedule" xml:space="preserve">
     <value>重設已儲存排程</value>
