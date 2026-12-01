@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>ईमेल</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>{0} के लिए ईमेल</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>यह नीति कैसे काम करती है</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>ऐप में</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>{0} के लिए इन-ऐप सूचनाएं</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>घटना को नियंत्रित किया गया</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>{0} के लिए SMS</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>SMS सूचना घटनाएँ</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>सूचियों में दिखाएँ डिफ़ॉल्ट घटना सूची, डैशबोर्ड और एप्लिकेशन की गणनाओं को नियंत्रित करता है। स्पष्ट गंभीरता फ़िल्टर छिपी हुई घटनाओं को भी ढूँढ़ सकते हैं। पहुँच अनुमतियाँ हमेशा लागू की जाती हैं।</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>सूचियों में {0} दिखाएँ</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>यह वैश्विक सूचना सीमा (notification ceiling) है। किसी एप्लिकेशन को भी एक सक्षम चैनल होना चाहिए और गंभीरता (severity) के लिए सब्सक्राइब करना चाहिए। ऑन-कॉल ईमेल &apos;ईमेल&apos; कॉलम का उपयोग करता है, और ऑन-कॉल एसएमएस (जब ऑन-कॉल टीम पर सक्षम होता है) &apos;एसएमएस&apos; कॉलम का उपयोग करता है, साथ ही एसएमएस सूचना इवेंट स्विचों के साथ।</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>{0} के लिए Webhook</value>
   </data>
 
 </root>

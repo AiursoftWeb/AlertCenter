@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>Sähköposti</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>Sähköposti osoitteessa {0}</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>Näin tämä käytäntö toimii</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>Sovelluksessa</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>Sovelluksen sisäiset ilmoitukset kohteelle {0}</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>Incidentti lievennetty</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>SMS {0}:lle</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>SMS-ilmoitustapahtumat</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>&quot;Näytä listoissa&quot; hallitsee oletus tapahtumaluettelon, kojelaudan ja sovelluslaskureita. Erityiset vakavuussuodattimet voivat silti löytää piilotetut tapahtumat. Pääsyoikeudet ovat aina voimassa.</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>Näytä {0} listoissa</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Tämä on globaali ilmoitusraja. Sovelluksen on lisäksi oltava käytössä kanava ja tilattava vakavuusaste. Vastuuvuoron sähköposti käyttää Sähköposti-sarotetta, ja vastuuvuoron tekstiviesti (kun se on käytössä vastuuvuororyhmässä) käyttää SMS-sarotetta yhdessä SMS-ilmoitustapahtumien kytkimien kanssa.</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>Webhook {0}:lle</value>
   </data>
 
 </root>

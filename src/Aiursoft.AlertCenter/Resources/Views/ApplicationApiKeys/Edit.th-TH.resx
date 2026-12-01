@@ -66,11 +66,17 @@
   <data name="Comment on incidents" xml:space="preserve">
     <value>แสดงความคิดเห็นเกี่ยวกับเหตุการณ์</value>
   </data>
+  <data name="Create API Key" xml:space="preserve">
+    <value>สร้าง API Key</value>
+  </data>
   <data name="Create incidents" xml:space="preserve">
     <value>สร้างเหตุการณ์</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>สร้างเมื่อ</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>แก้ไข API Key</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>เปิดใช้งาน</value>
@@ -93,6 +99,9 @@
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>ให้สิทธิ์เฉพาะการดำเนินการที่การเชื่อมต่อนี้จำเป็นต้องใช้เท่านั้น คุณสามารถให้สิทธิ์ได้เฉพาะเท่าที่คุณมีสิทธิ์สำหรับแอปพลิเคชันนี้</value>
   </data>
+  <data name="Key Details" xml:space="preserve">
+    <value>รายละเอียดคีย์</value>
+  </data>
   <data name="Key ID" xml:space="preserve">
     <value>รหัสประจำตัวคีย์</value>
   </data>
@@ -110,6 +119,9 @@
   </data>
   <data name="Never" xml:space="preserve">
     <value>ไม่เคย</value>
+  </data>
+  <data name="New Key Details" xml:space="preserve">
+    <value>รายละเอียดคีย์ใหม่</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>แก้ไขข้อมูลเมตาดาต้าของเหตุการณ์</value>

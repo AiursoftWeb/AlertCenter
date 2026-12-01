@@ -30,6 +30,9 @@
   <data name="Back to Team List" xml:space="preserve">
     <value>チーム一覧に戻る</value>
   </data>
+  <data name="Bind a scheduling template before regenerating shifts." xml:space="preserve">
+    <value>シフトを再生成する前にスケジューリングテンプレートをバインドしてください。</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>組み込みオンコールSMS</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Regenerate schedule" xml:space="preserve">
     <value>スケジュールを再生成</value>
+  </data>
+  <data name="Regeneration requires at least {0} rotation queue members." xml:space="preserve">
+    <value>再生成には、少なくとも{0}人のローテーションキューメンバーが必要です。</value>
   </data>
   <data name="Reset saved schedule" xml:space="preserve">
     <value>保存されたスケジュールをリセット</value>

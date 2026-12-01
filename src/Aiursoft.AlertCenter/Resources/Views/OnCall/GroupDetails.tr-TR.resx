@@ -30,6 +30,9 @@
   <data name="Back to Team List" xml:space="preserve">
     <value>Takım Listesine Dön</value>
   </data>
+  <data name="Bind a scheduling template before regenerating shifts." xml:space="preserve">
+    <value>Vardiyaları yeniden oluşturmadan önce bir planlama şablonu bağlayın.</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>Yerleşik Nöbet SMS</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Regenerate schedule" xml:space="preserve">
     <value>Zamanlamayı yeniden oluştur</value>
+  </data>
+  <data name="Regeneration requires at least {0} rotation queue members." xml:space="preserve">
+    <value>Yeniden oluşturma için en az {0} rotasyon kuyruğu üyesi gereklidir.</value>
   </data>
   <data name="Reset saved schedule" xml:space="preserve">
     <value>Kaydedilen zamanlamayı sıfırla</value>

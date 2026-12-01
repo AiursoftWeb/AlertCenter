@@ -33,17 +33,26 @@
   <data name="Keyword search" xml:space="preserve">
     <value>Ricerca per parole chiave</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>Mitigato</value>
+  </data>
   <data name="Next page" xml:space="preserve">
     <value>Pagina successiva</value>
   </data>
   <data name="No matching incidents" xml:space="preserve">
     <value>Nessuna corrispondenza di incidenti</value>
   </data>
+  <data name="Page {0}" xml:space="preserve">
+    <value>Pagina {0}</value>
+  </data>
   <data name="Previous page" xml:space="preserve">
     <value>Pagina precedente</value>
   </data>
   <data name="Received at" xml:space="preserve">
     <value>Ricevuto il</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Risolto</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Cerca</value>
@@ -71,6 +80,12 @@
   </data>
   <data name="Try different search terms." xml:space="preserve">
     <value>Prova termini di ricerca diversi.</value>
+  </data>
+  <data name="Unmitigated" xml:space="preserve">
+    <value>Non mitigato</value>
+  </data>
+  <data name="{0} matching incidents you can access" xml:space="preserve">
+    <value>{0} incidenti corrispondenti a cui puoi accedere</value>
   </data>
 
 </root>

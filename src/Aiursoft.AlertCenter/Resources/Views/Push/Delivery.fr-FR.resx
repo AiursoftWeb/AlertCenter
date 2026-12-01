@@ -129,6 +129,9 @@
   <data name="Incident resolved: {0}" xml:space="preserve">
     <value>Incident résolu : {0}</value>
   </data>
+  <data name="Incomplete" xml:space="preserve">
+    <value>Incomplet</value>
+  </data>
   <data name="Initiate dispatch request" xml:space="preserve">
     <value>Lancement de la demande d’envoi</value>
   </data>
@@ -155,6 +158,9 @@
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Les nouvelles tentatives d’envoi des e-mails d’astreinte utilisent toujours les instantanés OCE et CC enregistrés lors de la mise en file d’attente du message et ne sont pas redirigées vers les personnes actuellement d’astreinte. Aucune nouvelle tentative n’est possible si aucun instantané valide n’existe.</value>
+  </data>
+  <data name="Pending dispatch" xml:space="preserve">
+    <value>En attente d&apos;expédition</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Veuillez d’abord activer le canal cible.</value>

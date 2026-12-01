@@ -21,6 +21,9 @@
       <data name="Add rotation queue members to preview shifts." xml:space="preserve">
     <value>请添加轮值队列成员以预览班次。</value>
   </data>
+  <data name="Automatic extension requires at least {0} rotation queue members for the selected template." xml:space="preserve">
+    <value>自动扩展要求所选模板的轮值队列至少包含 {0} 名成员。</value>
+  </data>
   <data name="The start time does not match a weekly handover point; the first shift will be a partial segment." xml:space="preserve">
     <value>开始时间与每周交接点不匹配；第一个班次将是部分时段。</value>
   </data>

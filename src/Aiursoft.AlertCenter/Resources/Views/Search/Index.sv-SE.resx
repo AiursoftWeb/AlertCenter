@@ -33,17 +33,26 @@
   <data name="Keyword search" xml:space="preserve">
     <value>Nyckelordssökning</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>Mitigerad</value>
+  </data>
   <data name="Next page" xml:space="preserve">
     <value>Nästa sida</value>
   </data>
   <data name="No matching incidents" xml:space="preserve">
     <value>Inga matchande händelser</value>
   </data>
+  <data name="Page {0}" xml:space="preserve">
+    <value>Sida {0}</value>
+  </data>
   <data name="Previous page" xml:space="preserve">
     <value>Föregående sida</value>
   </data>
   <data name="Received at" xml:space="preserve">
     <value>Mottagen</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Åtgärdad</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Sök</value>
@@ -71,6 +80,12 @@
   </data>
   <data name="Try different search terms." xml:space="preserve">
     <value>Prova andra söktermer.</value>
+  </data>
+  <data name="Unmitigated" xml:space="preserve">
+    <value>Omitterad</value>
+  </data>
+  <data name="{0} matching incidents you can access" xml:space="preserve">
+    <value>{0} matchande incidenter du kan komma åt</value>
   </data>
 
 </root>

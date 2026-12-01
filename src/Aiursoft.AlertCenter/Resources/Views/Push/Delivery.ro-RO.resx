@@ -129,6 +129,9 @@
   <data name="Incident resolved: {0}" xml:space="preserve">
     <value>Incident rezolvat: {0}</value>
   </data>
+  <data name="Incomplete" xml:space="preserve">
+    <value>Incomplet</value>
+  </data>
   <data name="Initiate dispatch request" xml:space="preserve">
     <value>Inițierea solicitării de expediere</value>
   </data>
@@ -155,6 +158,9 @@
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Reîncercările e-mailurilor de on-call folosesc întotdeauna instantaneele OCE și CC de la momentul în care mesajul a fost pus în coadă și nu redirecționează către personalul on-call actual. Reîncercările nu sunt disponibile dacă nu există un instantaneu valid.</value>
+  </data>
+  <data name="Pending dispatch" xml:space="preserve">
+    <value>În așteptarea expedierii</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Vă rugăm să activați mai întâi canalul țintă.</value>

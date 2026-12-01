@@ -66,11 +66,17 @@
   <data name="Comment on incidents" xml:space="preserve">
     <value>インシデントにコメントする</value>
   </data>
+  <data name="Create API Key" xml:space="preserve">
+    <value>API キーの作成</value>
+  </data>
   <data name="Create incidents" xml:space="preserve">
     <value>インシデントを作成</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>作成日</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>APIキーを編集</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>有効</value>
@@ -93,6 +99,9 @@
   <data name="Grant only the operations this integration needs. You can grant permissions that you hold for this application." xml:space="preserve">
     <value>この連携に必要な操作のみを許可してください。このアプリケーションでお客様が保有している権限のみを付与できます。</value>
   </data>
+  <data name="Key Details" xml:space="preserve">
+    <value>キーの詳細</value>
+  </data>
   <data name="Key ID" xml:space="preserve">
     <value>キーID</value>
   </data>
@@ -110,6 +119,9 @@
   </data>
   <data name="Never" xml:space="preserve">
     <value>未使用</value>
+  </data>
+  <data name="New Key Details" xml:space="preserve">
+    <value>新しいキーの詳細</value>
   </data>
   <data name="Patch incident metadata" xml:space="preserve">
     <value>インシデントメタデータの更新</value>

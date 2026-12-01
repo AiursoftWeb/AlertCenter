@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>E-post</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>E-post för {0}</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>Så fungerar den här principen</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>I appen</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>In-app-aviseringar för {0}</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>Incident dämpad</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>SMS för {0}</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>SMS-notiseringshändelser</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>Visa i listor styr standardlistan över incidenter, antalet incidenter på instrumentpanelen och antalet i programmet. Med uttryckliga allvarlighetsfilter går det fortfarande att hitta dolda incidenter. Åtkomstbehörigheter gäller alltid.</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>Visa {0} i listor</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Detta är den globala meddelandegränsen. En applikation måste också ha en aktiverad kanal och prenumerera på allvarlighetsgraden. E-post till personal i tjänst använder kolumnen E-post, och SMS till personal i tjänst (när det är aktiverat i teamet i tjänst) använder kolumnen SMS tillsammans med SMS-meddelandehändelsarna.</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>Webhook för {0}</value>
   </data>
 
 </root>

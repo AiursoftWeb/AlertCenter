@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>البريد الإلكتروني</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>البريد الإلكتروني لـ {0}</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>كيفية عمل هذه السياسة</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>داخل التطبيق</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>إشعارات داخل التطبيق لـ {0}</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>تم التخفيف من الحادث</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>رسالة SMS لـ {0}</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>أحداث إشعارات الرسائل النصية القصيرة</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>يتحكم خيار «إظهار في القوائم» في قائمة الحوادث الافتراضية ولوحة المعلومات وأعداد التطبيقات. تظل عوامل تصفية الخطورة المحددة قادرة على العثور على الحوادث المخفية. تُطبَّق أذونات الوصول دائمًا.</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>عرض {0} في القوائم</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>هذا هو الحد الأقصى العام للإشعارات. يجب أن يكون للتطبيق أيضًا قناة مفعّلة واشتراك في مستوى الخطورة. يستخدم البريد الإلكتروني للموظف المناوب عمود البريد الإلكتروني، بينما يستخدم رسالة نصية قصيرة للموظف المناوب (عند تفعيلها على فريق المناوبة) عمود الرسائل النصية القصيرة مع مفاتيح أحداث الإشعارات النصية.</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>ويب هوك</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>Webhook لـ {0}</value>
   </data>
 
 </root>

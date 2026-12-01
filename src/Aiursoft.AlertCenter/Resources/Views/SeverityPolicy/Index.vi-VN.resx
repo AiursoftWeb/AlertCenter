@@ -30,11 +30,17 @@
   <data name="Email" xml:space="preserve">
     <value>Email</value>
   </data>
+  <data name="Email for {0}" xml:space="preserve">
+    <value>Email cho {0}</value>
+  </data>
   <data name="How this policy works" xml:space="preserve">
     <value>Cách thức hoạt động của chính sách này</value>
   </data>
   <data name="In-app" xml:space="preserve">
     <value>Trong ứng dụng</value>
+  </data>
+  <data name="In-app notifications for {0}" xml:space="preserve">
+    <value>Thông báo trong ứng dụng cho {0}</value>
   </data>
   <data name="Incident mitigated" xml:space="preserve">
     <value>Sự cố đã được giảm thiểu</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
+  </data>
+  <data name="SMS for {0}" xml:space="preserve">
+    <value>SMS cho {0}</value>
   </data>
   <data name="SMS notification events" xml:space="preserve">
     <value>Các sự kiện thông báo SMS</value>
@@ -78,6 +87,9 @@
   <data name="Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced." xml:space="preserve">
     <value>Tùy chọn “Hiển thị trong danh sách” quyết định danh sách sự cố mặc định, bảng điều khiển và số lượng sự cố trong ứng dụng. Bạn vẫn có thể tìm thấy các sự cố bị ẩn bằng bộ lọc mức độ nghiêm trọng cụ thể. Quyền truy cập luôn được áp dụng.</value>
   </data>
+  <data name="Show {0} in lists" xml:space="preserve">
+    <value>Hiển thị {0} trong danh sách</value>
+  </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Đây là giới hạn thông báo toàn cục. Ứng dụng cũng phải có một kênh được bật và đăng ký mức độ nghiêm trọng. Email trực ca sử dụng cột Email, và SMS trực ca (khi được bật trên nhóm trực ca) sử dụng cột SMS cùng với các công tắc sự kiện thông báo SMS.</value>
   </data>
@@ -86,6 +98,9 @@
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>
+  </data>
+  <data name="Webhook for {0}" xml:space="preserve">
+    <value>Webhook cho {0}</value>
   </data>
 
 </root>

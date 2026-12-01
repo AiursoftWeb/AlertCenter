@@ -30,6 +30,9 @@
   <data name="Back to Team List" xml:space="preserve">
     <value>กลับไปยังรายชื่อทีม</value>
   </data>
+  <data name="Bind a scheduling template before regenerating shifts." xml:space="preserve">
+    <value>กรุณาผูกเทมเพลตการกำหนดตารางเวลาไว้ก่อนสร้างกะใหม่</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>SMS สำหรับ On-call ในตัว</value>
   </data>
@@ -119,6 +122,9 @@
   </data>
   <data name="Regenerate schedule" xml:space="preserve">
     <value>สร้างตารางเวลาใหม่</value>
+  </data>
+  <data name="Regeneration requires at least {0} rotation queue members." xml:space="preserve">
+    <value>การสร้างใหม่ต้องการสมาชิกคิวการหมุนเวียนอย่างน้อย {0} คน</value>
   </data>
   <data name="Reset saved schedule" xml:space="preserve">
     <value>รีเซ็ตตารางเวลาที่บันทึกไว้</value>

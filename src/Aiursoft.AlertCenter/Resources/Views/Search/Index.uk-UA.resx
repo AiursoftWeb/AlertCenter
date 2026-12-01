@@ -33,17 +33,26 @@
   <data name="Keyword search" xml:space="preserve">
     <value>Пошук за ключовими словами</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>Мітиговано</value>
+  </data>
   <data name="Next page" xml:space="preserve">
     <value>Наступна сторінка</value>
   </data>
   <data name="No matching incidents" xml:space="preserve">
     <value>Немає відповідних інцидентів</value>
   </data>
+  <data name="Page {0}" xml:space="preserve">
+    <value>Сторінка {0}</value>
+  </data>
   <data name="Previous page" xml:space="preserve">
     <value>Попередня сторінка</value>
   </data>
   <data name="Received at" xml:space="preserve">
     <value>Отримано</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Вирішено</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Пошук</value>
@@ -71,6 +80,12 @@
   </data>
   <data name="Try different search terms." xml:space="preserve">
     <value>Спробуйте інші пошукові запити.</value>
+  </data>
+  <data name="Unmitigated" xml:space="preserve">
+    <value>Неусунений</value>
+  </data>
+  <data name="{0} matching incidents you can access" xml:space="preserve">
+    <value>Ви маєте доступ до {0} відповідних інцидентів</value>
   </data>
 
 </root>
