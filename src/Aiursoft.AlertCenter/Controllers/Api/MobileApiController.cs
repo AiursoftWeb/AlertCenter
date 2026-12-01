@@ -4,7 +4,6 @@ using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.AlertCenter.Configuration;
 using Aiursoft.AlertCenter.Entities;
-using Aiursoft.AlertCenter.Models;
 using Aiursoft.AlertCenter.SDK.Models;
 using Aiursoft.AlertCenter.Services;
 using Aiursoft.AlertCenter.Services.Authentication;
@@ -87,12 +86,8 @@ public sealed class MobileApiController(
         CancellationToken cancellationToken) => ExecuteIncident(id, operation, request, cancellationToken);
 
     [HttpPost("incidents/{id:guid}/comments")]
-    public async Task<IActionResult> Comment(Guid id, [FromBody] MobileCommentRequest request, CancellationToken cancellationToken)
-    {
-        var result = await new IncidentCommentService(Db, Access, new StringLocalizer<IncidentCommentService>(Localizers))
-            .AddAsync(User, new AddIncidentCommentRequest { IncidentId = id, Markdown = request.Markdown }, cancellationToken);
-        return ActionResult(result.StatusCode, result.Error);
-    }
+    public Task<IActionResult> Comment(Guid id, [FromBody] MobileCommentRequest request, CancellationToken cancellationToken) =>
+        AddComment(id, request, cancellationToken);
 
     [HttpPost("incidents")]
     public async Task<IActionResult> Create([FromBody] MobileCreateIncidentRequest request,

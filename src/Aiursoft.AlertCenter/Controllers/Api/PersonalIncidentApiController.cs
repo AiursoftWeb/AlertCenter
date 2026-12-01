@@ -31,6 +31,11 @@ public sealed class PersonalIncidentApiController(
     public Task<IActionResult> Details(Guid id, CancellationToken cancellationToken, int page = 1) =>
         GetIncident(id, page, cancellationToken, allowUpdates: User.HasClaim(PersonalApiKeyAuthenticationHandler.HandleClaim, "true"));
 
+    [HttpPost("{id:guid}/comments")]
+    [Authorize(Policy = PersonalApiKeyAuthenticationHandler.HandlePolicy)]
+    public Task<IActionResult> Comment(Guid id, [FromBody] MobileCommentRequest request, CancellationToken cancellationToken) =>
+        AddComment(id, request, cancellationToken);
+
     [HttpPost("{id:guid}/acknowledge")]
     [Authorize(Policy = PersonalApiKeyAuthenticationHandler.HandlePolicy)]
     public Task<IActionResult> Acknowledge(Guid id, [FromBody] MobileIncidentAction request, CancellationToken cancellationToken) =>

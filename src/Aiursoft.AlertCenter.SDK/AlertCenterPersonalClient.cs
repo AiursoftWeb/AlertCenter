@@ -19,6 +19,13 @@ public sealed class AlertCenterPersonalClient(AiurProtocolClient http, string en
     public Task<MobileIncidentResponse> GetAsync(Guid id, int page = 1) =>
         http.Get<MobileIncidentResponse>(Endpoint($"{Path}/{id}", new { page }), autoRetry: false, headers: Headers());
 
+    public Task<AiurResponse> CommentAsync(Guid id, string markdown) =>
+        CommentAsync(id, new MobileCommentRequest { Markdown = markdown });
+
+    public Task<AiurResponse> CommentAsync(Guid id, MobileCommentRequest request) =>
+        http.Post<AiurResponse>(Endpoint($"{Path}/{id}/comments"), new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody, autoRetry: false, headers: Headers());
+
     public Task<AiurResponse> AcknowledgeAsync(Guid id, MobileIncidentAction request) => ExecuteAsync(id, "acknowledge", request);
     public Task<AiurResponse> MitigateAsync(Guid id, MobileIncidentAction request) => ExecuteAsync(id, "mitigate", request);
     public Task<AiurResponse> ResolveAsync(Guid id, MobileIncidentAction request) => ExecuteAsync(id, "resolve", request);

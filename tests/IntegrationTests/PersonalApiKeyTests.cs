@@ -2,9 +2,12 @@ using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
+using Aiursoft.AiurProtocol;
 using Aiursoft.AiurProtocol.Models;
+using Aiursoft.AiurProtocol.Services;
 using Aiursoft.AlertCenter.Client;
 using Aiursoft.AlertCenter.Entities;
+using Aiursoft.AlertCenter.SDK;
 using Aiursoft.AlertCenter.SDK.Models;
 using Aiursoft.CommandFramework;
 using Microsoft.EntityFrameworkCore;
@@ -51,6 +54,10 @@ public sealed class PersonalApiKeyTests : TestBase
     private Task<TestResult> RunCli(string key, string command, params string[] args) => new NestedCommandApp()
         .WithFeature(new PersonalHandler())
         .TestRunAsync(["personal", command, "--server", Http.BaseAddress!.ToString(), "--api-key", key, "--json", .. args]);
+
+    private Task<TestResult> RunCliText(string key, string command, params string[] args) => new NestedCommandApp()
+        .WithFeature(new PersonalHandler())
+        .TestRunAsync(["personal", command, "--server", Http.BaseAddress!.ToString(), "--api-key", key, .. args]);
 
     private static JObject Json(TestResult result)
     {
@@ -132,6 +139,125 @@ public sealed class PersonalApiKeyTests : TestBase
         using var noWrite = await Bearer(key, HttpMethod.Post, $"{Api}/{sharedId}/acknowledge",
             new MobileIncidentAction { Version = Guid.Parse(resolvedDetails["incident"]!.Value<string>("version")!) });
         Assert.AreEqual(Code.Unauthorized, (await noWrite.Content.ReadFromJsonAsync<AiurResponse>())!.Code);
+    }
+
+    [TestMethod]
+    public async Task PersonalCommentRecordsRealAuthorWithoutChangingStateOrBypassingPermissions()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        Incident mine, shared, readOnly, hidden;
+        string accountId;
+        string displayName;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var user = await db.Users.SingleAsync(item => item.Email == email);
+            user.DisplayName = "Cici Engineer";
+            accountId = user.Id;
+            displayName = user.DisplayName;
+            mine = NewIncident("Owned Comment App", "sev2", accountId);
+            shared = NewIncident("Shared Comment App", "sev2");
+            readOnly = NewIncident("ReadOnly Comment App", "sev2");
+            hidden = NewIncident("Hidden Comment App", "sev2");
+            db.Incidents.AddRange(mine, shared, readOnly, hidden);
+            db.ApplicationUserAccesses.AddRange(
+                new ApplicationUserAccess { UserId = accountId, ApplicationId = shared.Application.Id, CanViewIncidents = true, CanUpdateIncidents = true },
+                new ApplicationUserAccess { UserId = accountId, ApplicationId = readOnly.Application.Id, CanViewIncidents = true });
+            await db.SaveChangesAsync();
+        }
+
+        var (_, handleKey) = await CreateKey(canHandle: true, name: "Handle Key");
+        var (_, readOnlyKey) = await CreateKey(canHandle: false, name: "ReadOnly Key");
+
+        var sharedId = shared.Id.ToString();
+        var before = Json(await RunCli(handleKey, "get", "--id", sharedId))["incident"]!;
+        var versionBefore = before.Value<string>("version")!;
+        Assert.AreEqual("new", before.Value<string>("status"));
+
+        // Read-only personal API key cannot comment
+        var readerDenied = await RunCli(readOnlyKey, "comment", "--id", sharedId, "--markdown", "Read-only should fail");
+        Assert.AreNotEqual(0, readerDenied.ProgramReturn);
+        Assert.Contains("Unauthorized", readerDenied.StdErr);
+        using var readerHttpDenied = await Bearer(readOnlyKey, HttpMethod.Post, $"{Api}/{sharedId}/comments",
+            new MobileCommentRequest { Markdown = "Read-only HTTP should fail" });
+        Assert.AreEqual(Code.Unauthorized, (await readerHttpDenied.Content.ReadFromJsonAsync<AiurResponse>())!.Code);
+
+        // View-only app permission and unauthorized app cannot be commented on
+        var viewOnlyDenied = await RunCli(handleKey, "comment", "--id", readOnly.Id.ToString(), "--markdown", "No update grant");
+        Assert.AreNotEqual(0, viewOnlyDenied.ProgramReturn);
+        Assert.Contains("Unauthorized", viewOnlyDenied.StdErr);
+        var hiddenDenied = await RunCli(handleKey, "comment", "--id", hidden.Id.ToString(), "--markdown", "Hidden app");
+        Assert.AreNotEqual(0, hiddenDenied.ProgramReturn);
+        Assert.Contains("Unauthorized", hiddenDenied.StdErr);
+
+        // Nonexistent incident returns NotFound
+        var missing = await RunCli(handleKey, "comment", "--id", Guid.NewGuid().ToString(), "--markdown", "Missing incident");
+        Assert.AreNotEqual(0, missing.ProgramReturn);
+        Assert.Contains("NotFound", missing.StdErr);
+
+        // Validation: blank and >4000 characters rejected
+        var blank = await RunCli(handleKey, "comment", "--id", sharedId, "--markdown", "   ");
+        Assert.AreNotEqual(0, blank.ProgramReturn);
+        Assert.Contains("InvalidInput", blank.StdErr);
+        var tooLong = await RunCli(handleKey, "comment", "--id", sharedId, "--markdown", new string('x', 4001));
+        Assert.AreNotEqual(0, tooLong.ProgramReturn);
+        Assert.Contains("InvalidInput", tooLong.StdErr);
+
+        // Happy path via CLI (human output) on shared incident
+        const string cliMarkdown = "**Root cause:** Runner graceful shutdown fixed.";
+        var textResult = await RunCliText(handleKey, "comment", "--id", sharedId, "--markdown", cliMarkdown);
+        Assert.AreEqual(0, textResult.ProgramReturn, textResult.StdErr);
+        Assert.Contains("Comment added.", textResult.StdOut);
+        Assert.DoesNotContain("updated version", textResult.StdOut);
+        Assert.DoesNotContain(handleKey, textResult.StdOut + textResult.StdErr);
+
+        // Happy path via CLI (--json) on owned incident
+        var ownedJson = Json(await RunCli(handleKey, "comment", "--id", mine.Id.ToString(), "--markdown", "Owned app note"));
+        Assert.AreEqual((int)Code.JobDone, ownedJson.Value<int>("code"));
+
+        // Happy path via SDK AlertCenterPersonalClient
+        const string sdkMarkdown = "**Follow-up:** Confirmed green after deploy.";
+        var sdkServices = new ServiceCollection();
+        sdkServices.AddLogging();
+        sdkServices.AddAiurProtocolClient();
+        await using (var provider = sdkServices.BuildServiceProvider())
+        {
+            var sdkClient = new AlertCenterPersonalClient(
+                provider.GetRequiredService<AiurProtocolClient>(), Http.BaseAddress!.ToString(), handleKey);
+            var sdkResponse = await sdkClient.CommentAsync(shared.Id, sdkMarkdown);
+            Assert.AreEqual(Code.JobDone, sdkResponse.Code);
+        }
+
+        // Verify incident state & version are unchanged and timeline attributes the real user (not "Application")
+        var after = Json(await RunCli(handleKey, "get", "--id", sharedId));
+        Assert.AreEqual("new", after["incident"]!.Value<string>("status"));
+        Assert.AreEqual(versionBefore, after["incident"]!.Value<string>("version"));
+        var activities = after["activities"]!.ToList();
+        Assert.HasCount(2, activities);
+        Assert.IsTrue(activities.All(item => item.Value<string>("type") == "comment" && item.Value<string>("actorName") == displayName));
+        CollectionAssert.AreEquivalent(
+            new[] { cliMarkdown, sdkMarkdown },
+            activities.Select(item => item.Value<string>("note")!).ToArray());
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var savedComments = await db.IncidentComments.AsNoTracking()
+                .Where(item => item.IncidentId == shared.Id)
+                .ToListAsync();
+            Assert.HasCount(2, savedComments);
+            Assert.IsTrue(savedComments.All(item => item.AuthorId == accountId && item.AuthorName == displayName));
+
+            // Revoke shared app access and verify subsequent comment is rejected
+            var permission = await db.ApplicationUserAccesses.SingleAsync(
+                item => item.ApplicationId == shared.ApplicationId && item.UserId == accountId);
+            db.ApplicationUserAccesses.Remove(permission);
+            await db.SaveChangesAsync();
+        }
+
+        using var afterRevoke = await Bearer(handleKey, HttpMethod.Post, $"{Api}/{sharedId}/comments",
+            new MobileCommentRequest { Markdown = "After revoke" });
+        Assert.AreEqual(Code.Unauthorized, (await afterRevoke.Content.ReadFromJsonAsync<AiurResponse>())!.Code);
     }
 
     [TestMethod]
