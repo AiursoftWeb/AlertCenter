@@ -94,7 +94,7 @@ public class MigrationTests
             .UseSqlite("DataSource=:memory:").Options);
         await context.Database.OpenConnectionAsync();
 
-        Assert.AreEqual(18, context.Database.GetMigrations().Count());
+        Assert.AreEqual(19, context.Database.GetMigrations().Count());
         Assert.EndsWith("_InitialCreate", context.Database.GetMigrations().First());
         Assert.IsFalse(context.Database.HasPendingModelChanges(),
             "There are pending model changes for Sqlite. Please run 'dotnet ef migrations add' for Sqlite.");
@@ -296,7 +296,7 @@ public class MigrationTests
             .Options;
         using var context = new MySqlContext(options);
 
-        Assert.AreEqual(18, context.Database.GetMigrations().Count());
+        Assert.AreEqual(19, context.Database.GetMigrations().Count());
         Assert.EndsWith("_InitialCreate", context.Database.GetMigrations().First());
         Assert.IsFalse(context.Database.HasPendingModelChanges(),
             "There are pending model changes for MySql. Please run 'dotnet ef migrations add' for MySql.");
@@ -326,6 +326,8 @@ public class MigrationTests
         StringAssert.Contains(script, "`LastUsedAtUtc`");
         StringAssert.Contains(script, "`TotalCalls`");
         StringAssert.Contains(script, "`ExpiresAtUtc`");
+        StringAssert.Contains(script, "`ReferenceUrl`");
+        StringAssert.Contains(script, "`DefaultReferenceUrl`");
     }
     [TestMethod]
     public async Task IndependentAcknowledgementMigrationPreservesProgressOwnershipAndAuditHistory()
@@ -344,8 +346,7 @@ public class MigrationTests
         var resolved = new Incident { Application = application, Title = "Already resolved", Status = Incident.Resolved,
             AcknowledgedAtUtc = latestTime.AddHours(1), MitigatedAtUtc = oldTime, ResolvedAtUtc = latestTime };
         await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO AspNetUsers (Id, UserName, DisplayName, AvatarRelativePath, CreationTime, EmailConfirmed, PhoneNumberConfirmed, TwoFactorEnabled, LockoutEnabled, AccessFailedCount) VALUES ({owner.Id}, {owner.UserName}, {owner.DisplayName}, {owner.AvatarRelativePath}, {owner.CreationTime}, {false}, {false}, {false}, {false}, {0})");
-        context.SourceApplications.Add(application);
-        await context.SaveChangesAsync();
+        await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO SourceApplications (Id, Name, IsEnabled, CreatedAtUtc) VALUES ({application.Id}, {application.Name}, {application.IsEnabled}, {application.CreatedAtUtc})");
         // Seed the historical schema explicitly; the current entity also contains newer columns.
         foreach (var item in new[] { legacy, reopened, resolved })
         {

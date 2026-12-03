@@ -289,6 +289,10 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                     b.Property<DateTime>("ReceivedAtUtc")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<string>("ReferenceUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("varchar(2048)");
+
                     b.Property<Guid>("ReportId")
                         .HasColumnType("char(36)");
 
@@ -1089,6 +1093,10 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
 
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<string>("DefaultReferenceUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("varchar(2048)");
 
                     b.Property<bool>("IsEnabled")
                         .HasColumnType("tinyint(1)");

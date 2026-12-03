@@ -188,7 +188,8 @@ public class IncidentsController(TemplateDbContext db, IApplicationAccessService
         now = now.AddTicks(-(now.Ticks % 10));
         var incident = new Incident { ApplicationId = request.ApplicationId, Title = request.Title.Trim(), Content = request.Content,
             Level = request.Level, OccurredAtUtc = now, ReceivedAtUtc = now,
-            InvestigateUrl = string.IsNullOrWhiteSpace(request.InvestigateUrl) ? null : request.InvestigateUrl.Trim() };
+            InvestigateUrl = string.IsNullOrWhiteSpace(request.InvestigateUrl) ? null : request.InvestigateUrl.Trim(),
+            ReferenceUrl = string.IsNullOrWhiteSpace(request.ReferenceUrl) ? null : request.ReferenceUrl.Trim() };
         db.Incidents.Add(incident);
         db.IncidentTimelineEntries.Add(new IncidentTimelineEntry { Incident = incident, Type = IncidentTimelineEntry.Created,
             ActorId = User.FindFirstValue(ClaimTypes.NameIdentifier), ActorName = User.Identity?.Name ?? "User",

@@ -34,6 +34,14 @@
     </div>
 }
 
+@if (TempData["ApplicationReferenceSuccess"] is string referenceMessage)
+{
+    <div class="alert alert-success alert-dismissible" role="status">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizer["Close"]"></button>
+        <div class="alert-message">@referenceMessage</div>
+    </div>
+}
+
 @if (Model.CanCreateApplications)
 {
     <div class="card mb-4">
@@ -67,6 +75,14 @@
                             <i class="align-middle me-1" data-lucide="plus"></i>@Localizer["Create Application"]
                         </button>
                     </div>
+                </div>
+                <div class="mt-2">
+                    <label for="default-reference-url" class="form-label small fw-medium">@Localizer["Default reference URL (optional)"]</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent text-muted"><i data-lucide="book-open" class="align-middle"></i></span>
+                        <input id="default-reference-url" name="DefaultReferenceUrl" value="@Model.ApplicationInput.DefaultReferenceUrl" maxlength="2048" placeholder="https://..." class="form-control" aria-describedby="default-reference-url-hint" />
+                    </div>
+                    <small id="default-reference-url-hint" class="text-muted d-block mt-1">@Localizer["Optional default runbook or documentation link for incidents from this application."]</small>
                 </div>
                 <small id="name-hint" class="text-muted d-block mt-2">@Localizer["Use a concise business system name. Create its API keys separately after creating the application."]</small>
                 <small id="oncall-group-hint" class="text-muted d-block mt-1">@Localizer["On-call group is optional; if bound, the on-duty engineer is automatically notified by email, and the on-call group configuration address is CC'd. Custom push channels can still be configured independently."]</small>
@@ -144,6 +160,14 @@
                                 <div>
                                     <strong class="d-block text-break">@application.Name</strong>
                                     <small class="text-muted">@Localizer["Created on"]: <span data-utc-time="@application.CreatedAtUtc.ToHtmlDateTime()"></span></small>
+                                    @if (!string.IsNullOrWhiteSpace(application.DefaultReferenceUrl))
+                                    {
+                                        <small class="d-block mt-1">
+                                            <a href="@application.DefaultReferenceUrl" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                                                <i class="align-middle me-1" data-lucide="book-open" style="width: 13px; height: 13px;" aria-hidden="true"></i>@Localizer["Reference"]
+                                            </a>
+                                        </small>
+                                    }
                                 </div>
                             </div>
                         </td>
@@ -215,6 +239,7 @@
                                             {
                                                 <li><h3 class="dropdown-header">@Localizer["Application settings"]</h3></li>
                                                 <li><a asp-action="Rename" asp-route-id="@application.Id" class="dropdown-item">@Localizer["Rename"]</a></li>
+                                                <li><a asp-action="Reference" asp-route-id="@application.Id" class="dropdown-item">@Localizer["Default reference"]</a></li>
                                                 <li><a asp-action="OnCall" asp-route-id="@application.Id" class="dropdown-item">@Localizer["On-call settings"]</a></li>
                                                 <li><a asp-controller="Push" asp-action="Bindings" asp-route-id="@application.Id" class="dropdown-item">@Localizer["Push Settings"]</a></li>
                                                 <li><a asp-action="Access" asp-route-id="@application.Id" class="dropdown-item">@Localizer["Permissions"]</a></li>

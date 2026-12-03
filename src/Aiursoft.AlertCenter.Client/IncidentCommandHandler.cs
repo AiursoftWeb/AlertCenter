@@ -69,6 +69,8 @@ public abstract class IncidentCommandHandler : ExecutableCommandHandlerBuilder
                 output.WriteLine($"{incident.IncidentId}  {incident.Level}  {incident.Status}  {incident.Title}");
                 output.WriteLine($"Version: {incident.Version}\nReport ID: {incident.ReportId}");
                 output.WriteLine($"Occurred: {incident.OccurredAtUtc:O}\nReceived: {incident.ReceivedAtUtc:O}");
+                if (!string.IsNullOrWhiteSpace(incident.InvestigateUrl)) output.WriteLine($"Investigate URL: {incident.InvestigateUrl}");
+                if (!string.IsNullOrWhiteSpace(incident.ReferenceUrl)) output.WriteLine($"Reference URL: {incident.ReferenceUrl}");
                 output.WriteLine(incident.Content);
                 if (incident.Context != null) output.WriteLine(incident.Context.ToString(Formatting.Indented));
                 output.WriteLine("Metadata:");

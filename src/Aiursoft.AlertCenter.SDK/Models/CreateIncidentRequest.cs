@@ -15,6 +15,7 @@ public sealed class CreateIncidentRequest : IValidatableObject
     [JsonConverter(typeof(IncidentMetadataConverter))]
     public JObject? Metadata { get; set; }
     [MaxLength(2048), Url] public string? InvestigateUrl { get; set; }
+    [MaxLength(2048)] public string? ReferenceUrl { get; set; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
@@ -27,5 +28,8 @@ public sealed class CreateIncidentRequest : IValidatableObject
         if (!string.IsNullOrWhiteSpace(InvestigateUrl) &&
             (!Uri.TryCreate(InvestigateUrl, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps)))
             yield return new ValidationResult("The investigate URL must be a valid HTTP or HTTPS URL.", [nameof(InvestigateUrl)]);
+        if (!string.IsNullOrWhiteSpace(ReferenceUrl) &&
+            (!Uri.TryCreate(ReferenceUrl.Trim(), UriKind.Absolute, out var referenceUri) || (referenceUri.Scheme != Uri.UriSchemeHttp && referenceUri.Scheme != Uri.UriSchemeHttps)))
+            yield return new ValidationResult("The reference URL must be a valid HTTP or HTTPS URL.", [nameof(ReferenceUrl)]);
     }
 }
