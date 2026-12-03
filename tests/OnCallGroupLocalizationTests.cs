@@ -35,11 +35,14 @@ public class OnCallGroupLocalizationTests
         ["Views.OnCall._GroupForm"] =
         [
             "Enable built-in On-Call SMS notifications",
-            "When enabled, incidents and lifecycle updates are also texted to on-duty OCEs' bound phone numbers according to the global SMS severity policy."
+            "When enabled, incidents and lifecycle updates are also texted to on-duty OCEs' bound phone numbers according to the global SMS severity policy.",
+            "Enable built-in On-Call phone call notifications",
+            "When enabled, new, escalated, and reopened incidents also place phone calls to on-duty OCEs' bound phone numbers according to the global phone call severity policy."
         ],
         ["Views.OnCall.GroupDetails"] =
         [
             "Built-in On-call SMS",
+            "Built-in On-call Phone Call",
             "Enabled",
             "Disabled"
         ]

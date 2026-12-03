@@ -59,6 +59,19 @@
                     <span class="text-muted small ms-1">@Localizer["Can be enabled in the on-call group settings."]</span>
                 }
             </p>
+            <p class="mb-1">
+                <strong>@Localizer["Built-in On-call Phone Call"]：</strong>
+                @if (group.VoiceNotificationsEnabled)
+                {
+                    <span class="badge bg-success-subtle text-success">@Localizer["Enabled"]</span>
+                    <span class="text-muted small ms-1">@Localizer["Places phone calls to on-duty OCEs' bound phone numbers according to the global phone call severity policy."]</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary-subtle text-secondary">@Localizer["Disabled"]</span>
+                    <span class="text-muted small ms-1">@Localizer["Can be enabled in the on-call group settings."]</span>
+                }
+            </p>
             <p class="small text-muted mb-0">@Localizer["Uses the global Email severity policy; no channel selection required. The channels below provide supplementary notifications subject to the same global policy."]</p>
         </div>
     </section>
@@ -119,6 +132,7 @@
                                     "webhook" => "webhook",
                                     "email" => "mail",
                                     "sms" => "smartphone",
+                                    "voice" => "phone-call",
                                     "inapp" => "bell",
                                     _ => "send"
                                 };
