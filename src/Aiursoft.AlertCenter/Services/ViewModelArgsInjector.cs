@@ -120,6 +120,7 @@ public class ViewModelArgsInjector(
         _ = localizer["Edit Personal API Key"];
         _ = localizer["Personal API Key Usage"];
         _ = localizer["Revoke Personal API Key"];
+        _ = localizer["Default reference"];
     }
 
     public void InjectSimple(

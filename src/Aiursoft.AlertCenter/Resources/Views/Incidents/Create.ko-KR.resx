@@ -69,6 +69,12 @@
   <data name="Optional link for engineers to investigate the incident directly." xml:space="preserve">
     <value>엔지니어가 인시던트를 직접 조사할 수 있는 선택적 링크입니다.</value>
   </data>
+  <data name="Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application&apos;s default reference URL if left blank." xml:space="preserve">
+    <value>응답자가 이 사건을 해결하는 데 도움이 되는 선택적 런북 또는 문서 링크입니다. 비워 두면 애플리케이션의 기본 참조 URL이 사용됩니다.</value>
+  </data>
+  <data name="Reference URL (optional)" xml:space="preserve">
+    <value>참조 URL (선택 사항)</value>
+  </data>
   <data name="Select an application" xml:space="preserve">
     <value>애플리케이션을 선택하세요</value>
   </data>

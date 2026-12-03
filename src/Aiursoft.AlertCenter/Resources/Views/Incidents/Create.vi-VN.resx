@@ -69,6 +69,12 @@
   <data name="Optional link for engineers to investigate the incident directly." xml:space="preserve">
     <value>Liên kết tùy chọn để kỹ sư điều tra sự cố trực tiếp.</value>
   </data>
+  <data name="Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application&apos;s default reference URL if left blank." xml:space="preserve">
+    <value>Liên kết runbook hoặc tài liệu tùy chọn để hỗ trợ các phản ứng viên khắc phục sự cố này. Mặc định sẽ sử dụng URL tham chiếu mặc định của ứng dụng nếu để trống.</value>
+  </data>
+  <data name="Reference URL (optional)" xml:space="preserve">
+    <value>URL tham chiếu (không bắt buộc)</value>
+  </data>
   <data name="Select an application" xml:space="preserve">
     <value>Chọn một ứng dụng</value>
   </data>

@@ -66,6 +66,12 @@
   <data name="Optional link for engineers to investigate the incident directly." xml:space="preserve">
     <value>Valfri länk för att ingenjörer ska kunna undersöka händelsen direkt.</value>
   </data>
+  <data name="Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application&apos;s default reference URL if left blank." xml:space="preserve">
+    <value>Valfri länk till körplan eller dokumentation som hjälper svarande att felsöka detta incident. Om tomt används applikationens standardreferens-URL.</value>
+  </data>
+  <data name="Reference URL (optional)" xml:space="preserve">
+    <value>Referens-URL (valfritt)</value>
+  </data>
   <data name="Select an application" xml:space="preserve">
     <value>Välj en applikation</value>
   </data>

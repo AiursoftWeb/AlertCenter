@@ -66,6 +66,12 @@
   <data name="Optional link for engineers to investigate the incident directly." xml:space="preserve">
     <value>Optionele link voor engineers om het incident direct te onderzoeken.</value>
   </data>
+  <data name="Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application&apos;s default reference URL if left blank." xml:space="preserve">
+    <value>Optionele runbook- of documentatielink om responders te helpen bij het oplossen van dit incident. Wordt standaard de standaardreferentie-URL van de toepassing gebruikt als dit veld leeg is.</value>
+  </data>
+  <data name="Reference URL (optional)" xml:space="preserve">
+    <value>Referentie-URL (optioneel)</value>
+  </data>
   <data name="Select an application" xml:space="preserve">
     <value>Selecteer een applicatie</value>
   </data>

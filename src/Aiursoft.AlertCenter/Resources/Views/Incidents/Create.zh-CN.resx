@@ -69,6 +69,12 @@
   <data name="Optional link for engineers to investigate the incident directly." xml:space="preserve">
     <value>供工程师直接调查事件的可选链接。</value>
   </data>
+  <data name="Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application&apos;s default reference URL if left blank." xml:space="preserve">
+    <value>可选的排查手册或文档链接，帮助值班工程师快速定位和处理此事件。留空时将默认使用应用配置的默认参考资料链接。</value>
+  </data>
+  <data name="Reference URL (optional)" xml:space="preserve">
+    <value>参考资料链接（可选）</value>
+  </data>
   <data name="Select an application" xml:space="preserve">
     <value>选择一个应用程序</value>
   </data>
@@ -80,13 +86,6 @@
   </data>
   <data name="Warning" xml:space="preserve">
     <value>警告</value>
-  </data>
-
-  <data name="Reference URL (optional)" xml:space="preserve">
-    <value>参考资料链接（可选）</value>
-  </data>
-  <data name="Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application's default reference URL if left blank." xml:space="preserve">
-    <value>可选的排查手册或文档链接，帮助值班工程师快速定位和处理此事件。留空时将默认使用应用配置的默认参考资料链接。</value>
   </data>
 
 </root>

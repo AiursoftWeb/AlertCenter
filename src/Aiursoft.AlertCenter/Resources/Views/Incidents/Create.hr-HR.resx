@@ -66,6 +66,12 @@
   <data name="Optional link for engineers to investigate the incident directly." xml:space="preserve">
     <value>Opcionalna poveznica za inženjere za izravnu istragu incidenta.</value>
   </data>
+  <data name="Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application&apos;s default reference URL if left blank." xml:space="preserve">
+    <value>Izborna veza do radnog priručnika ili dokumentacije koja pomaže odgovarajućima u otklanjanju problema s ovom incidentom. Ako ostane prazno, koristi se zadana referentna URL adresa aplikacije.</value>
+  </data>
+  <data name="Reference URL (optional)" xml:space="preserve">
+    <value>Referentni URL (neobavezno)</value>
+  </data>
   <data name="Select an application" xml:space="preserve">
     <value>Odaberite aplikaciju</value>
   </data>
