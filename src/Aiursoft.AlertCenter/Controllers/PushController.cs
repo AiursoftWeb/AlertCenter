@@ -16,6 +16,7 @@ namespace Aiursoft.AlertCenter.Controllers;
 public class PushController(TemplateDbContext db, IEnumerable<INotificationChannelAdapter> adapters, PushDeliveryProcessor processor, WebhookConfigurationProtector webhookConfigurationProtector, IApplicationAccessService applicationAccess, IPushChannelAccessService channelAccess, IStringLocalizer<PushController> localizer, IStringLocalizerFactory localizerFactory) : Controller
 {
     public static readonly Guid BuiltInOnCallSmsChannelId = new("00000000-0000-0000-0000-000000000001");
+    public static readonly Guid BuiltInOnCallVoiceChannelId = new("00000000-0000-0000-0000-000000000002");
 
     private List<ChannelTypeDefinition> Types => adapters.Select(adapter => adapter.Definition).ToList();
 
@@ -83,7 +84,7 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
             ModelState.AddModelError(nameof(model.RecipientUserIds), localizer["The selected recipient user does not exist. Please select again."].Value);
         if (await db.Roles.CountAsync(role => model.RecipientRoleIds.Contains(role.Id)) != model.RecipientRoleIds.Length)
             ModelState.AddModelError(nameof(model.RecipientRoleIds), localizer["The selected recipient user group does not exist. Please select again."].Value);
-        if (model.Type is "inapp" or "sms" && model.RecipientUserIds.Length + model.RecipientRoleIds.Length == 0)
+        if (model.Type is "inapp" or "sms" or "voice" && model.RecipientUserIds.Length + model.RecipientRoleIds.Length == 0)
             ModelState.AddModelError(nameof(model.RecipientUserIds), localizer["Select at least one recipient user or user group."].Value);
         var type = Types.SingleOrDefault(item => item.Key == model.Type);
         if (type == null) ModelState.AddModelError(nameof(model.Type), localizer["Please select an available channel type."].Value);
@@ -128,8 +129,8 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
         if (!model.Id.HasValue) db.PushChannels.Add(channel);
         var users = await db.PushChannelUsers.Where(link => link.ChannelId == channel.Id).ToListAsync();
         var roles = await db.PushChannelRoles.Where(link => link.ChannelId == channel.Id).ToListAsync();
-        var selectedUsers = model.Type is "inapp" or "sms" ? model.RecipientUserIds : [];
-        var selectedRoles = model.Type is "inapp" or "sms" ? model.RecipientRoleIds : [];
+        var selectedUsers = model.Type is "inapp" or "sms" or "voice" ? model.RecipientUserIds : [];
+        var selectedRoles = model.Type is "inapp" or "sms" or "voice" ? model.RecipientRoleIds : [];
         db.PushChannelUsers.RemoveRange(users.Where(link => !selectedUsers.Contains(link.UserId)));
         db.PushChannelRoles.RemoveRange(roles.Where(link => !selectedRoles.Contains(link.RoleId)));
         db.PushChannelUsers.AddRange(selectedUsers.Except(users.Select(link => link.UserId))
@@ -321,7 +322,7 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
         if (!channel.IsEnabled) return BadRequest(localizer["Please enable the channel first."].Value);
         var delivery = new PushDelivery { ChannelId = id, TestContent = content };
         db.PushDeliveries.Add(delivery);
-        if (channel.Type is "inapp" or "sms") await InAppRecipientSnapshot.CreateAsync(db, delivery, cancellationToken);
+        if (channel.Type is "inapp" or "sms" or "voice") await InAppRecipientSnapshot.CreateAsync(db, delivery, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
         await processor.ProcessAsync(delivery.Id, cancellationToken);
         return RedirectToAction(nameof(Delivery), new { id = delivery.Id });
@@ -341,6 +342,7 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
             (delivery.IncidentEvent != null && accessibleIds.Contains(delivery.IncidentEvent.Incident.ApplicationId)));
         if (channelId == Guid.Empty) query = query.Where(delivery => delivery.OnCallEmail != null && delivery.OnCallEmail.ChannelType == "email");
         else if (channelId == BuiltInOnCallSmsChannelId) query = query.Where(delivery => delivery.OnCallEmail != null && delivery.OnCallEmail.ChannelType == "sms");
+        else if (channelId == BuiltInOnCallVoiceChannelId) query = query.Where(delivery => delivery.OnCallEmail != null && delivery.OnCallEmail.ChannelType == "voice");
         else if (channelId.HasValue) query = query.Where(delivery => delivery.ChannelId == channelId);
         if (!canManagePush)
         {
@@ -409,9 +411,12 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
                 .SetProperty(delivery => delivery.CompletedAtUtc, (DateTime?)null));
         if (updated == 0)
         {
-            var conflictMessage = deliveryAccess.BuiltInChannelType == "sms"
-                ? localizer["Only on-call SMS records with valid OCE snapshots can be retried. You cannot reselect recipients to resend old alerts if OCE or phone number is missing."].Value
-                : localizer["Only on-call emails with valid OCE snapshots or failed records with custom channels enabled can be retried. You cannot reselect recipients to resend old alerts if OCE or email is missing."].Value;
+            var conflictMessage = deliveryAccess.BuiltInChannelType switch
+            {
+                "sms" => localizer["Only on-call SMS records with valid OCE snapshots can be retried. You cannot reselect recipients to resend old alerts if OCE or phone number is missing."].Value,
+                "voice" => localizer["Only on-call phone call records with valid OCE snapshots can be retried. You cannot reselect recipients to resend old alerts if OCE or phone number is missing."].Value,
+                _ => localizer["Only on-call emails with valid OCE snapshots or failed records with custom channels enabled can be retried. You cannot reselect recipients to resend old alerts if OCE or email is missing."].Value
+            };
             return Conflict(conflictMessage);
         }
         return RedirectToAction(nameof(Delivery), new { id });

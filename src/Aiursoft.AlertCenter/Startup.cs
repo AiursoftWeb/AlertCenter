@@ -62,12 +62,15 @@ public class Startup : IWebStartup
         services.AddScoped<IEmailSender, SmtpEmailSender>();
         services.Configure<SmsSettings>(configuration.GetSection("Sms"));
         services.AddSingleton<ISmsSender, TencentCloudSmsSender>();
+        services.Configure<VoiceSettings>(configuration.GetSection("Voice"));
+        services.AddSingleton<IVoiceSender, TencentCloudVoiceSender>();
         services.AddSingleton<IOnCallScheduleGenerator, OnCallScheduleGenerator>();
         services.AddScoped<IApplicationAccessService, ApplicationAccessService>();
         services.AddScoped<IPushChannelAccessService, PushChannelAccessService>();
         services.AddScoped<IIncidentDispatcher, QueuedIncidentDispatcher>();
         services.AddScoped<INotificationChannelAdapter, EmailChannelAdapter>();
         services.AddScoped<INotificationChannelAdapter, SmsChannelAdapter>();
+        services.AddScoped<INotificationChannelAdapter, VoiceChannelAdapter>();
         services.AddScoped<INotificationChannelAdapter, WebhookChannelAdapter>();
         services.AddScoped<INotificationChannelAdapter, InAppChannelAdapter>();
         services.AddScoped<PushDeliveryProcessor>();

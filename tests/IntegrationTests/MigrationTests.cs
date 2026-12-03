@@ -25,6 +25,10 @@ public class MigrationTests
         Assert.AreEqual(5, rules.Count);
         Assert.AreEqual(4, rules.Count(rule => rule.Email));
         Assert.AreEqual(3, rules.Count(rule => rule.Sms));
+        Assert.AreEqual(2, rules.Count(rule => rule.Voice));
+        Assert.IsTrue(rules.Single(rule => rule.Level == "sev0").Voice);
+        Assert.IsTrue(rules.Single(rule => rule.Level == "sev1").Voice);
+        Assert.IsFalse(rules.Single(rule => rule.Level == "sev2").Voice);
         Assert.IsTrue(rules.All(rule => rule.ShowInLists));
         rules[0].Email = false;
         rules[4].Email = true;
@@ -94,7 +98,7 @@ public class MigrationTests
             .UseSqlite("DataSource=:memory:").Options);
         await context.Database.OpenConnectionAsync();
 
-        Assert.AreEqual(20, context.Database.GetMigrations().Count());
+        Assert.AreEqual(21, context.Database.GetMigrations().Count());
         Assert.EndsWith("_InitialCreate", context.Database.GetMigrations().First());
         Assert.IsFalse(context.Database.HasPendingModelChanges(),
             "There are pending model changes for Sqlite. Please run 'dotnet ef migrations add' for Sqlite.");
@@ -296,7 +300,7 @@ public class MigrationTests
             .Options;
         using var context = new MySqlContext(options);
 
-        Assert.AreEqual(20, context.Database.GetMigrations().Count());
+        Assert.AreEqual(21, context.Database.GetMigrations().Count());
         Assert.EndsWith("_InitialCreate", context.Database.GetMigrations().First());
         Assert.IsFalse(context.Database.HasPendingModelChanges(),
             "There are pending model changes for MySql. Please run 'dotnet ef migrations add' for MySql.");
@@ -329,6 +333,7 @@ public class MigrationTests
         StringAssert.Contains(script, "`ReferenceUrl`");
         StringAssert.Contains(script, "`DefaultReferenceUrl`");
         StringAssert.Contains(script, "`HandoverDataJson`");
+        StringAssert.Contains(script, "`VoiceNotificationsEnabled`");
     }
     [TestMethod]
     public async Task IndependentAcknowledgementMigrationPreservesProgressOwnershipAndAuditHistory()

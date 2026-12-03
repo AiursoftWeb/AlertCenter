@@ -604,6 +604,9 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<bool>("VoiceNotificationsEnabled")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<int>("WeekStartsOn")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
@@ -1033,6 +1036,9 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                     b.Property<bool>("Sms")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<bool>("Voice")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<bool>("Webhook")
                         .HasColumnType("tinyint(1)");
 
@@ -1048,6 +1054,7 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                             InApp = true,
                             ShowInLists = true,
                             Sms = true,
+                            Voice = true,
                             Webhook = true
                         },
                         new
@@ -1057,6 +1064,7 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                             InApp = true,
                             ShowInLists = true,
                             Sms = true,
+                            Voice = true,
                             Webhook = true
                         },
                         new
@@ -1066,6 +1074,7 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                             InApp = true,
                             ShowInLists = true,
                             Sms = true,
+                            Voice = false,
                             Webhook = true
                         },
                         new
@@ -1075,6 +1084,7 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                             InApp = true,
                             ShowInLists = true,
                             Sms = false,
+                            Voice = false,
                             Webhook = true
                         },
                         new
@@ -1084,6 +1094,7 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                             InApp = false,
                             ShowInLists = true,
                             Sms = false,
+                            Voice = false,
                             Webhook = false
                         });
                 });
