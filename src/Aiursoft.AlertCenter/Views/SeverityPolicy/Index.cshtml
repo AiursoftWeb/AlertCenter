@@ -21,6 +21,7 @@
                                     <th scope="col">@Localizer["Severity"]</th>
                                     <th scope="col">@Localizer["Email"]</th>
                                     <th scope="col">@Localizer["SMS"]</th>
+                                    <th scope="col">@Localizer["Phone Call"]</th>
                                     <th scope="col">@Localizer["Webhook"]</th>
                                     <th scope="col">@Localizer["In-app"]</th>
                                     <th scope="col">@Localizer["Show in lists"]</th>
@@ -37,6 +38,7 @@
                                     </th>
                                     <td><input asp-for="Rules[index].Email" class="form-check-input" aria-label="@Localizer["Email for {0}", Model.Rules[index].Level]" /></td>
                                     <td><input asp-for="Rules[index].Sms" class="form-check-input" aria-label="@Localizer["SMS for {0}", Model.Rules[index].Level]" /></td>
+                                    <td><input asp-for="Rules[index].Voice" class="form-check-input" aria-label="@Localizer["Phone Call for {0}", Model.Rules[index].Level]" /></td>
                                     <td><input asp-for="Rules[index].Webhook" class="form-check-input" aria-label="@Localizer["Webhook for {0}", Model.Rules[index].Level]" /></td>
                                     <td><input asp-for="Rules[index].InApp" class="form-check-input" aria-label="@Localizer["In-app notifications for {0}", Model.Rules[index].Level]" /></td>
                                     <td><input asp-for="Rules[index].ShowInLists" class="form-check-input" aria-label="@Localizer["Show {0} in lists", Model.Rules[index].Level]" /></td>
@@ -82,6 +84,31 @@
                             </div>
                         </div>
                     </div>
+                    <hr class="my-4" />
+                    <div class="mb-4">
+                        <h2 class="h5 mb-1">@Localizer["Phone call notification events"]</h2>
+                        <p class="text-muted small mb-3">@Localizer["Choose which incident lifecycle events trigger phone call alerts. Calls are placed only when both the incident severity level (Phone Call column above) and the event type below are enabled. Mitigated and resolved events never place phone calls."]</p>
+                        <div class="row g-3">
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="form-check form-switch">
+                                    <input asp-for="VoiceEvents.NewIncident" class="form-check-input" />
+                                    <label asp-for="VoiceEvents.NewIncident" class="form-check-label">@Localizer["New incident"]</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="form-check form-switch">
+                                    <input asp-for="VoiceEvents.Escalated" class="form-check-input" />
+                                    <label asp-for="VoiceEvents.Escalated" class="form-check-label">@Localizer["Severity escalated"]</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="form-check form-switch">
+                                    <input asp-for="VoiceEvents.Reopened" class="form-check-input" />
+                                    <label asp-for="VoiceEvents.Reopened" class="form-check-label">@Localizer["Incident reopened"]</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <button type="submit" class="btn btn-primary">@Localizer["Save policy"]</button>
                 </form>
             </div>
@@ -90,12 +117,16 @@
     <div class="col-xl-3">
         <div class="card"><div class="card-body">
             <h2 class="h5">@Localizer["How this policy works"]</h2>
-            <p>@Localizer["This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches."]</p>
+            <p>@Localizer["This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches, and on-call phone calls (when enabled on the on-call team) use the Phone Call column together with the phone call notification event switches."]</p>
             <p>@Localizer["Show in lists controls the default incident list, dashboard and application counts. Explicit severity filters can still find hidden incidents. Access permissions are always enforced."]</p>
             <p>@Localizer["Changes apply to new notifications and are checked again before queued deliveries or retries are sent. Previously suppressed notifications are not replayed."]</p>
             @if (!Model.SmsAvailable)
             {
             <div class="alert alert-info"><div class="alert-message">@Localizer["SMS policy can be saved, but no SMS delivery channel is installed. Selecting SMS does not send text messages."]</div></div>
+            }
+            @if (!Model.VoiceAvailable)
+            {
+            <div class="alert alert-info"><div class="alert-message">@Localizer["Phone call policy can be saved, but no phone call delivery channel is installed. Selecting Phone Call does not place voice calls."]</div></div>
             }
         </div></div>
     </div>

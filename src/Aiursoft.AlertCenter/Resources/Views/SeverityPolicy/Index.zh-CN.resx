@@ -90,8 +90,23 @@
   <data name="Show {0} in lists" xml:space="preserve">
     <value>在列表中显示 {0}</value>
   </data>
-  <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
-    <value>这是全局通知上限。应用还必须启用相应的渠道，并订阅该严重级别。值班邮件使用“电子邮件”列，值班短信（在值班组中开启后）使用“短信”列以及下方的“短信通知触发场景”开关。</value>
+  <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches, and on-call phone calls (when enabled on the on-call team) use the Phone Call column together with the phone call notification event switches." xml:space="preserve">
+    <value>这是全局通知上限。应用还必须启用相应的渠道，并订阅该严重级别。值班邮件使用“电子邮件”列，值班短信（在值班组中开启后）使用“短信”列以及下方的“短信通知触发场景”开关，值班电话（在值班组中开启后）使用“电话”列以及下方的“电话通知触发场景”开关。</value>
+  </data>
+  <data name="Phone Call" xml:space="preserve">
+    <value>电话</value>
+  </data>
+  <data name="Phone Call for {0}" xml:space="preserve">
+    <value>{0} 的电话通知</value>
+  </data>
+  <data name="Phone call notification events" xml:space="preserve">
+    <value>电话通知触发场景</value>
+  </data>
+  <data name="Choose which incident lifecycle events trigger phone call alerts. Calls are placed only when both the incident severity level (Phone Call column above) and the event type below are enabled. Mitigated and resolved events never place phone calls." xml:space="preserve">
+    <value>选择哪些告警生命周期事件会触发电话告警。只有同时启用上方对应严重级别的“电话”列和下方对应事件开关时才会拨打电话；缓解与解决事件不会拨打电话。</value>
+  </data>
+  <data name="Phone call policy can be saved, but no phone call delivery channel is installed. Selecting Phone Call does not place voice calls." xml:space="preserve">
+    <value>电话策略可以保存，但尚未安装电话投递渠道。勾选“电话”不会实际拨打语音电话。</value>
   </data>
   <data name="Webhook" xml:space="preserve">
     <value>Webhook</value>

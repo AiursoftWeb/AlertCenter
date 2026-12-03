@@ -69,6 +69,17 @@
                 <span class="badge bg-secondary-subtle text-secondary">@Localizer["Disabled"]</span>
             }
         </p>
+        <p class="mb-2">
+            @Localizer["Built-in On-call Phone Call"]:
+            @if (group.VoiceNotificationsEnabled)
+            {
+                <span class="badge bg-success-subtle text-success">@Localizer["Enabled"]</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary-subtle text-secondary">@Localizer["Disabled"]</span>
+            }
+        </p>
         @if (Model.CanManageOnCall)
         {
             <h3 class="h6">@Localizer["On-call email CC"]</h3>

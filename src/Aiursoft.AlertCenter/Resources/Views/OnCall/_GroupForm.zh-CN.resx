@@ -288,5 +288,11 @@
   <data name="When enabled, incidents and lifecycle updates are also texted to on-duty OCEs&apos; bound phone numbers according to the global SMS severity policy." xml:space="preserve">
     <value>启用后，告警事件及生命周期更新也会按全局短信级别策略发送至当值 OCE 绑定的手机号。</value>
   </data>
+  <data name="Enable built-in On-Call phone call notifications" xml:space="preserve">
+    <value>启用内置值班电话告警</value>
+  </data>
+  <data name="When enabled, new, escalated, and reopened incidents also place phone calls to on-duty OCEs&apos; bound phone numbers according to the global phone call severity policy." xml:space="preserve">
+    <value>启用后，新建、升级和重开的告警事件也会按全局电话级别策略拨打当值 OCE 绑定的手机号。</value>
+  </data>
 
 </root>

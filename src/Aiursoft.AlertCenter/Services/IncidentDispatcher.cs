@@ -35,7 +35,7 @@ public class QueuedIncidentDispatcher(TemplateDbContext db, IStringLocalizerFact
                 ChannelId = channel.ChannelId, IncidentId = incident.Id, Incident = incident
             };
             db.PushDeliveries.Add(delivery);
-            if (channel.Type is not ("inapp" or "sms")) continue;
+            if (channel.Type is not ("inapp" or "sms" or "voice")) continue;
             await InAppRecipientSnapshot.CreateAsync(db, delivery, cancellationToken);
         }
     }
@@ -70,6 +70,24 @@ public class QueuedIncidentDispatcher(TemplateDbContext db, IStringLocalizerFact
             var smsChannels = await MatchingChannels(db, incident).Where(link => link.Channel.Type == "sms")
                 .Select(link => link.ChannelId).ToListAsync(cancellationToken);
             foreach (var channelId in smsChannels)
+            {
+                var delivery = new PushDelivery
+                {
+                    ChannelId = channelId, IncidentEvent = entry, IncidentEventId = entry.Id,
+                    CreatedAtUtc = entry.CreatedAtUtc
+                };
+                db.PushDeliveries.Add(delivery);
+                await InAppRecipientSnapshot.CreateAsync(db, delivery, cancellationToken);
+            }
+        }
+
+        if (policy.Allows(incident.Level, "voice", entry.Type))
+        {
+            await OnCallEmailQueue.CreateVoiceEventAsync(db, entry, cancellationToken,
+                localizer: localizerFactory?.Create(typeof(OnCallEmailQueue)), localizerFactory: localizerFactory, policy: policy);
+            var voiceChannels = await MatchingChannels(db, incident).Where(link => link.Channel.Type == "voice")
+                .Select(link => link.ChannelId).ToListAsync(cancellationToken);
+            foreach (var channelId in voiceChannels)
             {
                 var delivery = new PushDelivery
                 {
