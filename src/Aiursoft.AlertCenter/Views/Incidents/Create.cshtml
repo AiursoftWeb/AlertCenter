@@ -48,6 +48,11 @@ else
                     <input asp-for="InvestigateUrl" class="form-control" maxlength="2048" placeholder="https://..." />
                     <div class="form-text">@Localizer["Optional link for engineers to investigate the incident directly."]</div>
                 </div>
+                <div class="mb-3">
+                    <label asp-for="ReferenceUrl" class="form-label">@Localizer["Reference URL (optional)"]</label>
+                    <input asp-for="ReferenceUrl" class="form-control" maxlength="2048" placeholder="https://..." />
+                    <div class="form-text">@Localizer["Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application's default reference URL if left blank."]</div>
+                </div>
                 <div class="mb-4">
                     <label asp-for="Content" class="form-label">@Localizer["Content"]</label>
                     <textarea asp-for="Content" class="form-control" rows="6" maxlength="4000"></textarea>

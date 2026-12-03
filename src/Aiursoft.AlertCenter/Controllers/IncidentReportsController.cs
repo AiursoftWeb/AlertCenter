@@ -46,7 +46,8 @@ public class IncidentReportsController(TemplateDbContext db, IIncidentDispatcher
             Content = request.Content, Level = request.Level,
             OccurredAtUtc = request.OccurredAtUtc.UtcDateTime, ContextJson = request.Context?.ToString(Formatting.None),
             MetadataJson = request.Metadata?.ToString(Formatting.None),
-            InvestigateUrl = string.IsNullOrWhiteSpace(request.InvestigateUrl) ? null : request.InvestigateUrl.Trim()
+            InvestigateUrl = string.IsNullOrWhiteSpace(request.InvestigateUrl) ? null : request.InvestigateUrl.Trim(),
+            ReferenceUrl = string.IsNullOrWhiteSpace(request.ReferenceUrl) ? null : request.ReferenceUrl.Trim()
         };
 
         db.Incidents.Add(incident);
@@ -95,7 +96,7 @@ public class IncidentReportsController(TemplateDbContext db, IIncidentDispatcher
             else
                 throw new NotSupportedException("Metadata queries require SQLite or MySQL.");
         }
-        var query = source.AsNoTracking().Where(incident => incident.ApplicationId == applicationId);
+        var query = source.AsNoTracking().Include(incident => incident.Application).Where(incident => incident.ApplicationId == applicationId);
         if (request.ActiveOnly)
             query = query.Where(incident => incident.Status != Incident.Resolved);
         if (request.RecoveredSinceUtc is { } recoveredSince)
@@ -125,7 +126,7 @@ public class IncidentReportsController(TemplateDbContext db, IIncidentDispatcher
             return this.Protocol(Code.WrongKey, "The application API key is invalid or disabled.");
         if (!key.CanQueryIncidents)
             return this.Protocol(Code.Unauthorized, "The API key does not permit this operation.");
-        var incident = await db.Incidents.AsNoTracking().SingleOrDefaultAsync(
+        var incident = await db.Incidents.AsNoTracking().Include(item => item.Application).SingleOrDefaultAsync(
             item => item.ApplicationId == key.ApplicationId && item.Id == incidentId, cancellationToken);
         if (incident == null)
             return this.Protocol(Code.NotFound, "The incident was not found.");
@@ -140,6 +141,7 @@ public class IncidentReportsController(TemplateDbContext db, IIncidentDispatcher
         IncidentId = incident.Id, ReportId = incident.ReportId, Version = incident.Version,
         Title = incident.Title, Content = incident.Content, Level = incident.Level, Status = incident.Status,
         InvestigateUrl = incident.InvestigateUrl,
+        ReferenceUrl = incident.EffectiveReferenceUrl,
         OccurredAtUtc = new DateTimeOffset(DateTime.SpecifyKind(incident.OccurredAtUtc, DateTimeKind.Utc)),
         ReceivedAtUtc = new DateTimeOffset(DateTime.SpecifyKind(incident.ReceivedAtUtc, DateTimeKind.Utc)),
         AcknowledgedAtUtc = incident.AcknowledgedAtUtc is { } acknowledgedAt

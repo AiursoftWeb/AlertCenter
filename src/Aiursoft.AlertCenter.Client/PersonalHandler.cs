@@ -82,6 +82,7 @@ internal abstract class PersonalCommandHandler : ExecutableCommandHandlerBuilder
                 output.WriteLine($"Owner: {SafeLine(incident.OwnerName)}\nAcknowledged: {incident.AcknowledgedAtUtc:O}\nCan handle: {incident.CanManage}");
                 WriteField(output, "Content", incident.Content);
                 WriteField(output, "Investigate URL", incident.InvestigateUrl);
+                WriteField(output, "Reference URL", incident.ReferenceUrl);
                 WriteField(output, "Context", incident.ContextJson);
                 WriteField(output, "Metadata", incident.MetadataJson);
                 output.WriteLine($"Timeline (page {details.Page}):");

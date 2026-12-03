@@ -38,6 +38,20 @@ public class Incident
     [Required, MaxLength(4)] public string Level { get; set; } = "sev3";
     [Required, MaxLength(20)] public string Status { get; set; } = New;
     [MaxLength(2048)] public string? InvestigateUrl { get; set; }
+    [MaxLength(2048)] public string? ReferenceUrl { get; set; }
+
+    [NotMapped]
+    public string? EffectiveReferenceUrl
+    {
+        get
+        {
+            if (!string.IsNullOrWhiteSpace(ReferenceUrl)) return ReferenceUrl;
+            // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
+            var defaultUrl = Application?.DefaultReferenceUrl;
+            return string.IsNullOrWhiteSpace(defaultUrl) ? null : defaultUrl;
+        }
+    }
+
     [MaxLength(450)] public string? OwnerId { get; set; }
     public User? Owner { get; set; }
     [MaxLength(30)] public string? OwnerDisplayName { get; set; }

@@ -20,7 +20,11 @@ public sealed class CiReportHandler(Func<string, string?>? environment = null) :
     {
         Required = true, Description = "Pipeline result: success or failed. Pipeline identity is read from GitLab CI environment variables."
     };
-    protected override IEnumerable<Option> IncidentOptions() => [_result];
+    private readonly Option<string?> _referenceUrl = new("--reference-url")
+    {
+        Description = "Optional URL to reference documentation or a runbook for handling the incident."
+    };
+    protected override IEnumerable<Option> IncidentOptions() => [_result, _referenceUrl];
     protected override Task<AiurResponse> InvokeAsync(AlertCenterApiClient client, ParseResult context) =>
-        new CiReporter(client).ReportAsync(GitLabPipeline.Read(environment ?? Environment.GetEnvironmentVariable, context.GetValue(_result)!));
+        new CiReporter(client, context.GetValue(_referenceUrl)).ReportAsync(GitLabPipeline.Read(environment ?? Environment.GetEnvironmentVariable, context.GetValue(_result)!));
 }

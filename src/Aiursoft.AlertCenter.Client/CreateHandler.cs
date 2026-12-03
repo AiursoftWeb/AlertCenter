@@ -18,7 +18,8 @@ public sealed class CreateHandler : IncidentCommandHandler
     private readonly Option<string?> _context = new("--context") { Description = "Context as a JSON object." };
     private readonly Option<string?> _metadata = new("--metadata") { Description = "Initial incident metadata as a JSON object." };
     private readonly Option<string?> _investigateUrl = new("--investigate-url") { Description = "URL for engineers to investigate the incident." };
-    protected override IEnumerable<Option> IncidentOptions() => [_reportId, _title, _level, _occurredAt, _content, _context, _metadata, _investigateUrl];
+    private readonly Option<string?> _referenceUrl = new("--reference-url") { Description = "URL to reference documentation or a runbook for handling the incident." };
+    protected override IEnumerable<Option> IncidentOptions() => [_reportId, _title, _level, _occurredAt, _content, _context, _metadata, _investigateUrl, _referenceUrl];
     protected override async Task<AiurResponse> InvokeAsync(AlertCenterApiClient client, ParseResult context)
     {
         var json = context.GetValue(_context);
@@ -28,7 +29,8 @@ public sealed class CreateHandler : IncidentCommandHandler
             OccurredAtUtc = context.GetValue(_occurredAt), Content = context.GetValue(_content),
             Context = json == null ? null : JObject.Parse(json),
             Metadata = context.GetValue(_metadata) is { } metadata ? IncidentMetadata.Read(metadata) : null,
-            InvestigateUrl = context.GetValue(_investigateUrl)
+            InvestigateUrl = context.GetValue(_investigateUrl),
+            ReferenceUrl = context.GetValue(_referenceUrl)
         });
     }
 }

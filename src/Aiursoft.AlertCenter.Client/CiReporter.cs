@@ -7,7 +7,7 @@ using Newtonsoft.Json.Linq;
 
 namespace Aiursoft.AlertCenter.Client;
 
-internal sealed class CiReporter(AlertCenterApiClient client)
+internal sealed class CiReporter(AlertCenterApiClient client, string? referenceUrl = null)
 {
     public async Task<AiurResponse> ReportAsync(GitLabPipeline pipeline)
     {
@@ -118,6 +118,7 @@ internal sealed class CiReporter(AlertCenterApiClient client)
             ReportId = pipeline.ReportId(), Title = pipeline.Title, Level = "sev3", OccurredAtUtc = pipeline.CreatedAt,
             Content = $"Pipeline: {pipeline.Url}\n\nCommit: {pipeline.Commit}",
             Metadata = new JObject { ["source"] = pipeline.Source, ["ci"] = state },
-            InvestigateUrl = pipeline.Url
+            InvestigateUrl = pipeline.Url,
+            ReferenceUrl = referenceUrl
         });
 }

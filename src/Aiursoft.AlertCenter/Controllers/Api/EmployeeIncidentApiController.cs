@@ -169,7 +169,7 @@ public abstract class EmployeeIncidentApiController(
         ApplicationId = item.ApplicationId, ApplicationName = item.Application.Name,
         Title = item.Title, Content = item.Content, ContextJson = item.ContextJson, MetadataJson = item.MetadataJson,
         Level = item.Level, Status = item.Status, OwnerName = item.Owner?.DisplayName ?? item.OwnerDisplayName,
-        InvestigateUrl = item.InvestigateUrl,
+        InvestigateUrl = item.InvestigateUrl, ReferenceUrl = item.EffectiveReferenceUrl,
         OccurredAtUtc = Utc(item.OccurredAtUtc), ReceivedAtUtc = Utc(item.ReceivedAtUtc),
         AcknowledgedAtUtc = Utc(item.AcknowledgedAtUtc), MitigatedAtUtc = Utc(item.MitigatedAtUtc), ResolvedAtUtc = Utc(item.ResolvedAtUtc)
     };

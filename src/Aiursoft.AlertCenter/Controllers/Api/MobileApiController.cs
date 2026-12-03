@@ -67,7 +67,7 @@ public sealed class MobileApiController(
             Code = Code.ResultShown, Message = "Accessible applications.",
             Applications = applications.Select(item => new MobileApplication
             {
-                Id = item.Id, Name = item.Name, CanView = view.Contains(item.Id),
+                Id = item.Id, Name = item.Name, DefaultReferenceUrl = item.DefaultReferenceUrl, CanView = view.Contains(item.Id),
                 CanCreate = item.IsEnabled && create.Contains(item.Id), CanUpdate = update.Contains(item.Id)
             }).ToList()
         });
@@ -103,7 +103,8 @@ public sealed class MobileApiController(
         {
             ApplicationId = request.ApplicationId, Title = request.Title.Trim(), Content = request.Content,
             Level = request.Level, OccurredAtUtc = now, ReceivedAtUtc = now,
-            InvestigateUrl = string.IsNullOrWhiteSpace(request.InvestigateUrl) ? null : request.InvestigateUrl.Trim()
+            InvestigateUrl = string.IsNullOrWhiteSpace(request.InvestigateUrl) ? null : request.InvestigateUrl.Trim(),
+            ReferenceUrl = string.IsNullOrWhiteSpace(request.ReferenceUrl) ? null : request.ReferenceUrl.Trim()
         };
         Db.Incidents.Add(incident);
         Db.IncidentTimelineEntries.Add(new IncidentTimelineEntry

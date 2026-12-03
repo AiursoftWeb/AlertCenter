@@ -52,6 +52,7 @@ public sealed class MobileApplication
 {
     public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
+    public string? DefaultReferenceUrl { get; set; }
     public bool CanView { get; set; }
     public bool CanCreate { get; set; }
     public bool CanUpdate { get; set; }
@@ -101,6 +102,7 @@ public sealed class MobileIncident
     public string Status { get; set; } = string.Empty;
     public string? OwnerName { get; set; }
     public string? InvestigateUrl { get; set; }
+    public string? ReferenceUrl { get; set; }
     public DateTimeOffset OccurredAtUtc { get; set; }
     public DateTimeOffset ReceivedAtUtc { get; set; }
     public DateTimeOffset? AcknowledgedAtUtc { get; set; }
@@ -135,13 +137,24 @@ public sealed class MobileCommentRequest
     [Required, StringLength(4000)] public string Markdown { get; set; } = string.Empty;
 }
 
-public sealed class MobileCreateIncidentRequest
+public sealed class MobileCreateIncidentRequest : IValidatableObject
 {
     public Guid ApplicationId { get; set; }
     [Required, StringLength(200)] public string Title { get; set; } = string.Empty;
     [StringLength(4000)] public string? Content { get; set; }
     [Required, RegularExpression("^sev[0-4]$")] public string Level { get; set; } = "sev4";
     [MaxLength(2048), Url] public string? InvestigateUrl { get; set; }
+    [MaxLength(2048)] public string? ReferenceUrl { get; set; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (!string.IsNullOrWhiteSpace(InvestigateUrl) &&
+            (!Uri.TryCreate(InvestigateUrl, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps)))
+            yield return new ValidationResult("The investigate URL must be a valid HTTP or HTTPS URL.", [nameof(InvestigateUrl)]);
+        if (!string.IsNullOrWhiteSpace(ReferenceUrl) &&
+            (!Uri.TryCreate(ReferenceUrl.Trim(), UriKind.Absolute, out var referenceUri) || (referenceUri.Scheme != Uri.UriSchemeHttp && referenceUri.Scheme != Uri.UriSchemeHttps)))
+            yield return new ValidationResult("The reference URL must be a valid HTTP or HTTPS URL.", [nameof(ReferenceUrl)]);
+    }
 }
 
 public sealed class MobileCreatedIncidentResponse : AiurResponse

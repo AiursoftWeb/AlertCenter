@@ -41,7 +41,13 @@ public class ApplicationsController(TemplateDbContext db, IApplicationAccessServ
             model.ApplicationInput = request;
             return this.StackView(model, "Applications");
         }
-        var application = new SourceApplication { Name = request.Name.Trim(), OnCallGroupId = request.OnCallGroupId, OwnerId = User.FindFirstValue(ClaimTypes.NameIdentifier) };
+        var application = new SourceApplication
+        {
+            Name = request.Name.Trim(),
+            DefaultReferenceUrl = string.IsNullOrWhiteSpace(request.DefaultReferenceUrl) ? null : request.DefaultReferenceUrl.Trim(),
+            OnCallGroupId = request.OnCallGroupId,
+            OwnerId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+        };
         db.SourceApplications.Add(application);
         try
         {
@@ -77,6 +83,39 @@ public class ApplicationsController(TemplateDbContext db, IApplicationAccessServ
         application.Name = request.Name.Trim();
         await db.SaveChangesAsync(cancellationToken);
         TempData["ApplicationRenameSuccess"] = localizer["Application renamed."].Value;
+        return RedirectToAction(nameof(Applications));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Reference(Guid id, CancellationToken cancellationToken)
+    {
+        var application = await db.SourceApplications.AsNoTracking().SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
+        if (application == null) return NotFound();
+        if (!await applicationAccess.CanAccessAsync(User, id, ApplicationPermission.ManageApplication, cancellationToken)) return Forbid();
+        return this.StackView(new ApplicationReferenceViewModel
+        {
+            Id = application.Id,
+            ApplicationName = application.Name,
+            DefaultReferenceUrl = application.DefaultReferenceUrl
+        });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Reference(ApplicationReferenceViewModel request, CancellationToken cancellationToken)
+    {
+        var application = await db.SourceApplications.SingleOrDefaultAsync(item => item.Id == request.Id, cancellationToken);
+        if (application == null) return NotFound();
+        if (!await applicationAccess.CanAccessAsync(User, application.Id, ApplicationPermission.ManageApplication, cancellationToken)) return Forbid();
+        if (!ModelState.IsValid)
+        {
+            request.ApplicationName = application.Name;
+            return this.StackView(request);
+        }
+        application.DefaultReferenceUrl = string.IsNullOrWhiteSpace(request.DefaultReferenceUrl) ? null : request.DefaultReferenceUrl.Trim();
+        await db.SaveChangesAsync(cancellationToken);
+        TempData["ApplicationReferenceSuccess"] = string.IsNullOrWhiteSpace(application.DefaultReferenceUrl)
+            ? localizer["Default reference URL cleared."].Value
+            : localizer["Default reference URL updated."].Value;
         return RedirectToAction(nameof(Applications));
     }
 
