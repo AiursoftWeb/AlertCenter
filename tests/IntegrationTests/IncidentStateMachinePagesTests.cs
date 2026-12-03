@@ -306,4 +306,64 @@ public partial class IncidentPagesTests
         Assert.AreEqual(new DateTimeOffset(DateTime.SpecifyKind(saved.AcknowledgedAtUtc!.Value, DateTimeKind.Utc)), details.AcknowledgedAtUtc);
     }
 
+    [TestMethod]
+    public async Task WarRoomBannerRendersTwoTierActionsAndAckModalAcrossLifecycle()
+    {
+        var key = await CreateApplication();
+        using var report = await Report(key, Guid.NewGuid());
+        Guid id;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            id = (await db.Incidents.SingleAsync()).Id;
+        }
+
+        var url = $"/Incidents/Details/{id}";
+
+        // 1. Unmitigated + Unacked: primary CTA opens Ack modal, no inline textarea inside banner
+        var unackedHtml = await Http.GetStringAsync(url);
+        var bannerStart = unackedHtml.IndexOf("class=\"ac-incident-banner", StringComparison.Ordinal);
+        var bannerEnd = unackedHtml.IndexOf("</section>", bannerStart, StringComparison.Ordinal);
+        Assert.IsGreaterThanOrEqualTo(0, bannerStart);
+        Assert.IsGreaterThan(bannerStart, bannerEnd);
+        var unackedBanner = unackedHtml[bannerStart..bannerEnd];
+        Assert.Contains("ac-incident-banner-header", unackedBanner);
+        Assert.Contains("ac-incident-banner-toolbar", unackedBanner);
+        Assert.DoesNotContain("<textarea", unackedBanner);
+        Assert.Contains("data-bs-target=\"#acknowledge-incident-modal\"", unackedBanner);
+        Assert.Contains("ac-more-btn", unackedBanner);
+        Assert.Contains("data-bs-target=\"#change-incident-level\"", unackedBanner);
+        Assert.Contains("data-bs-target=\"#delete-incident\"", unackedBanner);
+        Assert.Contains("id=\"acknowledge-incident-modal\"", unackedHtml);
+        Assert.Contains("id=\"acknowledge-incident\"", unackedHtml);
+
+        // 2. Acked + Unmitigated: primary CTA shifts to Mitigate, Ack moves into overflow menu
+        AssertRedirect(await PostForm("/Incidents/Acknowledge", await IncidentForm(id, "Investigating"), url), url);
+        var ackedHtml = await Http.GetStringAsync(url);
+        bannerStart = ackedHtml.IndexOf("class=\"ac-incident-banner", StringComparison.Ordinal);
+        bannerEnd = ackedHtml.IndexOf("</section>", bannerStart, StringComparison.Ordinal);
+        var ackedBanner = ackedHtml[bannerStart..bannerEnd];
+        Assert.Contains("data-bs-target=\"#mitigate-incident\"", ackedBanner);
+        Assert.Contains("class=\"dropdown-item\" data-bs-toggle=\"modal\" data-bs-target=\"#acknowledge-incident-modal\"", ackedBanner);
+
+        // 3. Mitigated: primary CTA shifts to Resolve, Reopen available in overflow menu
+        AssertRedirect(await PostForm("/Incidents/Mitigate", await IncidentForm(id, "Mitigated"), url), url);
+        var mitigatedHtml = await Http.GetStringAsync(url);
+        bannerStart = mitigatedHtml.IndexOf("class=\"ac-incident-banner", StringComparison.Ordinal);
+        bannerEnd = mitigatedHtml.IndexOf("</section>", bannerStart, StringComparison.Ordinal);
+        var mitigatedBanner = mitigatedHtml[bannerStart..bannerEnd];
+        Assert.Contains("data-bs-target=\"#resolve-incident\"", mitigatedBanner);
+        Assert.Contains("data-bs-target=\"#reopen-incident\"", mitigatedBanner);
+
+        // 4. Resolved: closed pill shown, severity adjustment hidden, Reopen stays in overflow menu
+        AssertRedirect(await PostForm("/Incidents/Resolve", await IncidentForm(id, "Resolved"), url), url);
+        var resolvedHtml = await Http.GetStringAsync(url);
+        bannerStart = resolvedHtml.IndexOf("class=\"ac-incident-banner", StringComparison.Ordinal);
+        bannerEnd = resolvedHtml.IndexOf("</section>", bannerStart, StringComparison.Ordinal);
+        var resolvedBanner = resolvedHtml[bannerStart..bannerEnd];
+        Assert.Contains("ac-banner-closed-pill", resolvedBanner);
+        Assert.DoesNotContain("data-bs-target=\"#change-incident-level\"", resolvedBanner);
+        Assert.Contains("data-bs-target=\"#reopen-incident\"", resolvedBanner);
+    }
+
 }

@@ -7,15 +7,22 @@
     var (statusPill, statusIcon, statusText, bannerClass) = incident.Status switch
     {
         Incident.New => ("ac-incident-status-new", "alert-triangle", @Localizer["Unmitigated"].Value, "ac-incident-banner-triggered"),
-        Incident.Mitigated => ("ac-incident-status-mitigated", "shield-check", @Localizer["Mitigated (Mitigated)"].Value, "ac-incident-banner-acknowledged"),
-        Incident.Resolved => ("ac-incident-status-resolved", "check-circle-2", @Localizer["Resolved (Resolved)"].Value, "ac-incident-banner-resolved"),
+        Incident.Mitigated => ("ac-incident-status-mitigated", "shield-check", @Localizer["Mitigated"].Value, "ac-incident-banner-acknowledged"),
+        Incident.Resolved => ("ac-incident-status-resolved", "check-circle-2", @Localizer["Resolved"].Value, "ac-incident-banner-resolved"),
         _ => ("ac-status-pill-pending", "circle-help", incident.Status, "")
     };
     var isActive = incident.Status != Incident.Resolved;
+    var canPrimaryAck = Model.CanManage && incident.Status == Incident.New && !incident.IsAcknowledged;
+    var canPrimaryMitigate = Model.CanManage && incident.Status == Incident.New && incident.IsAcknowledged;
+    var canPrimaryResolve = Model.CanManage && incident.Status == Incident.Mitigated;
+    var canOverflowAck = Model.CanManage && !canPrimaryAck;
     var canChangeLevel = Model.CanManage && (incident.Status == Incident.New || incident.Status == Incident.Mitigated);
     var canReopen = Model.CanManage && (incident.Status == Incident.Mitigated || incident.Status == Incident.Resolved);
-
-
+    var hasNonDestructiveOverflow = canOverflowAck || canChangeLevel || canReopen;
+    var hasOverflowActions = hasNonDestructiveOverflow || Model.CanDelete;
+    var hasPrimarySlot = canPrimaryAck || canPrimaryMitigate || canPrimaryResolve || !isActive;
+    var hasLinks = !string.IsNullOrWhiteSpace(incident.InvestigateUrl) || !string.IsNullOrWhiteSpace(incident.EffectiveReferenceUrl);
+    var hasToolbar = hasPrimarySlot || hasLinks || hasOverflowActions;
 }
 @section styles {
     <link rel="stylesheet" href="~/styles/alertcenter.css" asp-append-version="true" />
@@ -23,106 +30,162 @@
     <link rel="stylesheet" href="~/styles/incident-comments.css" asp-append-version="true" />
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <a asp-action="Index" class="btn btn-outline-secondary">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
         <i class="align-middle me-1" data-lucide="arrow-left" aria-hidden="true"></i>@Localizer["Back to Incident List"]
     </a>
-    <div class="d-flex align-items-center gap-2">
-        <span class="text-muted small font-monospace">
-            <i data-lucide="clock" style="width: 13px; height: 13px;" class="align-middle me-1" aria-hidden="true"></i>
-            @Localizer["Auto-created at "]<span data-utc-time="@incident.ReceivedAtUtc.ToHtmlDateTime()"></span>
-        </span>
-    </div>
 </div>
 
 <div asp-validation-summary="All" class="text-danger mb-3 small"></div>
 
 <!-- Incident Hero War Room Banner -->
-<div class="ac-incident-banner @bannerClass shadow-sm mb-4">
-    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-4">
-        <div class="min-w-0">
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                <span class="ac-status-pill @statusPill">
+<section class="ac-incident-banner @bannerClass mb-4" aria-labelledby="incident-banner-title">
+    <div class="ac-incident-banner-header">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="ac-status-pill @statusPill">
+                @if (incident.Status == Incident.New)
+                {
+                    <span class="ac-status-dot dot-danger ac-pulse-danger me-0" aria-hidden="true"></span>
+                }
+                else
+                {
                     <i data-lucide="@statusIcon" style="width: 14px; height: 14px;" aria-hidden="true"></i>
-                    <span>@statusText</span>
-                </span>
-                <span class="badge bg-secondary-subtle text-secondary font-monospace">@incident.Application.Name</span>
-                <span class="badge @(incident.Level == "sev0" ? "ac-badge-sev0" : incident.Level == "sev1" ? "ac-badge-sev1" : incident.Level == "sev2" ? "ac-badge-sev2" : incident.Level == "sev3" ? "ac-badge-sev3" : "ac-badge-sev4") font-monospace">@incident.Level</span>
-            </div>
-            <p class="font-monospace fw-bold mb-2" data-incident-short-id="@incident.ShortId">@Localizer["Incident ID"]: #@incident.ShortId</p>
-            <h1 class="h3 mb-2 text-break fw-bold">@incident.Title</h1>
-            <span class="badge bg-secondary-subtle text-secondary mb-2" data-acknowledged="@(incident.IsAcknowledged ? "true" : "false")">
-                @(incident.IsAcknowledged ? @Localizer["Acknowledged"].Value : @Localizer["Not acknowledged"].Value)
+                }
+                <span>@statusText</span>
             </span>
-            <p class="text-muted small mb-2 text-break">@Localizer["Incident owner:"]<strong>@(incident.Owner?.DisplayName ?? incident.OwnerDisplayName ?? @Localizer["Unassigned"].Value)</strong></p>
-
+            <span class="badge @(incident.Level == "sev0" ? "ac-badge-sev0" : incident.Level == "sev1" ? "ac-badge-sev1" : incident.Level == "sev2" ? "ac-badge-sev2" : incident.Level == "sev3" ? "ac-badge-sev3" : "ac-badge-sev4") font-monospace">@incident.Level</span>
+            <span class="ac-incident-app-badge font-monospace">@incident.Application.Name</span>
+            <span class="ac-incident-short-id font-monospace text-muted small" data-incident-short-id="@incident.ShortId" title="@Localizer["Incident ID"]">#@incident.ShortId</span>
         </div>
 
-        <!-- War Room Action Forms -->
-        <div class="d-flex flex-wrap align-items-center gap-2">
-            @if (!string.IsNullOrWhiteSpace(incident.InvestigateUrl))
-            {
-                <a href="@incident.InvestigateUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-info text-nowrap">
-                    <i class="align-middle me-1" data-lucide="external-link" aria-hidden="true"></i>@Localizer["Investigate"]
-                </a>
-            }
-            @if (!string.IsNullOrWhiteSpace(incident.EffectiveReferenceUrl))
-            {
-                <a href="@incident.EffectiveReferenceUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-info text-nowrap">
-                    <i class="align-middle me-1" data-lucide="book-open" aria-hidden="true"></i>@Localizer["Reference"]
-                </a>
-            }
-            @if (Model.CanManage)
-            {
-                <form id="acknowledge-incident" asp-action="Acknowledge" method="post" data-action-feedback class="d-flex flex-wrap gap-2">
-                    <input type="hidden" name="incidentId" value="@incident.Id" />
-                    <input type="hidden" name="version" value="@incident.Version" />
-                    <textarea name="note" maxlength="4000" rows="3" class="form-control form-control-sm" style="max-width: 18rem; resize: vertical;" placeholder="@Localizer["Confirmation note (optional)"]" aria-label="@Localizer["Confirmation note (optional)"]"></textarea>
-                    <button type="submit" class="btn btn-sm btn-warning text-nowrap">
-                        <i class="align-middle me-1" data-lucide="user-check" aria-hidden="true"></i>@Localizer["Acknowledge and take ownership"]
-                    </button>
-                </form>
-            }
-            @if (Model.CanManage && incident.Status == Incident.New && incident.IsAcknowledged)
-            {
-                <button class="btn btn-sm btn-warning text-nowrap" type="button" data-bs-toggle="modal" data-bs-target="#mitigate-incident">
-                    <i class="align-middle me-1" data-lucide="shield-check" aria-hidden="true"></i>@Localizer["Mitigate incident"]
-                </button>
-            }
-            @if (Model.CanManage && incident.Status == Incident.Mitigated)
-            {
-                <button class="btn btn-sm btn-success text-nowrap" type="button" data-bs-toggle="modal" data-bs-target="#resolve-incident">
-                    <i class="align-middle me-1" data-lucide="check-circle" aria-hidden="true"></i>@Localizer["Resolve incident"]
-                </button>
-            }
-            @if (canChangeLevel)
-            {
-                <button class="btn btn-sm btn-outline-primary text-nowrap" type="button" data-bs-toggle="modal" data-bs-target="#change-incident-level">
-                    <i class="align-middle me-1" data-lucide="sliders-horizontal" aria-hidden="true"></i>@Localizer["Adjust Severity"]
-                </button>
-            }
-            @if (canReopen)
-            {
-                <button class="btn btn-sm btn-outline-danger text-nowrap" type="button" data-bs-toggle="modal" data-bs-target="#reopen-incident">
-                    <i class="align-middle me-1" data-lucide="rotate-ccw" aria-hidden="true"></i>@Localizer["Reopen Incident"]
-                </button>
-            }
-            @if (Model.CanDelete)
-            {
-                <button class="btn btn-sm btn-outline-danger text-nowrap" type="button" data-bs-toggle="modal" data-bs-target="#delete-incident">
-                    <i class="align-middle me-1" data-lucide="trash-2" aria-hidden="true"></i>@Localizer["Permanently Delete"]
-                </button>
-            }
-            @if (!isActive)
-            {
-                <span class="badge bg-success text-white px-3 py-2 d-inline-flex align-items-center gap-1.5">
-                    <i data-lucide="check-circle-2" style="width: 15px; height: 15px;" aria-hidden="true"></i>
-                    <span>@Localizer["Fixed and closed"]</span>
-                </span>
-            }
+        <h1 id="incident-banner-title" class="h3 mb-3 text-break fw-bold ac-incident-title">@incident.Title</h1>
+
+        <div class="ac-incident-meta">
+            <span class="ac-ack-indicator @(incident.IsAcknowledged ? "is-acked" : "is-unacked")" data-acknowledged="@(incident.IsAcknowledged ? "true" : "false")">
+                <i data-lucide="@(incident.IsAcknowledged ? "check-circle-2" : "clock")" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+                <span>@(incident.IsAcknowledged ? @Localizer["Acknowledged"].Value : @Localizer["Not acknowledged"].Value)</span>
+            </span>
+            <span class="ac-meta-sep" aria-hidden="true">·</span>
+            <span class="ac-meta-item text-break">
+                <i data-lucide="user" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+                <span>@Localizer["Incident owner:"]</span>
+                <strong class="text-body">@(incident.Owner?.DisplayName ?? incident.OwnerDisplayName ?? @Localizer["Unassigned"].Value)</strong>
+            </span>
+            <span class="ac-meta-sep" aria-hidden="true">·</span>
+            <span class="ac-meta-item">
+                <i data-lucide="clock" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+                <span>@Localizer["Auto-created at "]<span class="font-monospace" data-utc-time="@incident.ReceivedAtUtc.ToHtmlDateTime()"></span></span>
+            </span>
         </div>
     </div>
-</div>
+
+    @if (hasToolbar)
+    {
+        <div class="ac-incident-banner-toolbar">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                @if (canPrimaryAck)
+                {
+                    <button type="button" class="btn btn-warning ac-banner-btn fw-semibold text-nowrap" data-bs-toggle="modal" data-bs-target="#acknowledge-incident-modal">
+                        <i data-lucide="user-check" aria-hidden="true"></i>
+                        <span>@Localizer["Acknowledge and take ownership"]</span>
+                    </button>
+                }
+                else if (canPrimaryMitigate)
+                {
+                    <button type="button" class="btn btn-warning ac-banner-btn fw-semibold text-nowrap" data-bs-toggle="modal" data-bs-target="#mitigate-incident">
+                        <i data-lucide="shield-check" aria-hidden="true"></i>
+                        <span>@Localizer["Mitigate incident"]</span>
+                    </button>
+                }
+                else if (canPrimaryResolve)
+                {
+                    <button type="button" class="btn btn-success ac-banner-btn fw-semibold text-nowrap" data-bs-toggle="modal" data-bs-target="#resolve-incident">
+                        <i data-lucide="check-circle" aria-hidden="true"></i>
+                        <span>@Localizer["Resolve incident"]</span>
+                    </button>
+                }
+                else if (!isActive)
+                {
+                    <span class="ac-status-pill ac-incident-status-resolved ac-banner-closed-pill">
+                        <i data-lucide="check-circle-2" style="width: 15px; height: 15px;" aria-hidden="true"></i>
+                        <span>@Localizer["Fixed and closed"]</span>
+                    </span>
+                }
+
+                @if (hasPrimarySlot && hasLinks)
+                {
+                    <span class="ac-toolbar-divider d-none d-sm-inline-block" aria-hidden="true"></span>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(incident.InvestigateUrl))
+                {
+                    <a href="@incident.InvestigateUrl" target="_blank" rel="noopener noreferrer" class="btn ac-btn-surface ac-banner-btn text-nowrap">
+                        <i data-lucide="external-link" aria-hidden="true"></i>
+                        <span>@Localizer["Investigate"]</span>
+                    </a>
+                }
+                @if (!string.IsNullOrWhiteSpace(incident.EffectiveReferenceUrl))
+                {
+                    <a href="@incident.EffectiveReferenceUrl" target="_blank" rel="noopener noreferrer" class="btn ac-btn-surface ac-banner-btn text-nowrap">
+                        <i data-lucide="book-open" aria-hidden="true"></i>
+                        <span>@Localizer["Reference"]</span>
+                    </a>
+                }
+            </div>
+
+            @if (hasOverflowActions)
+            {
+                <div class="dropdown ms-auto">
+                    <button type="button" class="btn ac-btn-surface ac-banner-btn ac-more-btn" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="@Localizer["More actions"]" title="@Localizer["More actions"]">
+                        <i data-lucide="more-horizontal" aria-hidden="true"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end ac-banner-dropdown">
+                        @if (canOverflowAck)
+                        {
+                            <li>
+                                <button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#acknowledge-incident-modal">
+                                    <i data-lucide="user-check" aria-hidden="true"></i>
+                                    <span>@Localizer["Acknowledge and take ownership"]</span>
+                                </button>
+                            </li>
+                        }
+                        @if (canChangeLevel)
+                        {
+                            <li>
+                                <button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#change-incident-level">
+                                    <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+                                    <span>@Localizer["Adjust Severity"]</span>
+                                </button>
+                            </li>
+                        }
+                        @if (canReopen)
+                        {
+                            <li>
+                                <button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#reopen-incident">
+                                    <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                                    <span>@Localizer["Reopen Incident"]</span>
+                                </button>
+                            </li>
+                        }
+                        @if (Model.CanDelete)
+                        {
+                            @if (hasNonDestructiveOverflow)
+                            {
+                                <li><hr class="dropdown-divider" /></li>
+                            }
+                            <li>
+                                <button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#delete-incident">
+                                    <i data-lucide="trash-2" aria-hidden="true"></i>
+                                    <span>@Localizer["Permanently Delete"]</span>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    }
+</section>
 
 <div class="row g-4">
     <div class="col-lg-8">
@@ -270,6 +333,38 @@
         </section>
     </aside>
 </div>
+
+@if (Model.CanManage)
+{
+    <div class="modal fade" id="acknowledge-incident-modal" tabindex="-1" aria-labelledby="acknowledge-incident-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form id="acknowledge-incident" asp-action="Acknowledge" method="post" data-action-feedback class="modal-content border-0 shadow">
+                <input type="hidden" name="incidentId" value="@incident.Id" />
+                <input type="hidden" name="version" value="@incident.Version" />
+                <div class="modal-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="ac-modal-icon ac-modal-icon-warning">
+                            <i data-lucide="user-check" style="width: 18px; height: 18px;" aria-hidden="true"></i>
+                        </div>
+                        <h2 class="modal-title h5 mb-0" id="acknowledge-incident-title">@Localizer["Acknowledge and take ownership"]</h2>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted small mb-3">@Localizer["Acknowledge this incident to assign yourself as owner and optionally record a note."]</p>
+                    <label for="acknowledge-note" class="form-label small text-muted">@Localizer["Confirmation note (optional)"]</label>
+                    <textarea id="acknowledge-note" name="note" maxlength="4000" rows="4" class="form-control" placeholder="@Localizer["Example: Investigating elevated error rates and checking recent deployments."]"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="align-middle me-1" data-lucide="user-check" aria-hidden="true"></i>@Localizer["Confirm and claim"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
 
 @if (Model.CanManage && incident.Status == Incident.New && incident.IsAcknowledged)
 {
