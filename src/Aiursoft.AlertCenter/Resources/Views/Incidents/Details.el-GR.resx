@@ -21,6 +21,9 @@
       <data name="Acknowledge and take ownership" xml:space="preserve">
     <value>Αναγνώριση και ανάληψη ευθύνης</value>
   </data>
+  <data name="Acknowledge this incident to assign yourself as owner and optionally record a note." xml:space="preserve">
+    <value>Αναγνωρίστε αυτήν την περιστατική για να ορίσετε τον εαυτό σας ως υπεύθυνο και, κατά προαιρετικότητα, καταγράψτε μια σημείωση.</value>
+  </data>
   <data name="Acknowledged" xml:space="preserve">
     <value>Επιβεβαιώθηκε</value>
   </data>
@@ -50,6 +53,9 @@
   </data>
   <data name="Closed-loop Recovery" xml:space="preserve">
     <value>Αποκατάσταση με κλειστό κύκλο</value>
+  </data>
+  <data name="Confirm and claim" xml:space="preserve">
+    <value>Επιβεβαίωση και αναλαβή</value>
   </data>
   <data name="Confirm incident mitigation" xml:space="preserve">
     <value>Επιβεβαίωση μετριασμού του περιστατικού</value>
@@ -89,6 +95,9 @@
   </data>
   <data name="Example: Core database connection pool restored, service responses normal, load test passed." xml:space="preserve">
     <value>Παράδειγμα: Επαναφορά του συνόλου συνδέσεων της βασικής βάσης δεδομένων, κανονικές αποκρίσεις υπηρεσιών, περατός έλεγχος φόρτου.</value>
+  </data>
+  <data name="Example: Investigating elevated error rates and checking recent deployments." xml:space="preserve">
+    <value>Παράδειγμα: Εξερεύνηση αυξημένων ποσοστών σφαλμάτων και έλεγχος πρόσφατων αναρτήσεων.</value>
   </data>
   <data name="Example: Monitoring detected the same failure again, re-investigation required." xml:space="preserve">
     <value>Παράδειγμα: Η παρακολούθηση εντόπισε ξανά την ίδια αστοχία· απαιτείται νέα διερεύνηση.</value>
@@ -132,6 +141,9 @@
   <data name="Mitigate incident" xml:space="preserve">
     <value>Μετριασμός συμβάντος</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>Μετριασμένο</value>
+  </data>
   <data name="Mitigated (Mitigated)" xml:space="preserve">
     <value>Μετριάστηκε (Μετριάστηκε)</value>
   </data>
@@ -140,6 +152,9 @@
   </data>
   <data name="Mitigation time" xml:space="preserve">
     <value>Χρόνος μετριασμού</value>
+  </data>
+  <data name="More actions" xml:space="preserve">
+    <value>Περισσότερες ενέργειες</value>
   </data>
   <data name="New level" xml:space="preserve">
     <value>Νέο επίπεδο</value>
@@ -212,6 +227,9 @@
   </data>
   <data name="Resolve incident" xml:space="preserve">
     <value>Επίλυση περιστατικού</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Επιλυμένο</value>
   </data>
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Επιλύθηκε (Επιλύθηκε)</value>

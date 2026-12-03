@@ -21,6 +21,9 @@
       <data name="Acknowledge and take ownership" xml:space="preserve">
     <value>確認して担当者になる</value>
   </data>
+  <data name="Acknowledge this incident to assign yourself as owner and optionally record a note." xml:space="preserve">
+    <value>このインシデントを確認すると、自分がオーナーに割り当てられ、任意でメモを記録できます。</value>
+  </data>
   <data name="Acknowledged" xml:space="preserve">
     <value>確認済み</value>
   </data>
@@ -108,6 +111,9 @@
   <data name="Example: Core database connection pool restored, service responses normal, load test passed." xml:space="preserve">
     <value>例：コアデータベースの接続プールが復旧し、サービスの応答が正常になり、負荷テストに合格しました。</value>
   </data>
+  <data name="Example: Investigating elevated error rates and checking recent deployments." xml:space="preserve">
+    <value>例: エラー率の上昇を調査し、最近のデプロイを確認中。</value>
+  </data>
   <data name="Example: Monitoring detected the same failure again, re-investigation required." xml:space="preserve">
     <value>例：監視により同じ障害が再び検出されました。再調査が必要です。</value>
   </data>
@@ -173,6 +179,9 @@
   </data>
   <data name="Mitigation time (UTC)" xml:space="preserve">
     <value>緩和時刻（UTC）</value>
+  </data>
+  <data name="More actions" xml:space="preserve">
+    <value>その他の操作</value>
   </data>
   <data name="New level" xml:space="preserve">
     <value>新しいレベル</value>
