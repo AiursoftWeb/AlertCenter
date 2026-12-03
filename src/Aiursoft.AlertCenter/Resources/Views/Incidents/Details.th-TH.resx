@@ -21,6 +21,9 @@
       <data name="Acknowledge and take ownership" xml:space="preserve">
     <value>ยืนยันการรับทราบและรับผิดชอบ</value>
   </data>
+  <data name="Acknowledge this incident to assign yourself as owner and optionally record a note." xml:space="preserve">
+    <value>ยืนยันเหตุการณ์นี้เพื่อมอบหมายตัวคุณเองเป็นเจ้าของ และบันทึกหมายเหตุเพิ่มเติมได้หากต้องการ</value>
+  </data>
   <data name="Acknowledged" xml:space="preserve">
     <value>ได้รับการยืนยันแล้ว</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Closed-loop Recovery" xml:space="preserve">
     <value>การกู้คืนแบบวงจรปิด</value>
+  </data>
+  <data name="Confirm and claim" xml:space="preserve">
+    <value>ยืนยันและรับมอบหมาย</value>
   </data>
   <data name="Confirm incident mitigation" xml:space="preserve">
     <value>ยืนยันการลดผลกระทบของเหตุการณ์</value>
@@ -92,6 +98,9 @@
   </data>
   <data name="Example: Core database connection pool restored, service responses normal, load test passed." xml:space="preserve">
     <value>ตัวอย่าง: ฟื้นคืนพูลการเชื่อมต่อฐานข้อมูลหลักแล้ว การตอบสนองของบริการเป็นปกติ การทดสอบโหลดผ่าน</value>
+  </data>
+  <data name="Example: Investigating elevated error rates and checking recent deployments." xml:space="preserve">
+    <value>ตัวอย่าง: กำลังตรวจสอบอัตราความผิดพลาดที่สูงขึ้นและตรวจสอบการปรับใช้ล่าสุด</value>
   </data>
   <data name="Example: Monitoring detected the same failure again, re-investigation required." xml:space="preserve">
     <value>ตัวอย่าง: ระบบตรวจสอบพบความขัดข้องเดิมอีกครั้ง จำเป็นต้องตรวจสอบซ้ำ</value>
@@ -135,6 +144,9 @@
   <data name="Mitigate incident" xml:space="preserve">
     <value>บรรเทาเหตุขัดข้อง</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>บรรเทาแล้ว</value>
+  </data>
   <data name="Mitigated (Mitigated)" xml:space="preserve">
     <value>บรรเทาแล้ว (บรรเทาแล้ว)</value>
   </data>
@@ -143,6 +155,9 @@
   </data>
   <data name="Mitigation time" xml:space="preserve">
     <value>เวลาบรรเทาเหตุการณ์</value>
+  </data>
+  <data name="More actions" xml:space="preserve">
+    <value>การดำเนินการเพิ่มเติม</value>
   </data>
   <data name="New level" xml:space="preserve">
     <value>ระดับใหม่</value>
@@ -215,6 +230,9 @@
   </data>
   <data name="Resolve incident" xml:space="preserve">
     <value>แก้ไขเหตุการณ์</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>แก้ไขแล้ว</value>
   </data>
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>แก้ไขแล้ว (แก้ไขแล้ว)</value>

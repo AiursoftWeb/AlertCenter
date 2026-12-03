@@ -21,6 +21,9 @@
       <data name="Acknowledge and take ownership" xml:space="preserve">
     <value>Xác nhận và tiếp nhận trách nhiệm</value>
   </data>
+  <data name="Acknowledge this incident to assign yourself as owner and optionally record a note." xml:space="preserve">
+    <value>Xác nhận sự cố này để tự chỉ định bản thân là người phụ trách và tùy chọn ghi chú.</value>
+  </data>
   <data name="Acknowledged" xml:space="preserve">
     <value>Đã xác nhận</value>
   </data>
@@ -108,6 +111,9 @@
   <data name="Example: Core database connection pool restored, service responses normal, load test passed." xml:space="preserve">
     <value>Ví dụ: Đã khôi phục nhóm kết nối cơ sở dữ liệu lõi, phản hồi của dịch vụ bình thường, kiểm thử tải đạt yêu cầu.</value>
   </data>
+  <data name="Example: Investigating elevated error rates and checking recent deployments." xml:space="preserve">
+    <value>Ví dụ: Đang điều tra tỷ lệ lỗi tăng cao và kiểm tra các lần triển khai gần đây.</value>
+  </data>
   <data name="Example: Monitoring detected the same failure again, re-investigation required." xml:space="preserve">
     <value>Ví dụ: Hệ thống giám sát phát hiện lỗi tương tự xảy ra lần nữa, cần điều tra lại.</value>
   </data>
@@ -173,6 +179,9 @@
   </data>
   <data name="Mitigation time (UTC)" xml:space="preserve">
     <value>Thời gian giảm thiểu sự cố (UTC)</value>
+  </data>
+  <data name="More actions" xml:space="preserve">
+    <value>Thao tác khác</value>
   </data>
   <data name="New level" xml:space="preserve">
     <value>Cấp độ mới</value>

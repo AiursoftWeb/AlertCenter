@@ -21,6 +21,9 @@
       <data name="Acknowledge and take ownership" xml:space="preserve">
     <value>Bestätigen und Verantwortung übernehmen</value>
   </data>
+  <data name="Acknowledge this incident to assign yourself as owner and optionally record a note." xml:space="preserve">
+    <value>Bestätigen Sie diesen Vorfall, um sich als Verantwortlicher zuzuordnen und optional einen Hinweis zu hinterlegen.</value>
+  </data>
   <data name="Acknowledged" xml:space="preserve">
     <value>Bestätigt</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Closed-loop Recovery" xml:space="preserve">
     <value>Geschlossener Wiederherstellungsprozess</value>
+  </data>
+  <data name="Confirm and claim" xml:space="preserve">
+    <value>Bestätigen und übernehmen</value>
   </data>
   <data name="Confirm incident mitigation" xml:space="preserve">
     <value>Incident-Maßnahme bestätigen</value>
@@ -92,6 +98,9 @@
   </data>
   <data name="Example: Core database connection pool restored, service responses normal, load test passed." xml:space="preserve">
     <value>Beispiel: Der Verbindungspool der zentralen Datenbank wurde wiederhergestellt, die Antworten des Dienstes sind normal, der Lasttest wurde bestanden.</value>
+  </data>
+  <data name="Example: Investigating elevated error rates and checking recent deployments." xml:space="preserve">
+    <value>Beispiel: Erhöhte Fehlerraten untersuchen und aktuelle Bereitstellungen prüfen.</value>
   </data>
   <data name="Example: Monitoring detected the same failure again, re-investigation required." xml:space="preserve">
     <value>Beispiel: Überwachung hat denselben Fehler erneut erkannt, erneute Untersuchung erforderlich.</value>
@@ -135,6 +144,9 @@
   <data name="Mitigate incident" xml:space="preserve">
     <value>Incident eindämmen</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>Abgemildert</value>
+  </data>
   <data name="Mitigated (Mitigated)" xml:space="preserve">
     <value>Eingedämmt (Eingedämmt)</value>
   </data>
@@ -143,6 +155,9 @@
   </data>
   <data name="Mitigation time" xml:space="preserve">
     <value>Minderungszeitpunkt</value>
+  </data>
+  <data name="More actions" xml:space="preserve">
+    <value>Weitere Aktionen</value>
   </data>
   <data name="New level" xml:space="preserve">
     <value>Neue Stufe</value>
@@ -215,6 +230,9 @@
   </data>
   <data name="Resolve incident" xml:space="preserve">
     <value>Vorfall beheben</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Gelöst</value>
   </data>
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Behoben (Behoben)</value>

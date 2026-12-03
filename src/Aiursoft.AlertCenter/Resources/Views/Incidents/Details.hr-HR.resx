@@ -21,6 +21,9 @@
       <data name="Acknowledge and take ownership" xml:space="preserve">
     <value>Potvrdite i preuzmite odgovornost</value>
   </data>
+  <data name="Acknowledge this incident to assign yourself as owner and optionally record a note." xml:space="preserve">
+    <value>Potvrdite ovaj incident da biste sebi dodijelili ulogu vlasnika i po želji zabilježili bilješku.</value>
+  </data>
   <data name="Acknowledged" xml:space="preserve">
     <value>Potvrđeno</value>
   </data>
@@ -50,6 +53,9 @@
   </data>
   <data name="Closed-loop Recovery" xml:space="preserve">
     <value>Oporavak u zatvorenom krugu</value>
+  </data>
+  <data name="Confirm and claim" xml:space="preserve">
+    <value>Potvrdi i preuzmi</value>
   </data>
   <data name="Confirm incident mitigation" xml:space="preserve">
     <value>Potvrdi ublažavanje incidenta</value>
@@ -89,6 +95,9 @@
   </data>
   <data name="Example: Core database connection pool restored, service responses normal, load test passed." xml:space="preserve">
     <value>Primjer: Jezgra veze s bazom podataka obnovljena, odgovori usluge normalni, test opterećenja uspješan.</value>
+  </data>
+  <data name="Example: Investigating elevated error rates and checking recent deployments." xml:space="preserve">
+    <value>Primjer: Istražujem povišene stope grešaka i provjeravam nedavna implementiranja.</value>
   </data>
   <data name="Example: Monitoring detected the same failure again, re-investigation required." xml:space="preserve">
     <value>Primjer: Nadzor je ponovno otkrio isti kvar, potrebna je ponovna istraživanje.</value>
@@ -132,6 +141,9 @@
   <data name="Mitigate incident" xml:space="preserve">
     <value>Ublažiti incident</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>Ublaženo</value>
+  </data>
   <data name="Mitigated (Mitigated)" xml:space="preserve">
     <value>Ublaženo (Ublaženo)</value>
   </data>
@@ -140,6 +152,9 @@
   </data>
   <data name="Mitigation time" xml:space="preserve">
     <value>Vrijeme ublažavanja</value>
+  </data>
+  <data name="More actions" xml:space="preserve">
+    <value>Više radnji</value>
   </data>
   <data name="New level" xml:space="preserve">
     <value>Nova razina</value>
@@ -212,6 +227,9 @@
   </data>
   <data name="Resolve incident" xml:space="preserve">
     <value>Riješi incident</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>Riješeno</value>
   </data>
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Riješeno (Riješeno)</value>

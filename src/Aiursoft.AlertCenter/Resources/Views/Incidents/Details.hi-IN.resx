@@ -21,6 +21,9 @@
       <data name="Acknowledge and take ownership" xml:space="preserve">
     <value>स्वीकार करें और ज़िम्मेदारी लें</value>
   </data>
+  <data name="Acknowledge this incident to assign yourself as owner and optionally record a note." xml:space="preserve">
+    <value>इस घटना को स्वीकारें ताकि आप स्वयं को मालिक के रूप में नियुक्त करें और वैकल्पिक रूप से एक नोट दर्ज करें।</value>
+  </data>
   <data name="Acknowledged" xml:space="preserve">
     <value>स्वीकार किया गया</value>
   </data>
@@ -50,6 +53,9 @@
   </data>
   <data name="Closed-loop Recovery" xml:space="preserve">
     <value>बंद-चक्र पुनर्प्राप्ति</value>
+  </data>
+  <data name="Confirm and claim" xml:space="preserve">
+    <value>पुष्टि करें और क्लेम करें</value>
   </data>
   <data name="Confirm incident mitigation" xml:space="preserve">
     <value>घटना के प्रभाव को कम करने की पुष्टि करें</value>
@@ -89,6 +95,9 @@
   </data>
   <data name="Example: Core database connection pool restored, service responses normal, load test passed." xml:space="preserve">
     <value>उदाहरण: मुख्य डेटाबेस कनेक्शन पूल बहाल हो गया, सेवा के जवाब सामान्य हैं, लोड परीक्षण सफल रहा।</value>
+  </data>
+  <data name="Example: Investigating elevated error rates and checking recent deployments." xml:space="preserve">
+    <value>उदाहरण: बढ़े हुए त्रुटि दरों की जांच और हाल के डिप्लॉयमेंट की समीक्षा।</value>
   </data>
   <data name="Example: Monitoring detected the same failure again, re-investigation required." xml:space="preserve">
     <value>उदाहरण: निगरानी में वही विफलता फिर से पाई गई, दोबारा जाँच आवश्यक है।</value>
@@ -132,6 +141,9 @@
   <data name="Mitigate incident" xml:space="preserve">
     <value>घटना को नियंत्रित करें</value>
   </data>
+  <data name="Mitigated" xml:space="preserve">
+    <value>संभाला गया</value>
+  </data>
   <data name="Mitigated (Mitigated)" xml:space="preserve">
     <value>कम किया गया (कम किया गया)</value>
   </data>
@@ -140,6 +152,9 @@
   </data>
   <data name="Mitigation time" xml:space="preserve">
     <value>शमन का समय</value>
+  </data>
+  <data name="More actions" xml:space="preserve">
+    <value>अधिक कार्रवाएँ</value>
   </data>
   <data name="New level" xml:space="preserve">
     <value>नया स्तर</value>
@@ -212,6 +227,9 @@
   </data>
   <data name="Resolve incident" xml:space="preserve">
     <value>घटना का समाधान करें</value>
+  </data>
+  <data name="Resolved" xml:space="preserve">
+    <value>समाधान किया गया</value>
   </data>
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>हल किया गया (हल किया गया)</value>
