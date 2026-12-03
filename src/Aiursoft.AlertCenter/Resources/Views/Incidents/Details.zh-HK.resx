@@ -21,6 +21,9 @@
       <data name="Acknowledge and take ownership" xml:space="preserve">
     <value>確認並承擔責任</value>
   </data>
+  <data name="Acknowledge this incident to assign yourself as owner and optionally record a note." xml:space="preserve">
+    <value>確認此事故以將自己設為負責人，並可選擇記錄備註。</value>
+  </data>
   <data name="Acknowledged" xml:space="preserve">
     <value>已確認</value>
   </data>
@@ -84,11 +87,11 @@
   <data name="Confirmation time (UTC)" xml:space="preserve">
     <value>確認時間（UTC）</value>
   </data>
-  <data name="Copy JSON" xml:space="preserve">
-    <value>複製 JSON</value>
-  </data>
   <data name="Copy content" xml:space="preserve">
     <value>複製內容</value>
+  </data>
+  <data name="Copy JSON" xml:space="preserve">
+    <value>複製 JSON</value>
   </data>
   <data name="Current On-Call OCE" xml:space="preserve">
     <value>目前當值 OCE</value>
@@ -108,6 +111,9 @@
   <data name="Example: Core database connection pool restored, service responses normal, load test passed." xml:space="preserve">
     <value>例子：核心資料庫連線池已恢復，服務回應正常，負載測試已通過。</value>
   </data>
+  <data name="Example: Investigating elevated error rates and checking recent deployments." xml:space="preserve">
+    <value>示例：正在調查錯誤率上升並檢查最近的部署。</value>
+  </data>
   <data name="Example: Monitoring detected the same failure again, re-investigation required." xml:space="preserve">
     <value>例如：監察系統再次偵測到相同故障，需要重新調查。</value>
   </data>
@@ -120,14 +126,11 @@
   <data name="Full-cycle handling timeline" xml:space="preserve">
     <value>全流程處理時間線</value>
   </data>
+  <data name="handling nodes" xml:space="preserve">
+    <value>處理節點</value>
+  </data>
   <data name="I confirm that this incident has been fully resolved and will not recur." xml:space="preserve">
     <value>本人確認此事件已完全解決，並不會再次發生。</value>
-  </data>
-  <data name="Incident ID" xml:space="preserve">
-    <value>事故編號</value>
-  </data>
-  <data name="Incident War Room - {0}" xml:space="preserve">
-    <value>事故應變室 - {0}</value>
   </data>
   <data name="Incident emails use this original OCE snapshot, even after the on-call shift changes. Acknowledging assigns the incident owner; it does not change email recipients." xml:space="preserve">
     <value>即使值班輪班已更替，事故電郵仍會使用這份原始 OCE 快照。確認接收事故會指派事故負責人，但不會更改電郵收件人。</value>
@@ -135,11 +138,17 @@
   <data name="Incident event" xml:space="preserve">
     <value>事故事件</value>
   </data>
+  <data name="Incident ID" xml:space="preserve">
+    <value>事故編號</value>
+  </data>
   <data name="Incident owner:" xml:space="preserve">
     <value>事故負責人：</value>
   </data>
   <data name="Incident title" xml:space="preserve">
     <value>事件標題</value>
+  </data>
+  <data name="Incident War Room - {0}" xml:space="preserve">
+    <value>事故應變室 - {0}</value>
   </data>
   <data name="Independent incidents" xml:space="preserve">
     <value>獨立事故</value>
@@ -174,6 +183,9 @@
   <data name="Mitigation time (UTC)" xml:space="preserve">
     <value>緩解時間（UTC）</value>
   </data>
+  <data name="More actions" xml:space="preserve">
+    <value>更多操作</value>
+  </data>
   <data name="New level" xml:space="preserve">
     <value>新級別</value>
   </data>
@@ -192,14 +204,14 @@
   <data name="Not set" xml:space="preserve">
     <value>未設定</value>
   </data>
-  <data name="OCE at incident occurrence" xml:space="preserve">
-    <value>事故發生時的 OCE</value>
-  </data>
   <data name="Occurred at" xml:space="preserve">
     <value>發生時間</value>
   </data>
   <data name="Occurred at (UTC)" xml:space="preserve">
     <value>發生時間（UTC）</value>
+  </data>
+  <data name="OCE at incident occurrence" xml:space="preserve">
+    <value>事故發生時的 OCE</value>
   </data>
   <data name="Owner: " xml:space="preserve">
     <value>負責人：</value>
@@ -294,6 +306,21 @@
   <data name="Response Mechanism Description" xml:space="preserve">
     <value>應對機制說明</value>
   </data>
+  <data name="sev0 · Critical (P0)" xml:space="preserve">
+    <value>sev0 · 嚴重（P0）</value>
+  </data>
+  <data name="sev1 · Major (P1)" xml:space="preserve">
+    <value>sev1 · 重大（P1）</value>
+  </data>
+  <data name="sev2 · Error (P2)" xml:space="preserve">
+    <value>sev2 · 錯誤 (P2)</value>
+  </data>
+  <data name="sev3 · Warning (P3)" xml:space="preserve">
+    <value>sev3 · 警告 (P3)</value>
+  </data>
+  <data name="sev4 · Info (P4)" xml:space="preserve">
+    <value>sev4 · 資訊 (P4)</value>
+  </data>
   <data name="Severity: " xml:space="preserve">
     <value>嚴重程度：</value>
   </data>
@@ -323,24 +350,6 @@
   </data>
   <data name="User deleted" xml:space="preserve">
     <value>用戶已刪除</value>
-  </data>
-  <data name="handling nodes" xml:space="preserve">
-    <value>處理節點</value>
-  </data>
-  <data name="sev0 · Critical (P0)" xml:space="preserve">
-    <value>sev0 · 嚴重（P0）</value>
-  </data>
-  <data name="sev1 · Major (P1)" xml:space="preserve">
-    <value>sev1 · 重大（P1）</value>
-  </data>
-  <data name="sev2 · Error (P2)" xml:space="preserve">
-    <value>sev2 · 錯誤 (P2)</value>
-  </data>
-  <data name="sev3 · Warning (P3)" xml:space="preserve">
-    <value>sev3 · 警告 (P3)</value>
-  </data>
-  <data name="sev4 · Info (P4)" xml:space="preserve">
-    <value>sev4 · 資訊 (P4)</value>
   </data>
 
 </root>
