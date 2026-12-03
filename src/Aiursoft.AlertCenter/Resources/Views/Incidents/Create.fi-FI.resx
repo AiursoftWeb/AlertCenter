@@ -66,6 +66,12 @@
   <data name="Optional link for engineers to investigate the incident directly." xml:space="preserve">
     <value>Valinnainen linkki, jonka avulla insinöörit voivat tutkia tapahtuman suoraan.</value>
   </data>
+  <data name="Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application&apos;s default reference URL if left blank." xml:space="preserve">
+    <value>Valinnainen toimintaohje- tai dokumentaatiolinkki, joka auttaa vastanneita vianmäärityksessä tässä tapauksessa. Jos jätetään tyhjäksi, käytetään sovelluksen oletusviitteen URL-osoitetta.</value>
+  </data>
+  <data name="Reference URL (optional)" xml:space="preserve">
+    <value>Viite-URL (valinnainen)</value>
+  </data>
   <data name="Select an application" xml:space="preserve">
     <value>Valitse sovellus</value>
   </data>

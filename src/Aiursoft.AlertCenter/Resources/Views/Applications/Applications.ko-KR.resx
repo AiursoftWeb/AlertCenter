@@ -102,6 +102,12 @@
   <data name="Credentials are displayed only once after this operation. The original key cannot be viewed again after refreshing or leaving this page." xml:space="preserve">
     <value>이 작업 후에는 인증 정보가 한 번만 표시됩니다. 페이지를 새로 고치거나 나가면 원래 키를 다시 확인할 수 없습니다.</value>
   </data>
+  <data name="Default reference" xml:space="preserve">
+    <value>기본 참조</value>
+  </data>
+  <data name="Default reference URL (optional)" xml:space="preserve">
+    <value>기본 참조 URL(선택)</value>
+  </data>
   <data name="Delete" xml:space="preserve">
     <value>삭제</value>
   </data>
@@ -177,6 +183,9 @@
   <data name="On-call settings" xml:space="preserve">
     <value>당직 설정</value>
   </data>
+  <data name="Optional default runbook or documentation link for incidents from this application." xml:space="preserve">
+    <value>이 애플리케이션의 인시던트에 대한 선택적 기본 런북 또는 문서 링크입니다.</value>
+  </data>
   <data name="Permissions" xml:space="preserve">
     <value>권한</value>
   </data>
@@ -185,6 +194,9 @@
   </data>
   <data name="Push Settings" xml:space="preserve">
     <value>푸시 설정</value>
+  </data>
+  <data name="Reference" xml:space="preserve">
+    <value>참조</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>이름 변경</value>

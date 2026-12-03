@@ -66,6 +66,12 @@
   <data name="Optional link for engineers to investigate the incident directly." xml:space="preserve">
     <value>Link opțional pentru ingineri pentru a investiga incidentul direct.</value>
   </data>
+  <data name="Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application&apos;s default reference URL if left blank." xml:space="preserve">
+    <value>Link opțional către runbook sau documentație pentru a ajuta răspunzătorii să elimine avaria acestui incident. Dacă este lăsat gol, se utilizează URL-ul de referință implicit al aplicației.</value>
+  </data>
+  <data name="Reference URL (optional)" xml:space="preserve">
+    <value>URL de referință (opțional)</value>
+  </data>
   <data name="Select an application" xml:space="preserve">
     <value>Selectați o aplicație</value>
   </data>

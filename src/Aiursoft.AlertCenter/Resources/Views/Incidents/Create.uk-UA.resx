@@ -66,6 +66,12 @@
   <data name="Optional link for engineers to investigate the incident directly." xml:space="preserve">
     <value>Необов&apos;язкове посилання для інженерів, щоб безпосередньо дослідити інцидент.</value>
   </data>
+  <data name="Optional runbook or documentation link to help responders troubleshoot this incident. Defaults to the application&apos;s default reference URL if left blank." xml:space="preserve">
+    <value>Необов&apos;язкове посилання на інструкцію (runbook) або документацію, щоб допомогти респондентам усунути цю інцидентну проблему. Якщо поле залишено порожнім, буде використано URL посилання за замовчуванням для додатка.</value>
+  </data>
+  <data name="Reference URL (optional)" xml:space="preserve">
+    <value>URL посилання (необов&apos;язково)</value>
+  </data>
   <data name="Select an application" xml:space="preserve">
     <value>Виберіть застосунок</value>
   </data>
