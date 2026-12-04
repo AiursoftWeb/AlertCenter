@@ -38,7 +38,7 @@ public sealed class TencentCloudVoiceSender(IOptions<VoiceSettings> options) : I
         public string VoiceSdkAppid { get; init; } = string.Empty;
         public string TemplateId { get; init; } = string.Empty;
         public string CalledNumber { get; init; } = string.Empty;
-        public string[] TemplateParamSet { get; init; } = [];
+        public string[]? TemplateParamSet { get; init; }
         public int PlayTimes { get; init; } = 2;
     }
 
@@ -121,7 +121,7 @@ public sealed class TencentCloudVoiceSender(IOptions<VoiceSettings> options) : I
                 VoiceSdkAppid = settings.VoiceSdkAppid.Trim(),
                 TemplateId = message.TemplateId.Trim(),
                 CalledNumber = phoneNumber,
-                TemplateParamSet = message.TemplateParams.ToArray(),
+                TemplateParamSet = message.TemplateParams.Count > 0 ? message.TemplateParams.ToArray() : null,
                 PlayTimes = settings.PlayTimes
             };
 
@@ -170,8 +170,6 @@ public class VoiceChannelAdapter(
     IOptions<VoiceSettings> options,
     IStringLocalizer<VoiceChannelAdapter> localizer) : INotificationChannelAdapter
 {
-    private const int MaxTemplateParamLength = 32;
-
     public ChannelTypeDefinition Definition { get; } = new(
         "voice",
         localizer["Phone Call (Tencent Cloud)"].Value,
@@ -226,19 +224,9 @@ public class VoiceChannelAdapter(
             return new(false, ErrorMessage: localizer["Tencent Cloud VMS template ID is not configured for this notification type. Please check Voice:Templates settings."].Value);
         }
 
-        var incident = delivery.Incident ?? delivery.IncidentEvent?.Incident;
-        var applicationName = incident == null ? null : ((SourceApplication?)incident.Application)?.Name;
-        if (string.IsNullOrWhiteSpace(applicationName) && incident != null)
-        {
-            applicationName = await db.SourceApplications.AsNoTracking()
-                .Where(app => app.Id == incident.ApplicationId)
-                .Select(app => app.Name)
-                .SingleOrDefaultAsync(cancellationToken);
-        }
-
         try
         {
-            await sender.SendAsync(CreateMessage(delivery, phoneNumbers, templateId, applicationName), cancellationToken);
+            await sender.SendAsync(CreateMessage(phoneNumbers, templateId), cancellationToken);
             return new(true);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -274,12 +262,9 @@ public class VoiceChannelAdapter(
         }
     }
 
-    internal VoiceCallMessage CreateMessage(PushDelivery delivery, IReadOnlyList<string> phoneNumbers, string templateId, string? applicationName = null)
-    {
-        var level = (delivery.Incident?.Level ?? delivery.IncidentEvent?.NewLevel ?? "TEST").ToUpperInvariant();
-        var appLabel = string.IsNullOrWhiteSpace(applicationName) ? "AlertCenter" : applicationName;
-        return new VoiceCallMessage(phoneNumbers, templateId, [Truncate(Sanitize(appLabel), MaxTemplateParamLength), level]);
-    }
+    // 腾讯云语音通知仅支持全明文模板（不支持模板变量），因此不传递 TemplateParamSet。
+    internal static VoiceCallMessage CreateMessage(IReadOnlyList<string> phoneNumbers, string templateId) =>
+        new(phoneNumbers, templateId, []);
 
     private static List<string> ExtractUniquePhoneNumbers(IEnumerable<string?> rawPhones)
     {
@@ -294,10 +279,4 @@ public class VoiceChannelAdapter(
         }
         return result;
     }
-
-    private static string Sanitize(string value) =>
-        value.Replace('\r', ' ').Replace('\n', ' ').Trim();
-
-    private static string Truncate(string value, int maxLength) =>
-        value.Length <= maxLength ? value : value[..maxLength];
 }
