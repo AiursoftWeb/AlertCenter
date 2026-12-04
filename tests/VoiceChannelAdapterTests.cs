@@ -147,7 +147,7 @@ public class VoiceChannelAdapterTests
         var sent = _sender.Messages[0];
         Assert.AreEqual("voice-new", sent.TemplateId);
         CollectionAssert.AreEquivalent(new[] { "+8613800138000", "+14155552671" }, sent.PhoneNumbers.ToArray());
-        CollectionAssert.AreEqual(new[] { "Payments API", "SEV0" }, sent.TemplateParams.ToArray());
+        Assert.IsEmpty(sent.TemplateParams);
     }
 
     [TestMethod]
@@ -315,7 +315,7 @@ public class VoiceChannelAdapterTests
 
         var sender = new TencentCloudVoiceSender(Options.Create(settings));
         var exception = await Assert.ThrowsAsync<VoiceDeliveryException>(() =>
-            sender.SendAsync(new VoiceCallMessage(["+8613800138000", "+8613900139999"], "voice-new", ["Payments", "SEV0"]), cts.Token));
+            sender.SendAsync(new VoiceCallMessage(["+8613800138000", "+8613900139999"], "voice-new", []), cts.Token));
         await serverTask;
 
         Assert.AreEqual(2, receivedPayloads.Count);
@@ -323,6 +323,7 @@ public class VoiceChannelAdapterTests
         Assert.AreEqual("voice-new", receivedPayloads[0]["TemplateId"]?.Value<string>());
         Assert.AreEqual("+8613800138000", receivedPayloads[0]["CalledNumber"]?.Value<string>());
         Assert.AreEqual(3, receivedPayloads[0]["PlayTimes"]?.Value<int>());
+        Assert.IsNull(receivedPayloads[0]["TemplateParamSet"]);
         Assert.AreEqual("+8613900139999", receivedPayloads[1]["CalledNumber"]?.Value<string>());
         StringAssert.Contains(exception.Message, "+861****9999");
         Assert.DoesNotContain("+8613900139999", exception.Message);
