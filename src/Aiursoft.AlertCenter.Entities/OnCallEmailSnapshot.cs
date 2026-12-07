@@ -15,6 +15,7 @@ public class OnCallEmailSnapshot
     public DateTime NotificationAtUtc { get; set; }
     public bool IsFallback { get; set; }
     public string? HandoverContent { get; set; }
+    public string? HandoverDataJson { get; set; }
     [MaxLength(500)] public string? HandoverKey { get; set; }
     [MaxLength(8000)] public string? CcRecipients { get; set; }
     [MaxLength(2000)] public string? ValidationError { get; set; }

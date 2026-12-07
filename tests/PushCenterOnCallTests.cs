@@ -95,7 +95,11 @@ public partial class PushCenterTests
         Assert.IsTrue(_email.Messages.All(message => message.Subject.Contains("Unresolved incident handover") &&
             message.Body.Contains("1 total (SEV1 1), 1 unacknowledged") &&
             message.Body.Contains($"/Incidents?ApplicationId={application.Id}") &&
-            !message.Body.Contains("Open outage") && !message.Body.Contains("/Incidents/Details/")));
+            !message.Body.Contains("Open outage") && !message.Body.Contains("/Incidents/Details/") &&
+            message.HtmlBody != null &&
+            message.HtmlBody.Contains("<!doctype html>") &&
+            message.HtmlBody.Contains($"href=\"https://alertcenter.aiursoft.com/Incidents?ApplicationId={application.Id}\"") &&
+            !message.HtmlBody.Contains("Open outage") && !message.HtmlBody.Contains("/Incidents/Details/")));
         CollectionAssert.AreEquivalent(deliveries.Select(delivery => delivery.Id).ToArray(), _email.Messages.Select(message => message.NotificationId).ToArray());
         await OnCallMaintenanceWorker.MaintainGroupAsync(_db, TestLocalization.For<OnCallScheduleGenerator>(),
             TestLocalization.For<OnCallMaintenanceWorker>(), "https://example.com", group.Id, now, default);
@@ -537,6 +541,132 @@ public partial class PushCenterTests
         Assert.AreEqual(Code.JobDone, ((CreateIncidentResponse)((JsonResult)await Report(application, reportId)).Value!).Code);
         Assert.AreEqual(1, await _db.OnCallEmailSnapshots.CountAsync());
         Assert.AreEqual(2, await _db.PushDeliveries.CountAsync());
+    }
+
+    [TestMethod]
+    public async Task HandoverEmailRendersStyledHtmlWithPerApplicationBreakdownAndEncoding()
+    {
+        var primaryApp = await Application();
+        primaryApp.Name = "Payments <prod> & Billing";
+        var group = await OnCallTeam(primaryApp);
+        group.Name = "Ops <script>alert(1)</script> Team";
+        var secondaryApp = new SourceApplication { Name = "Search Indexer", OnCallGroup = group };
+        _db.SourceApplications.Add(secondaryApp);
+        var now = DateTime.UtcNow;
+        _db.ApplicationUserAccesses.AddRange(
+            new ApplicationUserAccess { ApplicationId = primaryApp.Id, UserId = "oce-alice", CanViewIncidents = true },
+            new ApplicationUserAccess { ApplicationId = secondaryApp.Id, UserId = "oce-alice", CanViewIncidents = true });
+        _db.Incidents.AddRange(
+            new Incident { Application = primaryApp, Title = "Secret outage 1", Level = "sev1" },
+            new Incident { Application = primaryApp, Title = "Secret outage 2", Level = "sev2", AcknowledgedAtUtc = now },
+            new Incident { Application = primaryApp, Title = "Secret outage 3", Level = "sev3" },
+            new Incident { Application = secondaryApp, Title = "Secret outage 4", Level = "sev3", AcknowledgedAtUtc = now });
+        await _db.SaveChangesAsync();
+
+        await OnCallMaintenanceWorker.MaintainGroupAsync(_db, TestLocalization.For<OnCallScheduleGenerator>(),
+            TestLocalization.For<OnCallMaintenanceWorker>(), "https://alertcenter.aiursoft.com", group.Id, now, default);
+        var delivery = await _db.PushDeliveries.Include(item => item.OnCallEmail)
+            .SingleAsync(item => item.OnCallEmail!.HandoverKey != null);
+        var structured = OnCallHandoverData.TryDeserialize(delivery.OnCallEmail!.HandoverDataJson);
+        Assert.IsNotNull(structured);
+        Assert.AreEqual(4, structured.TotalCount);
+        Assert.AreEqual(2, structured.UnacknowledgedCount);
+        Assert.AreEqual(2, structured.Applications.Count);
+        Assert.AreEqual(primaryApp.Id, structured.Applications[0].ApplicationId);
+        Assert.AreEqual(3, structured.Applications[0].TotalCount);
+        Assert.AreEqual(2, structured.Applications[0].UnacknowledgedCount);
+        Assert.AreEqual(3, structured.Applications[0].Severities.Count);
+        Assert.AreEqual(secondaryApp.Id, structured.Applications[1].ApplicationId);
+        Assert.AreEqual(0, structured.Applications[1].UnacknowledgedCount);
+
+        await _processor.ProcessAsync(delivery.Id, default);
+        var mail = _email.Messages.Single();
+        Assert.IsNotNull(mail.HtmlBody);
+        var html = mail.HtmlBody;
+        Assert.Contains("#b42318", html);
+        Assert.Contains("Ops &lt;script&gt;alert(1)&lt;/script&gt; Team", html);
+        Assert.Contains("Payments &lt;prod&gt; &amp; Billing", html);
+        Assert.DoesNotContain("<script>", html);
+        Assert.Contains($"href=\"https://alertcenter.aiursoft.com/Incidents?ApplicationId={primaryApp.Id}\"", html);
+        Assert.Contains($"href=\"https://alertcenter.aiursoft.com/Incidents?ApplicationId={secondaryApp.Id}\"", html);
+        Assert.Contains("SEV1 &middot; 1", html);
+        Assert.Contains("SEV2 &middot; 1", html);
+        Assert.Contains("SEV3 &middot; 2", html);
+        Assert.Contains("2 unacknowledged", html);
+        Assert.Contains("All acknowledged", html);
+        Assert.Contains("View unresolved incidents", html);
+        Assert.Contains("My on-call shifts", html);
+        Assert.Contains("Team schedule", html);
+        Assert.Contains($"https://alertcenter.aiursoft.com/OnCall/ScheduleDetails/{group.Id}", html);
+        Assert.Contains($"Delivery ID: {delivery.Id}", html);
+        Assert.DoesNotContain("Secret outage", html);
+        Assert.DoesNotContain("/Incidents/Details/", html);
+    }
+
+    [TestMethod]
+    [DataRow("sev2", "#b54708")]
+    [DataRow("sev3", "#175cd3")]
+    public async Task HandoverEmailAccentMatchesHighestSeverityAndShowsOverflowRow(string level, string expectedAccent)
+    {
+        var firstApp = await Application();
+        var group = await OnCallTeam(firstApp);
+        var now = DateTime.UtcNow;
+        var apps = new List<SourceApplication> { firstApp };
+        for (var i = 1; i < 22; i++)
+        {
+            var app = new SourceApplication { Name = $"Service {i:D2}", OnCallGroup = group };
+            _db.SourceApplications.Add(app);
+            apps.Add(app);
+        }
+        foreach (var app in apps)
+        {
+            _db.ApplicationUserAccesses.Add(new ApplicationUserAccess
+            {
+                ApplicationId = app.Id, UserId = "oce-alice", CanViewIncidents = true
+            });
+            _db.Incidents.Add(new Incident { Application = app, Title = "Incident", Level = level });
+        }
+        await _db.SaveChangesAsync();
+
+        await OnCallMaintenanceWorker.MaintainGroupAsync(_db, TestLocalization.For<OnCallScheduleGenerator>(),
+            TestLocalization.For<OnCallMaintenanceWorker>(), "https://alertcenter.aiursoft.com", group.Id, now, default);
+        var delivery = await _db.PushDeliveries.Include(item => item.OnCallEmail)
+            .SingleAsync(item => item.OnCallEmail!.HandoverKey != null);
+        await _processor.ProcessAsync(delivery.Id, default);
+        var html = _email.Messages.Single().HtmlBody!;
+        Assert.Contains($"background-color:{expectedAccent};", html);
+        Assert.Contains("+2 more applications", html);
+    }
+
+    [TestMethod]
+    [DataRow(null)]
+    [DataRow("{invalid-json")]
+    public async Task LegacyHandoverSnapshotWithoutStructuredDataRendersFallbackHtmlCard(string? rawJson)
+    {
+        var delivery = new PushDelivery
+        {
+            OnCallEmail = new OnCallEmailSnapshot
+            {
+                GroupId = Guid.NewGuid(),
+                GroupName = "Legacy <Team>",
+                HandoverKey = "legacy-key",
+                HandoverContent = "You are now on call: Legacy <Team>\nUnresolved incidents: 1 total (SEV3 1), 1 unacknowledged",
+                HandoverDataJson = rawJson,
+                Recipients = [new OnCallEmailRecipient { UserId = "oce-alice", DisplayName = "Alice", Email = "alice@example.com" }]
+            }
+        };
+        _db.PushDeliveries.Add(delivery);
+        await _db.SaveChangesAsync();
+
+        await _processor.ProcessAsync(delivery.Id, default);
+        var mail = _email.Messages.Single();
+        Assert.IsNotNull(mail.HtmlBody);
+        Assert.Contains("<!doctype html>", mail.HtmlBody);
+        Assert.Contains("Legacy &lt;Team&gt;", mail.HtmlBody);
+        Assert.Contains("Handover summary", mail.HtmlBody);
+        Assert.Contains("My on-call shifts", mail.HtmlBody);
+        Assert.Contains($"https://alertcenter.aiursoft.com/OnCall/ScheduleDetails/{delivery.OnCallEmail!.GroupId}", mail.HtmlBody);
+        Assert.Contains($"Delivery ID: {delivery.Id}", mail.HtmlBody);
     }
 
     private sealed class FailingEmailSender : IEmailSender
