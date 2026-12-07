@@ -8,7 +8,6 @@ using Aiursoft.AlertCenter.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json.Linq;
-using TencentCloud.Common;
 
 namespace Aiursoft.AlertCenter.Tests;
 
@@ -268,34 +267,12 @@ public class VoiceChannelAdapterTests
     [TestMethod]
     public async Task TencentCloudVoiceSenderCallsEachRecipientAndReportsPartialFailuresWithMaskedNumbers()
     {
-        var receivedPayloads = new List<JObject>();
         using var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start();
         var port = ((IPEndPoint)listener.LocalEndpoint).Port;
 
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-        var serverTask = Task.Run(async () =>
-        {
-            for (var i = 0; i < 2; i++)
-            {
-                using var client = await listener.AcceptTcpClientAsync(cts.Token);
-                using var stream = client.GetStream();
-                var buffer = new byte[16384];
-                var read = await stream.ReadAsync(buffer, cts.Token);
-                var raw = Encoding.UTF8.GetString(buffer, 0, read);
-                var bodyIndex = raw.IndexOf("\r\n\r\n", StringComparison.Ordinal);
-                var body = bodyIndex >= 0 ? raw[(bodyIndex + 4)..] : string.Empty;
-                var json = JObject.Parse(body);
-                receivedPayloads.Add(json);
-
-                var responseBody = i == 0
-                    ? """{"Response":{"SendStatus":{"CallId":"call-ok-1"},"RequestId":"req-1"}}"""
-                    : """{"Response":{"Error":{"Code":"FailedOperation.InsufficientBalanceInVoicePackage","Message":"Insufficient balance"},"RequestId":"req-2"}}""";
-                var responseBytes = Encoding.UTF8.GetBytes(
-                    $"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {Encoding.UTF8.GetByteCount(responseBody)}\r\nConnection: close\r\n\r\n{responseBody}");
-                await stream.WriteAsync(responseBytes, cts.Token);
-            }
-        }, cts.Token);
+        var serverTask = CaptureVoiceRequestsAsync(listener, count: 2, cts.Token);
 
         var settings = new VoiceSettings
         {
@@ -316,7 +293,7 @@ public class VoiceChannelAdapterTests
         var sender = new TencentCloudVoiceSender(Options.Create(settings));
         var exception = await Assert.ThrowsAsync<VoiceDeliveryException>(() =>
             sender.SendAsync(new VoiceCallMessage(["+8613800138000", "+8613900139999"], "voice-new", []), cts.Token));
-        await serverTask;
+        var receivedPayloads = await serverTask;
 
         Assert.AreEqual(2, receivedPayloads.Count);
         Assert.AreEqual("1401224081", receivedPayloads[0]["VoiceSdkAppid"]?.Value<string>());
@@ -327,6 +304,74 @@ public class VoiceChannelAdapterTests
         Assert.AreEqual("+8613900139999", receivedPayloads[1]["CalledNumber"]?.Value<string>());
         StringAssert.Contains(exception.Message, "+861****9999");
         Assert.DoesNotContain("+8613900139999", exception.Message);
+    }
+
+    private static async Task<List<JObject>> CaptureVoiceRequestsAsync(TcpListener listener, int count, CancellationToken cancellationToken)
+    {
+        var receivedPayloads = new List<JObject>(count);
+        for (var i = 0; i < count; i++)
+        {
+            using var client = await listener.AcceptTcpClientAsync(cancellationToken);
+            await using var stream = client.GetStream();
+            var body = await ReadHttpBodyAsync(stream, cancellationToken);
+            receivedPayloads.Add(JObject.Parse(body));
+
+            var responseBody = i == 0
+                ? """{"Response":{"SendStatus":{"CallId":"call-ok-1"},"RequestId":"req-1"}}"""
+                : """{"Response":{"Error":{"Code":"FailedOperation.InsufficientBalanceInVoicePackage","Message":"Insufficient balance"},"RequestId":"req-2"}}""";
+            var responseBytes = Encoding.UTF8.GetBytes(
+                $"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {Encoding.UTF8.GetByteCount(responseBody)}\r\nConnection: close\r\n\r\n{responseBody}");
+            await stream.WriteAsync(responseBytes, cancellationToken);
+        }
+
+        return receivedPayloads;
+    }
+
+    private static async Task<string> ReadHttpBodyAsync(NetworkStream stream, CancellationToken cancellationToken)
+    {
+        using var ms = new MemoryStream();
+        var buffer = new byte[4096];
+        var headerEnd = -1;
+        var contentLength = 0;
+
+        while (true)
+        {
+            var read = await stream.ReadAsync(buffer, cancellationToken);
+            if (read == 0)
+            {
+                break;
+            }
+
+            ms.Write(buffer, 0, read);
+            var text = Encoding.UTF8.GetString(ms.GetBuffer(), 0, (int)ms.Length);
+            if (headerEnd < 0)
+            {
+                headerEnd = text.IndexOf("\r\n\r\n", StringComparison.Ordinal);
+                if (headerEnd >= 0)
+                {
+                    var headers = text[..headerEnd];
+                    foreach (var line in headers.Split("\r\n"))
+                    {
+                        if (line.StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase) &&
+                            int.TryParse(line["Content-Length:".Length..].Trim(), out var parsed))
+                        {
+                            contentLength = parsed;
+                        }
+                    }
+                }
+            }
+
+            if (headerEnd >= 0)
+            {
+                var headerBytes = Encoding.UTF8.GetByteCount(text[..(headerEnd + 4)]);
+                if (ms.Length - headerBytes >= contentLength)
+                {
+                    return Encoding.UTF8.GetString(ms.GetBuffer(), headerBytes, contentLength);
+                }
+            }
+        }
+
+        return string.Empty;
     }
 
     private sealed class FakeVoiceSender : IVoiceSender
