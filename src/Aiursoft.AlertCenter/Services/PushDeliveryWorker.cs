@@ -14,15 +14,22 @@ public class PushDeliveryWorker(IServiceScopeFactory scopes, ILogger<PushDeliver
         var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
         // 中断时接收端是否已收到无法判断，不自动补发，转失败供管理员核实。
         var expired = DateTime.UtcNow.AddMinutes(-2);
-        var expiredSending = await db.PushDeliveries
-            .Where(delivery => delivery.Status == PushDelivery.Sending && delivery.AttemptedAtUtc < expired)
-            .ToListAsync(cancellationToken);
-        if (expiredSending.Count > 0)
+        var expiredSending = db.PushDeliveries
+            .Where(delivery => delivery.Status == PushDelivery.Sending && delivery.AttemptedAtUtc < expired);
+        var interruptedError = localizer["Delivery interrupted; result unknown. Verify the recipient and retry manually."].Value;
+        if (db.Database.IsRelational())
         {
-            foreach (var delivery in expiredSending)
+            await expiredSending.ExecuteUpdateAsync(setters => setters
+                .SetProperty(delivery => delivery.Status, PushDelivery.Failed)
+                .SetProperty(delivery => delivery.Error, interruptedError)
+                .SetProperty(delivery => delivery.CompletedAtUtc, DateTime.UtcNow), cancellationToken);
+        }
+        else
+        {
+            foreach (var delivery in await expiredSending.ToListAsync(cancellationToken))
             {
                 delivery.Status = PushDelivery.Failed;
-                delivery.Error = localizer["Delivery interrupted; result unknown. Verify the recipient and retry manually."].Value;
+                delivery.Error = interruptedError;
                 delivery.CompletedAtUtc = DateTime.UtcNow;
             }
             await db.SaveChangesAsync(cancellationToken);

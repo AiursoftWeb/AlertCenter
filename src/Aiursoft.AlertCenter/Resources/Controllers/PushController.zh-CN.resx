@@ -85,4 +85,7 @@
     <value>使用自定义请求标头时，必须配置 Webhook:HeaderProtectionKey。请通过受保护的环境变量提供此密钥。</value>
   </data>
 
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>仅可重试服务商明确拒绝的拨号请求。</value>
+  </data>
 </root>

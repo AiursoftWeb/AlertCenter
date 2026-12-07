@@ -11,7 +11,17 @@ using TencentCloud.Common.Profile;
 
 namespace Aiursoft.AlertCenter.Services;
 
-public sealed record VoiceCallMessage(IReadOnlyList<string> PhoneNumbers, string TemplateId, IReadOnlyList<string> TemplateParams);
+public sealed record VoiceCallMessage(IReadOnlyList<string> PhoneNumbers, string TemplateId, IReadOnlyList<string> TemplateParams)
+{
+    internal Func<string, VoiceCallOutcome, Task>? RecordOutcomeAsync { get; init; }
+}
+
+internal enum VoiceCallOutcome
+{
+    Unknown,
+    Accepted,
+    Rejected
+}
 
 public interface IVoiceSender
 {
@@ -125,6 +135,11 @@ public sealed class TencentCloudVoiceSender(IOptions<VoiceSettings> options) : I
                 PlayTimes = settings.PlayTimes
             };
 
+            // Persist the uncertain outcome before the request can reach Tencent Cloud.
+            if (message.RecordOutcomeAsync != null)
+                await message.RecordOutcomeAsync(phoneNumber, VoiceCallOutcome.Unknown);
+
+            var outcome = VoiceCallOutcome.Unknown;
             try
             {
                 var payloadJson = JsonConvert.SerializeObject(payload, TencentJsonSettings);
@@ -133,6 +148,10 @@ public sealed class TencentCloudVoiceSender(IOptions<VoiceSettings> options) : I
                 if (string.IsNullOrWhiteSpace(response?.SendStatus?.CallId))
                 {
                     failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: empty response without CallId");
+                }
+                else
+                {
+                    outcome = VoiceCallOutcome.Accepted;
                 }
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -153,8 +172,13 @@ public sealed class TencentCloudVoiceSender(IOptions<VoiceSettings> options) : I
             }
             catch (TencentCloudSDKException exception)
             {
-                failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: {exception.Message}");
+                if (!string.IsNullOrWhiteSpace(exception.RequestId) && IsExplicitRejection(exception.ErrorCode))
+                    outcome = VoiceCallOutcome.Rejected;
+                failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: {exception.ErrorCode ?? "result unknown"}");
             }
+
+            if (outcome != VoiceCallOutcome.Unknown && message.RecordOutcomeAsync != null)
+                await message.RecordOutcomeAsync(phoneNumber, outcome);
         }
 
         if (failed.Count > 0)
@@ -162,6 +186,14 @@ public sealed class TencentCloudVoiceSender(IOptions<VoiceSettings> options) : I
             throw new VoiceDeliveryException($"Tencent Cloud VMS failed for {failed.Count} recipient(s): {string.Join("; ", failed)}");
         }
     }
+
+    // Treat every unrecognized provider error as an uncertain outcome.
+    private static bool IsExplicitRejection(string? code) =>
+        code is "InvalidParameter" or "InvalidParameterValue" or "MissingParameter" or "AuthFailure"
+            or "UnauthorizedOperation" or "RequestLimitExceeded" or "FailedOperation.InsufficientBalanceInVoicePackage"
+        || code?.StartsWith("InvalidParameter.", StringComparison.Ordinal) == true
+        || code?.StartsWith("InvalidParameterValue.", StringComparison.Ordinal) == true
+        || code?.StartsWith("AuthFailure.", StringComparison.Ordinal) == true;
 }
 
 public class VoiceChannelAdapter(
@@ -184,8 +216,16 @@ public class VoiceChannelAdapter(
             return new(false, ErrorMessage: localizer["Phone call notifications are only placed when an incident is created, escalated, or reopened."].Value);
         }
 
+        var outcomes = ReadOutcomes(delivery);
         List<string> phoneNumbers;
-        if (delivery.OnCallEmail is { } snapshot)
+        if (delivery.Attempts > 1 || outcomes.Count > 0)
+        {
+            phoneNumbers = outcomes.Where(pair => pair.Value == VoiceCallOutcome.Rejected)
+                .Select(pair => pair.Key).ToList();
+            if (phoneNumbers.Count == 0)
+                return new(false, ErrorMessage: localizer["No phone calls are eligible for retry."].Value);
+        }
+        else if (delivery.OnCallEmail is { } snapshot)
         {
             if (snapshot.ValidationError != null) return new(false, ErrorMessage: snapshot.ValidationError);
             phoneNumbers = ExtractUniquePhoneNumbers(snapshot.Recipients.Select(engineer => engineer.PhoneNumber));
@@ -226,8 +266,27 @@ public class VoiceChannelAdapter(
 
         try
         {
-            await sender.SendAsync(CreateMessage(phoneNumbers, templateId), cancellationToken);
-            return new(true);
+            var message = CreateMessage(phoneNumbers, templateId) with
+            {
+                RecordOutcomeAsync = async (number, outcome) =>
+                {
+                    outcomes[number] = outcome;
+                    var serialized = System.Text.Json.JsonSerializer.Serialize(outcomes);
+                    var hasRejections = outcomes.ContainsValue(VoiceCallOutcome.Rejected);
+                    var updated = await db.PushDeliveries
+                        .Where(item => item.Id == delivery.Id && item.Status == PushDelivery.Sending &&
+                            item.Attempts == delivery.Attempts)
+                        .ExecuteUpdateAsync(setters => setters
+                            .SetProperty(item => item.VoiceCallOutcomes, serialized)
+                            .SetProperty(item => item.HasRejectedVoiceCalls, hasRejections), cancellationToken);
+                    if (updated == 0)
+                        throw new VoiceDeliveryException("The phone call delivery is no longer active.");
+                }
+            };
+            await sender.SendAsync(message, cancellationToken);
+            return outcomes.ContainsValue(VoiceCallOutcome.Unknown)
+                ? new(false, ErrorMessage: localizer["Some phone calls have an unknown result and will not be retried."].Value)
+                : new(true);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -265,6 +324,15 @@ public class VoiceChannelAdapter(
     // 腾讯云语音通知仅支持全明文模板（不支持模板变量），因此不传递 TemplateParamSet。
     internal static VoiceCallMessage CreateMessage(IReadOnlyList<string> phoneNumbers, string templateId) =>
         new(phoneNumbers, templateId, []);
+
+    internal static IEnumerable<string> GetRejectedPhoneNumbers(PushDelivery delivery) =>
+        ReadOutcomes(delivery).Where(pair => pair.Value == VoiceCallOutcome.Rejected).Select(pair => pair.Key);
+
+    private static Dictionary<string, VoiceCallOutcome> ReadOutcomes(PushDelivery delivery) =>
+        delivery.VoiceCallOutcomes == null
+            ? new(StringComparer.Ordinal)
+            : System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, VoiceCallOutcome>>(delivery.VoiceCallOutcomes)
+                ?? new(StringComparer.Ordinal);
 
     private static List<string> ExtractUniquePhoneNumbers(IEnumerable<string?> rawPhones)
     {

@@ -394,7 +394,7 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
         var deliveryAccess = await db.PushDeliveries.Where(delivery => delivery.Id == id &&
                 (delivery.IncidentId != null || delivery.IncidentEventId != null))
             .Select(delivery => new { delivery.ChannelId, BuiltIn = delivery.OnCallEmail != null,
-                BuiltInChannelType = delivery.OnCallEmail != null ? delivery.OnCallEmail.ChannelType : null,
+                ChannelType = delivery.OnCallEmail != null ? delivery.OnCallEmail.ChannelType : delivery.Channel!.Type,
                 ApplicationId = delivery.Incident != null ? delivery.Incident.ApplicationId : delivery.IncidentEvent!.Incident.ApplicationId })
             .SingleOrDefaultAsync(cancellationToken);
         if (deliveryAccess == null) return NotFound();
@@ -404,6 +404,8 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
                 !await channelAccess.CanBindAsync(User, deliveryAccess.ChannelId.Value, cancellationToken)))) return Forbid();
         var updated = await db.PushDeliveries.Where(delivery => delivery.Id == id &&
                 delivery.Status == PushDelivery.Failed &&
+                (delivery.HasRejectedVoiceCalls ||
+                    (delivery.OnCallEmail != null ? delivery.OnCallEmail.ChannelType != "voice" : delivery.Channel!.Type != "voice")) &&
                 ((delivery.OnCallEmail != null && delivery.OnCallEmail.ValidationError == null && delivery.OnCallEmail.Recipients.Any()) ||
                  (delivery.OnCallEmail == null && delivery.Channel != null && delivery.Channel.IsEnabled)))
             .ExecuteUpdateAsync(setters => setters.SetProperty(delivery => delivery.Status, PushDelivery.Pending)
@@ -411,10 +413,10 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
                 .SetProperty(delivery => delivery.CompletedAtUtc, (DateTime?)null));
         if (updated == 0)
         {
-            var conflictMessage = deliveryAccess.BuiltInChannelType switch
+            var conflictMessage = deliveryAccess.ChannelType switch
             {
-                "sms" => localizer["Only on-call SMS records with valid OCE snapshots can be retried. You cannot reselect recipients to resend old alerts if OCE or phone number is missing."].Value,
-                "voice" => localizer["Only on-call phone call records with valid OCE snapshots can be retried. You cannot reselect recipients to resend old alerts if OCE or phone number is missing."].Value,
+                "sms" when deliveryAccess.BuiltIn => localizer["Only on-call SMS records with valid OCE snapshots can be retried. You cannot reselect recipients to resend old alerts if OCE or phone number is missing."].Value,
+                "voice" => localizer["Only phone calls explicitly rejected by the provider can be retried."].Value,
                 _ => localizer["Only on-call emails with valid OCE snapshots or failed records with custom channels enabled can be retried. You cannot reselect recipients to resend old alerts if OCE or email is missing."].Value
             };
             return Conflict(conflictMessage);
