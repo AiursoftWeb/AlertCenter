@@ -35,8 +35,8 @@ public class PushDeliveryProcessor(TemplateDbContext db, IEnumerable<INotificati
         }
 
         NotificationDeliveryResult result;
-        var adapter = adapters.SingleOrDefault(item => item.Definition.Key ==
-            (delivery.OnCallEmail?.ChannelType ?? delivery.Channel?.Type));
+        var channelType = delivery.OnCallEmail?.ChannelType ?? delivery.Channel?.Type;
+        var adapter = adapters.SingleOrDefault(item => item.Definition.Key == channelType);
         if (delivery.OnCallEmail == null && delivery.Channel?.IsEnabled != true)
             result = new(false, ErrorMessage: localizer["Channel is disabled. Enable it to retry manually."].Value);
         else if (adapter == null)
@@ -63,6 +63,18 @@ public class PushDeliveryProcessor(TemplateDbContext db, IEnumerable<INotificati
         delivery.Status = result.Succeeded ? PushDelivery.Succeeded : PushDelivery.Failed;
         delivery.Error = result.ErrorMessage is { Length: > 2000 } error ? error[..2000] : result.ErrorMessage;
         delivery.CompletedAtUtc = DateTime.UtcNow;
+        if (channelType == "voice")
+        {
+            // A timed-out attempt may already have been superseded by a manual retry.
+            await db.PushDeliveries.Where(item => item.Id == id && item.Status == PushDelivery.Sending &&
+                    item.Attempts == delivery.Attempts)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(item => item.Status, delivery.Status)
+                    .SetProperty(item => item.Error, delivery.Error)
+                    .SetProperty(item => item.CompletedAtUtc, delivery.CompletedAtUtc), cancellationToken);
+            db.Entry(delivery).State = EntityState.Detached;
+            return;
+        }
         // Commit in-app notifications and delivery success in the same transaction.
         await db.SaveChangesAsync(cancellationToken);
     }

@@ -334,6 +334,8 @@ public class MigrationTests
         StringAssert.Contains(script, "`DefaultReferenceUrl`");
         StringAssert.Contains(script, "`HandoverDataJson`");
         StringAssert.Contains(script, "`VoiceNotificationsEnabled`");
+        StringAssert.Contains(script, "`VoiceCallOutcomes`");
+        StringAssert.Contains(script, "`HasRejectedVoiceCalls`");
     }
     [TestMethod]
     public async Task IndependentAcknowledgementMigrationPreservesProgressOwnershipAndAuditHistory()

@@ -943,6 +943,9 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("varchar(2000)");
 
+                    b.Property<bool>("HasRejectedVoiceCalls")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<Guid?>("IncidentEventId")
                         .HasColumnType("char(36)");
 
@@ -957,6 +960,9 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                     b.Property<string>("TestContent")
                         .HasMaxLength(4000)
                         .HasColumnType("varchar(4000)");
+
+                    b.Property<string>("VoiceCallOutcomes")
+                        .HasColumnType("longtext");
 
                     b.HasKey("Id");
 

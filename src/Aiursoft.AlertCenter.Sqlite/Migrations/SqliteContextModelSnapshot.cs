@@ -938,6 +938,9 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("HasRejectedVoiceCalls")
+                        .HasColumnType("INTEGER");
+
                     b.Property<Guid?>("IncidentEventId")
                         .HasColumnType("TEXT");
 
@@ -951,6 +954,9 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
 
                     b.Property<string>("TestContent")
                         .HasMaxLength(4000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("VoiceCallOutcomes")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");

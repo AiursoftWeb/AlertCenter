@@ -2,6 +2,7 @@
 @using Aiursoft.WebTools
 @model Aiursoft.AlertCenter.Models.PushViewModel
 @using Aiursoft.AlertCenter.Entities
+@using Aiursoft.AlertCenter.Services
 @{
     var delivery = Model.Delivery!;
     var incidentEvent = delivery.IncidentEvent;
@@ -11,7 +12,7 @@
     var typeKey = snapshot?.ChannelType ?? delivery.Channel?.Type;
     var channelType = Model.ChannelTypes.FirstOrDefault(type => type.Key == typeKey);
     var channelEnabled = snapshot != null || delivery.Channel?.IsEnabled == true;
-    var canRetry = channelEnabled && (snapshot == null || (snapshot.ValidationError == null && snapshot.Recipients.Count > 0));
+    var canRetry = (typeKey != "voice" || delivery.HasRejectedVoiceCalls) && channelEnabled && (snapshot == null || (snapshot.ValidationError == null && snapshot.Recipients.Count > 0));
     var latency = delivery.CompletedAtUtc.HasValue && delivery.AttemptedAtUtc.HasValue
         ? (delivery.CompletedAtUtc.Value - delivery.AttemptedAtUtc.Value).TotalMilliseconds
         : (double?)null;
@@ -63,7 +64,18 @@
         <div class="alert-message">
             <h2 class="h5 alert-heading mb-1">@Localizer["Delivery Failed"]</h2>
             <div class="text-break font-monospace small mb-2">@delivery.Error</div>
-            <p class="small mb-0">@(snapshot != null ? (snapshot.ChannelType switch { "sms" => @Localizer["On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists."].Value, "voice" => @Localizer["On-call phone call retries always use the OCE phone number snapshot from when the call was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists."].Value, _ => @Localizer["On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists."].Value }) : @Localizer["Redelivery will use the latest channel configuration."].Value) @Localizer["Target may have already received it upon timeout or interruption. Please verify before retrying."]</p>
+            @if (typeKey == "voice")
+            {
+                <p class="small mb-0">@Localizer["Only phone calls explicitly rejected by the provider can be retried."]</p>
+                @if (canRetry && Model.CanRetryDelivery)
+                {
+                    <p class="small mb-0">@Localizer["Numbers eligible for retry"] <span class="font-monospace">@string.Join(", ", VoiceChannelAdapter.GetRejectedPhoneNumbers(delivery).Select(SmsChannelAdapter.MaskPhoneNumber))</span></p>
+                }
+            }
+            else
+            {
+                <p class="small mb-0">@(snapshot != null ? (snapshot.ChannelType switch { "sms" => @Localizer["On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists."].Value, _ => @Localizer["On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists."].Value }) : @Localizer["Redelivery will use the latest channel configuration."].Value) @Localizer["Target may have already received it upon timeout or interruption. Please verify before retrying."]</p>
+            }
             @if (Model.CanRetryDelivery)
             {
                 <div class="mt-3">
@@ -73,7 +85,7 @@
                             <i class="align-middle me-1" data-lucide="refresh-cw" aria-hidden="true"></i>@Localizer["Redeliver"]
                         </button>
                     </form>
-                    @if (!canRetry)
+                    @if (!canRetry && (typeKey != "voice" || !channelEnabled))
                     {
                         <small class="d-block mt-1">@(snapshot != null ? @Localizer["Invalid recipient snapshot. Cannot resend old incidents."].Value : @Localizer["Please enable the target channel first."].Value)</small>
                     }

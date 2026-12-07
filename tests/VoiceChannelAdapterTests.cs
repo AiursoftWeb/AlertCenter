@@ -150,6 +150,55 @@ public class VoiceChannelAdapterTests
     }
 
     [TestMethod]
+    public async Task VoiceRetryOnlyCallsRejectedNumbersAfterReload()
+    {
+        var accepted = "+8613800138000";
+        var rejected = "+8613900139999";
+        var unknown = "+8613700137777";
+        var delivery = new PushDelivery
+        {
+            Status = PushDelivery.Sending,
+            Attempts = 1,
+            OnCallEmail = new OnCallEmailSnapshot
+            {
+                ChannelType = "voice",
+                Recipients = [.. new[] { accepted, rejected, unknown }.Select(number =>
+                    new OnCallEmailRecipient { UserId = number, PhoneNumber = number })]
+            }
+        };
+        _db.PushDeliveries.Add(delivery);
+        await _db.SaveChangesAsync();
+        _sender.OnSend = async message =>
+        {
+            var record = message.RecordOutcomeAsync!;
+            await record(accepted, VoiceCallOutcome.Unknown);
+            await record(accepted, VoiceCallOutcome.Accepted);
+            await record(rejected, VoiceCallOutcome.Unknown);
+            await record(rejected, VoiceCallOutcome.Rejected);
+            await record(unknown, VoiceCallOutcome.Unknown);
+            throw new VoiceDeliveryException("Partial failure");
+        };
+
+        Assert.IsFalse((await _adapter.DeliverAsync(delivery)).Succeeded);
+        await _db.Entry(delivery).ReloadAsync();
+        Assert.IsTrue(delivery.HasRejectedVoiceCalls);
+        delivery.Attempts++;
+        await _db.SaveChangesAsync();
+        _sender.OnSend = async message =>
+        {
+            var record = message.RecordOutcomeAsync!;
+            await record(rejected, VoiceCallOutcome.Unknown);
+            await record(rejected, VoiceCallOutcome.Accepted);
+        };
+
+        var result = await _adapter.DeliverAsync(delivery);
+        CollectionAssert.AreEqual(new[] { rejected }, _sender.Messages[^1].PhoneNumbers.ToArray());
+        Assert.IsFalse(result.Succeeded, "The original unknown outcome must remain visible.");
+        await _db.Entry(delivery).ReloadAsync();
+        Assert.IsFalse(delivery.HasRejectedVoiceCalls);
+    }
+
+    [TestMethod]
     public async Task VoiceAdapterRejectsMitigatedAndResolvedEventsAndAllowsEscalationAndReopen()
     {
         var app = new SourceApplication { Name = "Billing" };
@@ -291,8 +340,18 @@ public class VoiceChannelAdapterTests
         };
 
         var sender = new TencentCloudVoiceSender(Options.Create(settings));
-        var exception = await Assert.ThrowsAsync<VoiceDeliveryException>(() =>
-            sender.SendAsync(new VoiceCallMessage(["+8613800138000", "+8613900139999"], "voice-new", []), cts.Token));
+        var outcomes = new Dictionary<string, VoiceCallOutcome>();
+        var message = new VoiceCallMessage(["+8613800138000", "+8613900139999"], "voice-new", [])
+        {
+            RecordOutcomeAsync = (number, outcome) =>
+            {
+                outcomes[number] = outcome;
+                return Task.CompletedTask;
+            }
+        };
+        var exception = await Assert.ThrowsAsync<VoiceDeliveryException>(() => sender.SendAsync(message, cts.Token));
+        Assert.AreEqual(VoiceCallOutcome.Accepted, outcomes["+8613800138000"]);
+        Assert.AreEqual(VoiceCallOutcome.Rejected, outcomes["+8613900139999"]);
         var receivedPayloads = await serverTask;
 
         Assert.AreEqual(2, receivedPayloads.Count);
