@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A new alert has been detected." xml:space="preserve">
+      <data name="+{0} more applications — view all in AlertCenter" xml:space="preserve">
+    <value>+{0}개의 추가 애플리케이션 — AlertCenter에서 모두 보기</value>
+  </data>
+  <data name="A new alert has been detected." xml:space="preserve">
     <value>새 알림이 감지되었습니다.</value>
   </data>
   <data name="A new incident has been reported." xml:space="preserve">
@@ -29,6 +32,15 @@
   </data>
   <data name="Action time (UTC): {0:O}" xml:space="preserve">
     <value>조치 시간(UTC): {0:O}</value>
+  </data>
+  <data name="All acknowledged" xml:space="preserve">
+    <value>모두 확인됨</value>
+  </data>
+  <data name="Application" xml:space="preserve">
+    <value>응용 프로그램</value>
+  </data>
+  <data name="By application" xml:space="preserve">
+    <value>애플리케이션별</value>
   </data>
   <data name="Channel test notification" xml:space="preserve">
     <value>채널 테스트 알림</value>
@@ -69,8 +81,14 @@
   <data name="Escalated" xml:space="preserve">
     <value>심각도 상승</value>
   </data>
+  <data name="Handover summary" xml:space="preserve">
+    <value>인계 요약</value>
+  </data>
   <data name="If the button does not work, open this link:" xml:space="preserve">
     <value>버튼이 작동하지 않으면 이 링크를 여세요:</value>
+  </data>
+  <data name="If the buttons do not work, open these links:" xml:space="preserve">
+    <value>버튼이 작동하지 않으면 아래 링크를 열어 주세요:</value>
   </data>
   <data name="Incident ID" xml:space="preserve">
     <value>인시던트 ID</value>
@@ -114,6 +132,9 @@
   <data name="Mitigated" xml:space="preserve">
     <value>Mitigated</value>
   </data>
+  <data name="My on-call shifts" xml:space="preserve">
+    <value>내 온콜 일정</value>
+  </data>
   <data name="New incident" xml:space="preserve">
     <value>새 인시던트</value>
   </data>
@@ -131,6 +152,12 @@
   </data>
   <data name="On-call group: {0}" xml:space="preserve">
     <value>온콜 그룹: {0}</value>
+  </data>
+  <data name="On-call handover" xml:space="preserve">
+    <value>온콜 인계</value>
+  </data>
+  <data name="On-call shift" xml:space="preserve">
+    <value>당직 근무</value>
   </data>
   <data name="On-call team" xml:space="preserve">
     <value>온콜 팀</value>
@@ -183,6 +210,9 @@
   <data name="Severity: {0}" xml:space="preserve">
     <value>심각도: {0}</value>
   </data>
+  <data name="Team schedule" xml:space="preserve">
+    <value>팀 일정</value>
+  </data>
   <data name="Test notification" xml:space="preserve">
     <value>테스트 알림</value>
   </data>
@@ -210,8 +240,26 @@
   <data name="Title: {0}" xml:space="preserve">
     <value>제목: {0}</value>
   </data>
+  <data name="Unacknowledged" xml:space="preserve">
+    <value>미확인</value>
+  </data>
+  <data name="Unresolved" xml:space="preserve">
+    <value>미해결</value>
+  </data>
   <data name="Unresolved incident handover" xml:space="preserve">
     <value>미해결 인시던트 인수인계</value>
+  </data>
+  <data name="Unresolved incidents" xml:space="preserve">
+    <value>미해결 인시던트</value>
+  </data>
+  <data name="View unresolved incidents" xml:space="preserve">
+    <value>미해결 인시던트 보기</value>
+  </data>
+  <data name="You are now on call. Review the unresolved incidents below." xml:space="preserve">
+    <value>현재 온콜 상태입니다. 아래에 해결되지 않은 인시던트를 검토해 주세요.</value>
+  </data>
+  <data name="{0} unacknowledged" xml:space="preserve">
+    <value>{0}건 미확인</value>
   </data>
 
 </root>
