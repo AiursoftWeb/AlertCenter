@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A new alert has been detected." xml:space="preserve">
+      <data name="+{0} more applications — view all in AlertCenter" xml:space="preserve">
+    <value>+{0} daha fazla uygulama — AlertCenter&apos;da tümünü görüntüle</value>
+  </data>
+  <data name="A new alert has been detected." xml:space="preserve">
     <value>Yeni bir uyarı algılandı.</value>
   </data>
   <data name="A new incident has been reported." xml:space="preserve">
@@ -29,6 +32,15 @@
   </data>
   <data name="Action time (UTC): {0:O}" xml:space="preserve">
     <value>İşlem zamanı (UTC): {0:O}</value>
+  </data>
+  <data name="All acknowledged" xml:space="preserve">
+    <value>Tümü onaylandı</value>
+  </data>
+  <data name="Application" xml:space="preserve">
+    <value>Uygulama</value>
+  </data>
+  <data name="By application" xml:space="preserve">
+    <value>Uygulamaya göre</value>
   </data>
   <data name="Channel test notification" xml:space="preserve">
     <value>Kanal test bildirimi</value>
@@ -69,8 +81,14 @@
   <data name="Escalated" xml:space="preserve">
     <value>Tırmandı</value>
   </data>
+  <data name="Handover summary" xml:space="preserve">
+    <value>Devir özeti</value>
+  </data>
   <data name="If the button does not work, open this link:" xml:space="preserve">
     <value>Düğme çalışmazsa bu bağlantıyı açın:</value>
+  </data>
+  <data name="If the buttons do not work, open these links:" xml:space="preserve">
+    <value>Düğmeler çalışmıyorsa, bu bağlantıları açın:</value>
   </data>
   <data name="Incident ID" xml:space="preserve">
     <value>Olay Kimliği</value>
@@ -114,6 +132,9 @@
   <data name="Mitigated" xml:space="preserve">
     <value>Giderildi</value>
   </data>
+  <data name="My on-call shifts" xml:space="preserve">
+    <value>Nöbetçi vardiyalarım</value>
+  </data>
   <data name="New incident" xml:space="preserve">
     <value>Yeni olay</value>
   </data>
@@ -131,6 +152,12 @@
   </data>
   <data name="On-call group: {0}" xml:space="preserve">
     <value>Nöbetçi grup: {0}</value>
+  </data>
+  <data name="On-call handover" xml:space="preserve">
+    <value>Nöbet devri</value>
+  </data>
+  <data name="On-call shift" xml:space="preserve">
+    <value>Nöbetçi vardiya</value>
   </data>
   <data name="On-call team" xml:space="preserve">
     <value>Nöbetçi ekip</value>
@@ -183,6 +210,9 @@
   <data name="Severity: {0}" xml:space="preserve">
     <value>Önem derecesi: {0}</value>
   </data>
+  <data name="Team schedule" xml:space="preserve">
+    <value>Ekip zaman çizelgesi</value>
+  </data>
   <data name="Test notification" xml:space="preserve">
     <value>Test bildirimi</value>
   </data>
@@ -210,8 +240,26 @@
   <data name="Title: {0}" xml:space="preserve">
     <value>Başlık: {0}</value>
   </data>
+  <data name="Unacknowledged" xml:space="preserve">
+    <value>Onaylanmamış</value>
+  </data>
+  <data name="Unresolved" xml:space="preserve">
+    <value>Çözülmemiş</value>
+  </data>
   <data name="Unresolved incident handover" xml:space="preserve">
     <value>Çözülemeyen olay devri</value>
+  </data>
+  <data name="Unresolved incidents" xml:space="preserve">
+    <value>Çözülmemiş olaylar</value>
+  </data>
+  <data name="View unresolved incidents" xml:space="preserve">
+    <value>Çözümsüz olayları görüntüle</value>
+  </data>
+  <data name="You are now on call. Review the unresolved incidents below." xml:space="preserve">
+    <value>Artık nöbette olduğunuz için aşağıdaki çözümlenmemiş olayları inceleyin.</value>
+  </data>
+  <data name="{0} unacknowledged" xml:space="preserve">
+    <value>{0} onaylanmadı</value>
   </data>
 
 </root>

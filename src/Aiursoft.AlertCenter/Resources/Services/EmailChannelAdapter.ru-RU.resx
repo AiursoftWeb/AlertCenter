@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A new alert has been detected." xml:space="preserve">
+      <data name="+{0} more applications — view all in AlertCenter" xml:space="preserve">
+    <value>+{0} других приложений — просмотреть все в AlertCenter</value>
+  </data>
+  <data name="A new alert has been detected." xml:space="preserve">
     <value>Обнаружено новое оповещение.</value>
   </data>
   <data name="A new incident has been reported." xml:space="preserve">
@@ -29,6 +32,15 @@
   </data>
   <data name="Action time (UTC): {0:O}" xml:space="preserve">
     <value>Время действия (UTC): {0:O}</value>
+  </data>
+  <data name="All acknowledged" xml:space="preserve">
+    <value>Все подтверждены</value>
+  </data>
+  <data name="Application" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
+  <data name="By application" xml:space="preserve">
+    <value>По приложениям</value>
   </data>
   <data name="Channel test notification" xml:space="preserve">
     <value>Тестовое уведомление канала</value>
@@ -69,8 +81,14 @@
   <data name="Escalated" xml:space="preserve">
     <value>Эскалировано</value>
   </data>
+  <data name="Handover summary" xml:space="preserve">
+    <value>Сводка передачи</value>
+  </data>
   <data name="If the button does not work, open this link:" xml:space="preserve">
     <value>Если кнопка не работает, перейдите по этой ссылке:</value>
+  </data>
+  <data name="If the buttons do not work, open these links:" xml:space="preserve">
+    <value>Если кнопки не работают, откройте эти ссылки:</value>
   </data>
   <data name="Incident ID" xml:space="preserve">
     <value>ID инцидента</value>
@@ -114,6 +132,9 @@
   <data name="Mitigated" xml:space="preserve">
     <value>Mitigated</value>
   </data>
+  <data name="My on-call shifts" xml:space="preserve">
+    <value>Мои дежурства</value>
+  </data>
   <data name="New incident" xml:space="preserve">
     <value>Новый инцидент</value>
   </data>
@@ -131,6 +152,12 @@
   </data>
   <data name="On-call group: {0}" xml:space="preserve">
     <value>Дежурная группа: {0}</value>
+  </data>
+  <data name="On-call handover" xml:space="preserve">
+    <value>Смена дежурного</value>
+  </data>
+  <data name="On-call shift" xml:space="preserve">
+    <value>Дежурная смена</value>
   </data>
   <data name="On-call team" xml:space="preserve">
     <value>Дежурная команда</value>
@@ -183,6 +210,9 @@
   <data name="Severity: {0}" xml:space="preserve">
     <value>Уровень важности: {0}</value>
   </data>
+  <data name="Team schedule" xml:space="preserve">
+    <value>Расписание команды</value>
+  </data>
   <data name="Test notification" xml:space="preserve">
     <value>Тестовое уведомление</value>
   </data>
@@ -210,8 +240,26 @@
   <data name="Title: {0}" xml:space="preserve">
     <value>Название: {0}</value>
   </data>
+  <data name="Unacknowledged" xml:space="preserve">
+    <value>Неподтвержденные</value>
+  </data>
+  <data name="Unresolved" xml:space="preserve">
+    <value>Не устранено</value>
+  </data>
   <data name="Unresolved incident handover" xml:space="preserve">
     <value>Передача неразрешённого инцидента</value>
+  </data>
+  <data name="Unresolved incidents" xml:space="preserve">
+    <value>Нерешённые инциденты</value>
+  </data>
+  <data name="View unresolved incidents" xml:space="preserve">
+    <value>Просмотреть нерешённые инциденты</value>
+  </data>
+  <data name="You are now on call. Review the unresolved incidents below." xml:space="preserve">
+    <value>Вы теперь на дежурстве. Просмотрите нерешённые инциденты ниже.</value>
+  </data>
+  <data name="{0} unacknowledged" xml:space="preserve">
+    <value>{0} без подтверждения</value>
   </data>
 
 </root>

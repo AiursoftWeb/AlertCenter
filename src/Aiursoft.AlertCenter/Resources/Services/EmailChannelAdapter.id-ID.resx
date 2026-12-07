@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A new incident has been reported." xml:space="preserve">
+      <data name="+{0} more applications — view all in AlertCenter" xml:space="preserve">
+    <value>+{0} aplikasi lainnya — lihat semua di AlertCenter</value>
+  </data>
+  <data name="A new incident has been reported." xml:space="preserve">
     <value>Sebuah insiden baru telah dilaporkan.</value>
   </data>
   <data name="Acknowledge" xml:space="preserve">
@@ -26,6 +29,15 @@
   </data>
   <data name="Action time (UTC): {0:O}" xml:space="preserve">
     <value>Waktu tindakan (UTC): {0:O}</value>
+  </data>
+  <data name="All acknowledged" xml:space="preserve">
+    <value>Semua diakui</value>
+  </data>
+  <data name="Application" xml:space="preserve">
+    <value>Aplikasi</value>
+  </data>
+  <data name="By application" xml:space="preserve">
+    <value>Berdasarkan aplikasi</value>
   </data>
   <data name="Channel test notification" xml:space="preserve">
     <value>Notifikasi uji saluran</value>
@@ -66,8 +78,14 @@
   <data name="Escalated" xml:space="preserve">
     <value>Ditingkatkan</value>
   </data>
+  <data name="Handover summary" xml:space="preserve">
+    <value>Ringkasan serah terima</value>
+  </data>
   <data name="If the button does not work, open this link:" xml:space="preserve">
     <value>Jika tombol tidak berfungsi, buka tautan ini:</value>
+  </data>
+  <data name="If the buttons do not work, open these links:" xml:space="preserve">
+    <value>Jika tombol tidak berfungsi, buka tautan berikut:</value>
   </data>
   <data name="Incident ID" xml:space="preserve">
     <value>ID Insiden</value>
@@ -111,6 +129,9 @@
   <data name="Mitigated" xml:space="preserve">
     <value>Mitigated</value>
   </data>
+  <data name="My on-call shifts" xml:space="preserve">
+    <value>Pergeseran on-call saya</value>
+  </data>
   <data name="New incident" xml:space="preserve">
     <value>Insiden baru</value>
   </data>
@@ -128,6 +149,12 @@
   </data>
   <data name="On-call group: {0}" xml:space="preserve">
     <value>Grup piket: {0}</value>
+  </data>
+  <data name="On-call handover" xml:space="preserve">
+    <value>Serah terima on-call</value>
+  </data>
+  <data name="On-call shift" xml:space="preserve">
+    <value>Shift jaga</value>
   </data>
   <data name="On-call team" xml:space="preserve">
     <value>Tim Siaga</value>
@@ -180,6 +207,9 @@
   <data name="Severity: {0}" xml:space="preserve">
     <value>Tingkat keparahan: {0}</value>
   </data>
+  <data name="Team schedule" xml:space="preserve">
+    <value>Jadwal tim</value>
+  </data>
   <data name="Test notification" xml:space="preserve">
     <value>Notifikasi uji</value>
   </data>
@@ -207,8 +237,26 @@
   <data name="Title: {0}" xml:space="preserve">
     <value>Judul: {0}</value>
   </data>
+  <data name="Unacknowledged" xml:space="preserve">
+    <value>Belum Diakui</value>
+  </data>
+  <data name="Unresolved" xml:space="preserve">
+    <value>Belum Terselesaikan</value>
+  </data>
   <data name="Unresolved incident handover" xml:space="preserve">
     <value>Serah terima insiden yang belum terselesaikan</value>
+  </data>
+  <data name="Unresolved incidents" xml:space="preserve">
+    <value>Insiden belum terselesaikan</value>
+  </data>
+  <data name="View unresolved incidents" xml:space="preserve">
+    <value>Lihat insiden yang belum diselesaikan</value>
+  </data>
+  <data name="You are now on call. Review the unresolved incidents below." xml:space="preserve">
+    <value>Anda sekarang sedang bertugas. Tinjau insiden yang belum terselesaikan di bawah ini.</value>
+  </data>
+  <data name="{0} unacknowledged" xml:space="preserve">
+    <value>{0} belum diakui</value>
   </data>
 
 </root>

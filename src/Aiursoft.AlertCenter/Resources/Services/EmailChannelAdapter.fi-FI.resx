@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A new incident has been reported." xml:space="preserve">
+      <data name="+{0} more applications — view all in AlertCenter" xml:space="preserve">
+    <value>+{0} lisää sovellusta — näytä kaikki AlertCenterissa</value>
+  </data>
+  <data name="A new incident has been reported." xml:space="preserve">
     <value>Uudesta häiriötilanteesta on ilmoitettu.</value>
   </data>
   <data name="Acknowledge" xml:space="preserve">
@@ -26,6 +29,15 @@
   </data>
   <data name="Action time (UTC): {0:O}" xml:space="preserve">
     <value>Toiminnon aika (UTC): {0:O}</value>
+  </data>
+  <data name="All acknowledged" xml:space="preserve">
+    <value>Kaikki tunnustettu</value>
+  </data>
+  <data name="Application" xml:space="preserve">
+    <value>Sovellus</value>
+  </data>
+  <data name="By application" xml:space="preserve">
+    <value>Sovellusten mukaan</value>
   </data>
   <data name="Channel test notification" xml:space="preserve">
     <value>Kanavan test ilmoitus</value>
@@ -66,8 +78,14 @@
   <data name="Escalated" xml:space="preserve">
     <value>Eskaloinut</value>
   </data>
+  <data name="Handover summary" xml:space="preserve">
+    <value>Luovutuksen yhteenveto</value>
+  </data>
   <data name="If the button does not work, open this link:" xml:space="preserve">
     <value>Jos painike ei toimi, avaa tämä linkki:</value>
+  </data>
+  <data name="If the buttons do not work, open these links:" xml:space="preserve">
+    <value>Jos painikkeet eivät toimi, avaa nämä linkit:</value>
   </data>
   <data name="Incident ID" xml:space="preserve">
     <value>Häiriön tunnus</value>
@@ -111,6 +129,9 @@
   <data name="Mitigated" xml:space="preserve">
     <value>Lievennetty</value>
   </data>
+  <data name="My on-call shifts" xml:space="preserve">
+    <value>Omat vartiovuoroni</value>
+  </data>
   <data name="New incident" xml:space="preserve">
     <value>Uusi häiriö</value>
   </data>
@@ -128,6 +149,12 @@
   </data>
   <data name="On-call group: {0}" xml:space="preserve">
     <value>Päivystysryhmä: {0}</value>
+  </data>
+  <data name="On-call handover" xml:space="preserve">
+    <value>Vartiovuoron vaihto</value>
+  </data>
+  <data name="On-call shift" xml:space="preserve">
+    <value>Vierailuvuoro</value>
   </data>
   <data name="On-call team" xml:space="preserve">
     <value>Päivystysryhmä</value>
@@ -180,6 +207,9 @@
   <data name="Severity: {0}" xml:space="preserve">
     <value>Vakavuus: {0}</value>
   </data>
+  <data name="Team schedule" xml:space="preserve">
+    <value>Tiimin aikataulu</value>
+  </data>
   <data name="Test notification" xml:space="preserve">
     <value>Testi-ilmoitus</value>
   </data>
@@ -207,8 +237,26 @@
   <data name="Title: {0}" xml:space="preserve">
     <value>Otsikko: {0}</value>
   </data>
+  <data name="Unacknowledged" xml:space="preserve">
+    <value>Tunnustamaton</value>
+  </data>
+  <data name="Unresolved" xml:space="preserve">
+    <value>Ratkomaton</value>
+  </data>
   <data name="Unresolved incident handover" xml:space="preserve">
     <value>Ratkomaton ongelman vuorovastuu</value>
+  </data>
+  <data name="Unresolved incidents" xml:space="preserve">
+    <value>Ratkomattomat ongelmat</value>
+  </data>
+  <data name="View unresolved incidents" xml:space="preserve">
+    <value>Näytä ratkaisemattomat tapaukset</value>
+  </data>
+  <data name="You are now on call. Review the unresolved incidents below." xml:space="preserve">
+    <value>Olet nyt vuorossa. Tarkista alla olevat ratkaisemattomat tapaukset.</value>
+  </data>
+  <data name="{0} unacknowledged" xml:space="preserve">
+    <value>{0} vahvistamatta</value>
   </data>
 
 </root>

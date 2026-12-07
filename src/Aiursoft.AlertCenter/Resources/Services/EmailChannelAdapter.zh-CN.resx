@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A new alert has been detected." xml:space="preserve">
+      <data name="+{0} more applications — view all in AlertCenter" xml:space="preserve">
+    <value>+{0} 个应用 — 在 AlertCenter 中查看全部</value>
+  </data>
+  <data name="A new alert has been detected." xml:space="preserve">
     <value>检测到新的告警。</value>
   </data>
   <data name="A new incident has been reported." xml:space="preserve">
@@ -29,6 +32,15 @@
   </data>
   <data name="Action time (UTC): {0:O}" xml:space="preserve">
     <value>操作时间（UTC）：{0:O}</value>
+  </data>
+  <data name="All acknowledged" xml:space="preserve">
+    <value>全部已确认</value>
+  </data>
+  <data name="Application" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="By application" xml:space="preserve">
+    <value>按应用</value>
   </data>
   <data name="Channel test notification" xml:space="preserve">
     <value>频道测试通知</value>
@@ -69,8 +81,14 @@
   <data name="Escalated" xml:space="preserve">
     <value>已升级</value>
   </data>
+  <data name="Handover summary" xml:space="preserve">
+    <value>交接摘要</value>
+  </data>
   <data name="If the button does not work, open this link:" xml:space="preserve">
     <value>如果按钮无法使用，请打开此链接：</value>
+  </data>
+  <data name="If the buttons do not work, open these links:" xml:space="preserve">
+    <value>如果按钮无法使用，请打开以下链接：</value>
   </data>
   <data name="Incident ID" xml:space="preserve">
     <value>事件 ID</value>
@@ -114,6 +132,9 @@
   <data name="Mitigated" xml:space="preserve">
     <value>已缓解</value>
   </data>
+  <data name="My on-call shifts" xml:space="preserve">
+    <value>我的值班班次</value>
+  </data>
   <data name="New incident" xml:space="preserve">
     <value>新事件</value>
   </data>
@@ -131,6 +152,12 @@
   </data>
   <data name="On-call group: {0}" xml:space="preserve">
     <value>值班组：{0}</value>
+  </data>
+  <data name="On-call handover" xml:space="preserve">
+    <value>值班交接</value>
+  </data>
+  <data name="On-call shift" xml:space="preserve">
+    <value>值班班次</value>
   </data>
   <data name="On-call team" xml:space="preserve">
     <value>值班团队</value>
@@ -183,6 +210,9 @@
   <data name="Severity: {0}" xml:space="preserve">
     <value>严重程度：{0}</value>
   </data>
+  <data name="Team schedule" xml:space="preserve">
+    <value>团队排班</value>
+  </data>
   <data name="Test notification" xml:space="preserve">
     <value>测试通知</value>
   </data>
@@ -210,8 +240,26 @@
   <data name="Title: {0}" xml:space="preserve">
     <value>标题：{0}</value>
   </data>
+  <data name="Unacknowledged" xml:space="preserve">
+    <value>未确认</value>
+  </data>
+  <data name="Unresolved" xml:space="preserve">
+    <value>未解决</value>
+  </data>
   <data name="Unresolved incident handover" xml:space="preserve">
     <value>交接：未处理事故汇总</value>
+  </data>
+  <data name="Unresolved incidents" xml:space="preserve">
+    <value>未解决事件</value>
+  </data>
+  <data name="View unresolved incidents" xml:space="preserve">
+    <value>查看未解决事件</value>
+  </data>
+  <data name="You are now on call. Review the unresolved incidents below." xml:space="preserve">
+    <value>您现在已接手值班。请查看下方未解决的事件。</value>
+  </data>
+  <data name="{0} unacknowledged" xml:space="preserve">
+    <value>{0} 个未确认</value>
   </data>
 
 </root>
