@@ -211,7 +211,8 @@ public class OnCallMaintenanceWorker(IServiceScopeFactory scopes, ILogger<OnCall
                 }
                 var visible = incidents.Where(incident => applicationIds.Contains(incident.ApplicationId)).ToList();
                 if (visible.Count == 0) continue;
-                var summary = BuildHandoverSummary(visible, baseUrl, localizer);
+                var data = BuildHandoverData(group, visible);
+                var summary = BuildHandoverSummary(data, baseUrl, localizer);
                 var body = BuildHandoverBody(group, shift, summary, baseUrl, localizer);
                 db.PushDeliveries.Add(new PushDelivery
                 {
@@ -221,7 +222,7 @@ public class OnCallMaintenanceWorker(IServiceScopeFactory scopes, ILogger<OnCall
                         GroupId = group.Id, GroupName = group.Name, ShiftId = shift.Id, StartsAtUtc = shift.StartsAtUtc,
                         // 十六进制时间戳区分重新加入的交接，并在最长 UserId 下保持 key 不超过 500 字符。
                         EndsAtUtc = shift.EndsAtUtc, NotificationAtUtc = shift.StartsAtUtc, HandoverKey = $"{key}:{now.Ticks:x}",
-                        HandoverContent = body, Recipients = [new OnCallEmailRecipient
+                        HandoverContent = body, HandoverDataJson = data.ToJson(), Recipients = [new OnCallEmailRecipient
                             { UserId = person.UserId, DisplayName = person.User.DisplayName, Email = person.User.Email }]
                     }
                 });
@@ -233,28 +234,52 @@ public class OnCallMaintenanceWorker(IServiceScopeFactory scopes, ILogger<OnCall
 
     private const int HandoverApplicationLimit = 20;
 
-    private static string BuildHandoverSummary(List<HandoverIncident> incidents, string baseUrl, IStringLocalizer localizer)
+    private static OnCallHandoverData BuildHandoverData(OnCallGroup group, List<HandoverIncident> incidents)
     {
-        var levels = string.Join(" · ", incidents.GroupBy(incident => incident.Level)
+        var zoneId = TimeZoneInfo.TryFindSystemTimeZoneById(group.TimeZoneId, out _) ? group.TimeZoneId : TimeZoneInfo.Utc.Id;
+        var severities = incidents.GroupBy(incident => incident.Level)
             .OrderBy(level => level.Key, StringComparer.Ordinal)
-            .Select(level => $"{level.Key.ToUpperInvariant()} {level.Count()}"));
+            .Select(level => new OnCallHandoverSeverityCount(level.Key, level.Count()))
+            .ToList();
         var applications = incidents.GroupBy(incident => new { incident.ApplicationId, incident.ApplicationName })
-            .Select(application => new { application.Key, Count = application.Count() })
-            .OrderByDescending(application => application.Count)
-            .ThenBy(application => application.Key.ApplicationName, StringComparer.Ordinal)
-            .ThenBy(application => application.Key.ApplicationId).ToList();
+            .Select(application => new OnCallHandoverApplicationSummary(
+                application.Key.ApplicationId,
+                application.Key.ApplicationName,
+                application.Count(),
+                application.Count(incident => !incident.IsAcknowledged),
+                application.GroupBy(incident => incident.Level)
+                    .OrderBy(level => level.Key, StringComparer.Ordinal)
+                    .Select(level => new OnCallHandoverSeverityCount(level.Key, level.Count()))
+                    .ToList()))
+            .OrderByDescending(application => application.TotalCount)
+            .ThenBy(application => application.ApplicationName, StringComparer.Ordinal)
+            .ThenBy(application => application.ApplicationId)
+            .ToList();
+        return new OnCallHandoverData(
+            zoneId,
+            incidents.Count,
+            incidents.Count(incident => !incident.IsAcknowledged),
+            severities,
+            applications.Take(HandoverApplicationLimit).ToList(),
+            Math.Max(0, applications.Count - HandoverApplicationLimit));
+    }
+
+    private static string BuildHandoverSummary(OnCallHandoverData data, string baseUrl, IStringLocalizer localizer)
+    {
+        var levels = string.Join(" · ", data.Severities
+            .Select(level => $"{level.Level.ToUpperInvariant()} {level.Count}"));
         var summary = new StringBuilder()
             .AppendLine(localizer["Unresolved incidents: {0} total ({1}), {2} unacknowledged",
-                incidents.Count, levels, incidents.Count(incident => !incident.IsAcknowledged)].Value)
+                data.TotalCount, levels, data.UnacknowledgedCount].Value)
             .AppendLine()
             .AppendLine(localizer["View by application:"].Value);
-        foreach (var application in applications.Take(HandoverApplicationLimit))
+        foreach (var application in data.Applications)
         {
-            var label = localizer["{0} ({1} incidents)", application.Key.ApplicationName, application.Count].Value;
-            summary.AppendLine($"  {label}  {baseUrl}/Incidents?ApplicationId={application.Key.ApplicationId}");
+            var label = localizer["{0} ({1} incidents)", application.ApplicationName, application.TotalCount].Value;
+            summary.AppendLine($"  {label}  {baseUrl}/Incidents?ApplicationId={application.ApplicationId}");
         }
-        if (applications.Count > HandoverApplicationLimit)
-            summary.AppendLine(localizer["{0} more applications", applications.Count - HandoverApplicationLimit].Value);
+        if (data.HiddenApplicationCount > 0)
+            summary.AppendLine(localizer["{0} more applications", data.HiddenApplicationCount].Value);
         return summary.ToString();
     }
 

@@ -172,12 +172,31 @@ public class EmailChannelAdapter(IEmailSender sender, IStringLocalizer<EmailChan
         }
     }
 
+    private Uri ResolvePublicBaseUri()
+    {
+        var baseUrl = options.Value.PublicBaseUrl;
+        if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var site) ||
+            site.Scheme is not ("https" or "http") || !string.IsNullOrEmpty(site.UserInfo) ||
+            !string.IsNullOrEmpty(site.Query) || !string.IsNullOrEmpty(site.Fragment))
+            throw new InvalidOperationException("Email:PublicBaseUrl must be an absolute HTTP(S) site URL.");
+        return new Uri(site.AbsoluteUri.TrimEnd('/') + "/");
+    }
+
     private EmailMessage CreateMessage(PushDelivery delivery, IReadOnlyList<string> recipients, IReadOnlyList<string> ccRecipients)
     {
-        if (delivery.OnCallEmail?.HandoverContent is { } summary)
-            return new(recipients, ccRecipients,
-                $"[AlertCenter] {localizer["Unresolved incident handover"]}: {SanitizeSubject(delivery.OnCallEmail.GroupName)}", summary)
-            { NotificationId = delivery.Id };
+        var siteRoot = ResolvePublicBaseUri();
+        if (delivery.OnCallEmail is { HandoverContent: { } summary } handoverSnapshot)
+        {
+            var handoverSubject = $"[AlertCenter] {localizer["Unresolved incident handover"]}: {SanitizeSubject(handoverSnapshot.GroupName)}";
+            var handoverData = OnCallHandoverData.TryDeserialize(handoverSnapshot.HandoverDataJson);
+            var handoverHtml = handoverData != null
+                ? RenderHandoverHtml(delivery, handoverSnapshot, handoverData, siteRoot, localizer)
+                : RenderHandoverFallbackHtml(delivery, handoverSnapshot, summary, siteRoot, localizer);
+            return new(recipients, ccRecipients, handoverSubject, summary, handoverHtml)
+            {
+                NotificationId = delivery.Id
+            };
+        }
         var message = delivery.Incident;
         var incidentEvent = delivery.IncidentEvent;
         var title = incidentEvent?.Type switch
@@ -203,13 +222,7 @@ public class EmailChannelAdapter(IEmailSender sender, IStringLocalizer<EmailChan
             ? $"[AlertCenter][{level}] {SanitizeSubject(title)}"
             : $"[Alert {level}][{action} #{incident.ShortId}] {SanitizeSubject(incident.Title)}";
         var incidentId = message?.Id ?? incidentEvent?.IncidentId;
-        var baseUrl = options.Value.PublicBaseUrl;
-        if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var site) ||
-            site.Scheme is not ("https" or "http") || !string.IsNullOrEmpty(site.UserInfo) ||
-            !string.IsNullOrEmpty(site.Query) || !string.IsNullOrEmpty(site.Fragment))
-            throw new InvalidOperationException("Email:PublicBaseUrl must be an absolute HTTP(S) site URL.");
-        var url = new Uri(new Uri(site.AbsoluteUri.TrimEnd('/') + "/"),
-            incidentId.HasValue ? $"Incidents/Details/{incidentId.Value}" : "").AbsoluteUri;
+        var url = new Uri(siteRoot, incidentId.HasValue ? $"Incidents/Details/{incidentId.Value}" : "").AbsoluteUri;
         var body = new StringBuilder()
             .AppendLine(Introduction(delivery, localizer))
             .AppendLine();
@@ -266,6 +279,188 @@ public class EmailChannelAdapter(IEmailSender sender, IStringLocalizer<EmailChan
     };
 
     private static string SanitizeSubject(string value) => value.Replace('\r', ' ').Replace('\n', ' ');
+
+    private static string HandoverAccentColor(IReadOnlyList<OnCallHandoverSeverityCount> severities)
+    {
+        if (severities.Any(item => item.Level.Equals("sev0", StringComparison.OrdinalIgnoreCase) ||
+            item.Level.Equals("sev1", StringComparison.OrdinalIgnoreCase)))
+            return "#b42318";
+        if (severities.Any(item => item.Level.Equals("sev2", StringComparison.OrdinalIgnoreCase)))
+            return "#b54708";
+        return "#175cd3";
+    }
+
+    private static (string Background, string Border, string Text) SeverityBadgePalette(string level)
+    {
+        if (level.Equals("sev0", StringComparison.OrdinalIgnoreCase) || level.Equals("sev1", StringComparison.OrdinalIgnoreCase))
+            return ("#fee2e2", "#fecaca", "#991b1b");
+        if (level.Equals("sev2", StringComparison.OrdinalIgnoreCase))
+            return ("#ffedd5", "#fed7aa", "#9a3412");
+        if (level.Equals("sev3", StringComparison.OrdinalIgnoreCase))
+            return ("#dbeafe", "#bfdbfe", "#1e40af");
+        return ("#f1f5f9", "#cbd5e1", "#334155");
+    }
+
+    private static string RenderSeverityPill(OnCallHandoverSeverityCount severity, bool compact)
+    {
+        var (bg, border, text) = SeverityBadgePalette(severity.Level);
+        var sizing = compact
+            ? "margin:2px 6px 2px 0;padding:2px 7px;font-size:11px;"
+            : "margin:2px 6px 2px 0;padding:4px 10px;font-size:12px;";
+        return $"<span style=\"display:inline-block;{sizing}background-color:{bg};border:1px solid {border};border-radius:999px;color:{text};font-weight:bold;line-height:1.4;\">{Encode(severity.Level.ToUpperInvariant())} &middot; {severity.Count}</span>";
+    }
+
+    private static string FormatShiftWindow(OnCallEmailSnapshot snapshot, string timeZoneId)
+    {
+        if (snapshot.StartsAtUtc is not { } startsAt || snapshot.EndsAtUtc is not { } endsAt)
+            return string.Empty;
+        var zone = TimeZoneInfo.TryFindSystemTimeZoneById(timeZoneId, out var teamZone) ? teamZone : TimeZoneInfo.Utc;
+        var resolvedZoneId = teamZone == null ? zone.Id : timeZoneId;
+        string LocalTime(DateTime utc) => TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), zone)
+            .ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+        return $"{LocalTime(startsAt)} – {LocalTime(endsAt)} ({resolvedZoneId})";
+    }
+
+    private static string RenderHandoverHtml(PushDelivery delivery, OnCallEmailSnapshot snapshot, OnCallHandoverData data,
+        Uri siteRoot, IStringLocalizer localizer)
+    {
+        var accent = HandoverAccentColor(data.Severities);
+        var incidentsUrl = new Uri(siteRoot, "Incidents").AbsoluteUri;
+        var myShiftsUrl = new Uri(siteRoot, "OnCall/Mine").AbsoluteUri;
+        var teamScheduleUrl = new Uri(siteRoot, $"OnCall/ScheduleDetails/{snapshot.GroupId}").AbsoluteUri;
+        var shiftWindow = FormatShiftWindow(snapshot, data.TimeZoneId);
+        var shiftBlock = !string.IsNullOrEmpty(shiftWindow) ? $$"""
+                <div style="margin:0 0 20px;padding:12px 16px;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+                    <div style="font-size:12px;line-height:1.4;color:#526579;">{{Encode(localizer["On-call shift"].Value)}}</div>
+                    <div style="margin-top:4px;font-size:14px;line-height:1.5;font-weight:bold;color:#102a43;">{{Encode(shiftWindow)}}</div>
+                </div>
+            """ : string.Empty;
+
+        var severityRow = data.Severities.Count > 0 ? $$"""
+                <tr><td colspan="2" bgcolor="#ffffff" style="padding:12px 16px;background-color:#ffffff;border-top:1px solid #e2e8f0;border-radius:0 0 8px 8px;">
+                    {{string.Concat(data.Severities.Select(item => RenderSeverityPill(item, compact: false)))}}
+                </td></tr>
+            """ : string.Empty;
+
+        var unackColor = data.UnacknowledgedCount > 0 ? "#b42318" : "#15803d";
+
+        var appRows = new StringBuilder();
+        foreach (var app in data.Applications)
+        {
+            var appUrl = new Uri(siteRoot, $"Incidents?ApplicationId={app.ApplicationId}").AbsoluteUri;
+            var appPills = string.Concat(app.Severities.Select(item => RenderSeverityPill(item, compact: true)));
+            var unackTag = app.UnacknowledgedCount > 0
+                ? $"<span style=\"display:inline-block;margin:2px 0;font-size:12px;line-height:1.4;color:#b42318;font-weight:bold;\">{Encode(string.Format(CultureInfo.InvariantCulture, localizer["{0} unacknowledged"].Value, app.UnacknowledgedCount))}</span>"
+                : $"<span style=\"display:inline-block;margin:2px 0;font-size:12px;line-height:1.4;color:#15803d;\">{Encode(localizer["All acknowledged"].Value)}</span>";
+            appRows.Append($$"""
+                <tr style="border-top:1px solid #e2e8f0;">
+                    <td bgcolor="#ffffff" style="padding:12px 14px;vertical-align:top;background-color:#ffffff;border-top:1px solid #e2e8f0;overflow-wrap:anywhere;word-break:break-word;">
+                        <a href="{{Encode(appUrl)}}" style="color:{{accent}};font-size:14px;font-weight:bold;text-decoration:none;line-height:1.4;">{{Encode(app.ApplicationName)}}</a>
+                        <div style="margin-top:6px;line-height:1.6;">{{appPills}}{{unackTag}}</div>
+                    </td>
+                    <td bgcolor="#ffffff" align="right" style="padding:12px 14px;vertical-align:top;text-align:right;white-space:nowrap;background-color:#ffffff;border-top:1px solid #e2e8f0;">
+                        <a href="{{Encode(appUrl)}}" style="display:inline-block;padding:4px 10px;background-color:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;color:#102a43;font-size:14px;font-weight:bold;text-decoration:none;">{{app.TotalCount}}</a>
+                    </td>
+                </tr>
+                """);
+        }
+        if (data.HiddenApplicationCount > 0)
+        {
+            var moreLabel = string.Format(CultureInfo.InvariantCulture,
+                localizer["+{0} more applications — view all in AlertCenter"].Value, data.HiddenApplicationCount);
+            appRows.Append($$"""
+                <tr>
+                    <td colspan="2" bgcolor="#f8fafc" align="center" style="padding:10px 14px;background-color:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.5;text-align:center;">
+                        <a href="{{Encode(incidentsUrl)}}" style="color:{{accent}};font-weight:bold;text-decoration:none;">{{Encode(moreLabel)}}</a>
+                    </td>
+                </tr>
+                """);
+        }
+
+        // Tables and inline styles also work when email clients strip stylesheets.
+        // Encode every external value; only the markup in this renderer is trusted.
+        return $$"""
+            <!doctype html>
+            <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+            <body style="margin:0;padding:0;background-color:#f1f5f9;color:#172b4d;font-family:Arial,Helvetica,sans-serif;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f1f5f9;"><tr><td align="center" style="padding:24px 12px;">
+            <table role="presentation" width="640" bgcolor="#ffffff" cellspacing="0" cellpadding="0" style="width:100%;max-width:640px;background-color:#ffffff;border:1px solid #dce3ed;border-radius:12px;">
+            <tr><td style="padding:24px 28px;background-color:{{accent}};border-radius:12px 12px 0 0;color:#ffffff;font-size:20px;font-weight:bold;">AlertCenter · {{Encode(localizer["Unresolved incident handover"].Value)}}</td></tr>
+            <tr><td bgcolor="#ffffff" style="padding:28px;background-color:#ffffff;color:#172b4d;">
+                <span style="display:inline-block;padding:6px 12px;background-color:{{accent}};border-radius:6px;color:#ffffff;font-size:12px;font-weight:bold;">{{Encode(localizer["On-call handover"].Value)}}</span>
+                <h1 style="margin:16px 0 8px;font-size:24px;line-height:1.35;color:#102a43;overflow-wrap:anywhere;word-break:break-word;">{{Encode(snapshot.GroupName)}}</h1>
+                <p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#526579;">{{Encode(localizer["You are now on call. Review the unresolved incidents below."].Value)}}</p>
+                {{shiftBlock}}
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:0;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:20px;">
+                    <tr>
+                        <td width="50%" bgcolor="#f8fafc" style="width:50%;padding:16px;background-color:#f8fafc;border-right:1px solid #e2e8f0;vertical-align:top;">
+                            <div style="font-size:12px;line-height:1.4;color:#526579;">{{Encode(localizer["Unresolved incidents"].Value)}}</div>
+                            <div style="margin-top:4px;font-size:28px;line-height:1.2;font-weight:bold;color:#102a43;">{{data.TotalCount}}</div>
+                        </td>
+                        <td width="50%" bgcolor="#f8fafc" style="width:50%;padding:16px;background-color:#f8fafc;vertical-align:top;">
+                            <div style="font-size:12px;line-height:1.4;color:#526579;">{{Encode(localizer["Unacknowledged"].Value)}}</div>
+                            <div style="margin-top:4px;font-size:28px;line-height:1.2;font-weight:bold;color:{{unackColor}};">{{data.UnacknowledgedCount}}</div>
+                        </td>
+                    </tr>
+                    {{severityRow}}
+                </table>
+                <div style="margin:0 0 6px;">
+                    <a href="{{Encode(incidentsUrl)}}" style="display:inline-block;margin:0 8px 10px 0;padding:12px 20px;background-color:{{accent}};border:1px solid {{accent}};border-radius:6px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;">{{Encode(localizer["View unresolved incidents"].Value)}}</a>
+                    <a href="{{Encode(myShiftsUrl)}}" style="display:inline-block;margin:0 8px 10px 0;padding:12px 16px;background-color:#ffffff;border:1px solid #cbd5e1;border-radius:6px;color:#334155;text-decoration:none;font-size:14px;font-weight:bold;">{{Encode(localizer["My on-call shifts"].Value)}}</a>
+                    <a href="{{Encode(teamScheduleUrl)}}" style="display:inline-block;margin:0 0 10px 0;padding:12px 16px;background-color:#ffffff;border:1px solid #cbd5e1;border-radius:6px;color:#334155;text-decoration:none;font-size:14px;font-weight:bold;">{{Encode(localizer["Team schedule"].Value)}}</a>
+                </div>
+                <h2 style="margin:22px 0 10px;font-size:14px;line-height:1.5;color:#102a43;">{{Encode(localizer["By application"].Value)}}</h2>
+                <table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;font-size:14px;line-height:1.5;">
+                    <tr>
+                        <th scope="col" align="left" bgcolor="#f8fafc" style="padding:10px 14px;background-color:#f8fafc;color:#526579;font-size:12px;font-weight:bold;text-align:left;">{{Encode(localizer["Application"].Value)}}</th>
+                        <th scope="col" align="right" bgcolor="#f8fafc" style="padding:10px 14px;background-color:#f8fafc;color:#526579;font-size:12px;font-weight:bold;text-align:right;white-space:nowrap;">{{Encode(localizer["Unresolved"].Value)}}</th>
+                    </tr>
+                    {{appRows}}
+                </table>
+                <p style="margin:24px 0 8px;font-size:12px;line-height:1.6;color:#526579;">{{Encode(localizer["If the buttons do not work, open these links:"].Value)}}<br>
+                    {{Encode(localizer["My on-call shifts"].Value)}}: <a href="{{Encode(myShiftsUrl)}}" style="color:{{accent}};overflow-wrap:anywhere;word-break:break-all;">{{Encode(myShiftsUrl)}}</a><br>
+                    {{Encode(localizer["Team schedule"].Value)}}: <a href="{{Encode(teamScheduleUrl)}}" style="color:{{accent}};overflow-wrap:anywhere;word-break:break-all;">{{Encode(teamScheduleUrl)}}</a>
+                </p>
+            </td></tr>
+            <tr><td style="padding:18px 28px;background-color:#f8fafc;border-top:1px solid #e2e8f0;border-radius:0 0 12px 12px;font-size:11px;line-height:1.8;color:#526579;overflow-wrap:anywhere;word-break:break-all;">
+                {{Encode(localizer["On-call team"].Value)}}: {{Encode(snapshot.GroupName)}}<br>{{Encode(localizer["Delivery ID"].Value)}}: {{delivery.Id}}
+            </td></tr>
+            </table>
+            </td></tr></table>
+            </body></html>
+            """;
+    }
+
+    private static string RenderHandoverFallbackHtml(PushDelivery delivery, OnCallEmailSnapshot snapshot, string summary,
+        Uri siteRoot, IStringLocalizer localizer)
+    {
+        const string accent = "#175cd3";
+        var myShiftsUrl = new Uri(siteRoot, "OnCall/Mine").AbsoluteUri;
+        var teamScheduleUrl = new Uri(siteRoot, $"OnCall/ScheduleDetails/{snapshot.GroupId}").AbsoluteUri;
+        return $$"""
+            <!doctype html>
+            <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+            <body style="margin:0;padding:0;background-color:#f1f5f9;color:#172b4d;font-family:Arial,Helvetica,sans-serif;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f1f5f9;"><tr><td align="center" style="padding:24px 12px;">
+            <table role="presentation" width="640" bgcolor="#ffffff" cellspacing="0" cellpadding="0" style="width:100%;max-width:640px;background-color:#ffffff;border:1px solid #dce3ed;border-radius:12px;">
+            <tr><td style="padding:24px 28px;background-color:{{accent}};border-radius:12px 12px 0 0;color:#ffffff;font-size:20px;font-weight:bold;">AlertCenter · {{Encode(localizer["Unresolved incident handover"].Value)}}</td></tr>
+            <tr><td bgcolor="#ffffff" style="padding:28px;background-color:#ffffff;color:#172b4d;">
+                <span style="display:inline-block;padding:6px 12px;background-color:{{accent}};border-radius:6px;color:#ffffff;font-size:12px;font-weight:bold;">{{Encode(localizer["On-call handover"].Value)}}</span>
+                <h1 style="margin:16px 0 12px;font-size:24px;line-height:1.35;color:#102a43;overflow-wrap:anywhere;word-break:break-word;">{{Encode(snapshot.GroupName)}}</h1>
+                <div style="margin:0 0 8px;">
+                    <a href="{{Encode(myShiftsUrl)}}" style="display:inline-block;margin:0 8px 10px 0;padding:12px 18px;background-color:{{accent}};border:1px solid {{accent}};border-radius:6px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;">{{Encode(localizer["My on-call shifts"].Value)}}</a>
+                    <a href="{{Encode(teamScheduleUrl)}}" style="display:inline-block;margin:0 0 10px 0;padding:12px 16px;background-color:#ffffff;border:1px solid #cbd5e1;border-radius:6px;color:#334155;text-decoration:none;font-size:14px;font-weight:bold;">{{Encode(localizer["Team schedule"].Value)}}</a>
+                </div>
+                {{Section(localizer["Handover summary"].Value, summary)}}
+            </td></tr>
+            <tr><td style="padding:18px 28px;background-color:#f8fafc;border-top:1px solid #e2e8f0;border-radius:0 0 12px 12px;font-size:11px;line-height:1.8;color:#526579;overflow-wrap:anywhere;word-break:break-all;">
+                {{Encode(localizer["On-call team"].Value)}}: {{Encode(snapshot.GroupName)}}<br>{{Encode(localizer["Delivery ID"].Value)}}: {{delivery.Id}}
+            </td></tr>
+            </table>
+            </td></tr></table>
+            </body></html>
+            """;
+    }
 
     private static string RenderHtml(PushDelivery delivery, string title, string level, string url,
         IStringLocalizer localizer, IReadOnlyList<KeyValuePair<string, string>> context)
