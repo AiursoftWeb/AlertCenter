@@ -300,11 +300,11 @@ else
                         {
                             @if (snapshot.ChannelType == "sms")
                             {
-                                <p class="mb-0 text-break">SMS：@string.Join("; ", snapshot.Recipients.Where(recipient => !string.IsNullOrWhiteSpace(recipient.PhoneNumber)).Select(recipient => Aiursoft.AlertCenter.Services.SmsChannelAdapter.MaskPhoneNumber(recipient.PhoneNumber)).Distinct(StringComparer.Ordinal))</p>
+                                <p class="mb-0 text-break">SMS：@string.Join("; ", snapshot.Recipients.Where(recipient => !string.IsNullOrWhiteSpace(recipient.PhoneNumber)).Select(recipient => SmsChannelAdapter.MaskPhoneNumber(recipient.PhoneNumber)).Distinct(StringComparer.Ordinal))</p>
                             }
                             else if (snapshot.ChannelType == "voice")
                             {
-                                <p class="mb-0 text-break">@Localizer["Phone"]：@string.Join("; ", snapshot.Recipients.Where(recipient => !string.IsNullOrWhiteSpace(recipient.PhoneNumber)).Select(recipient => Aiursoft.AlertCenter.Services.SmsChannelAdapter.MaskPhoneNumber(recipient.PhoneNumber)).Distinct(StringComparer.Ordinal))</p>
+                                <p class="mb-0 text-break">@Localizer["Phone"]：@string.Join("; ", snapshot.Recipients.Where(recipient => !string.IsNullOrWhiteSpace(recipient.PhoneNumber)).Select(recipient => SmsChannelAdapter.MaskPhoneNumber(recipient.PhoneNumber)).Distinct(StringComparer.Ordinal))</p>
                             }
                             else
                             {
