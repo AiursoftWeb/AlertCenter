@@ -505,6 +505,9 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
                     b.Property<string>("HandoverContent")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("HandoverDataJson")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("HandoverKey")
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");

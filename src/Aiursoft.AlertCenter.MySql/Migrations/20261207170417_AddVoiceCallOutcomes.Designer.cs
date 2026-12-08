@@ -510,6 +510,9 @@ namespace Aiursoft.AlertCenter.MySql.Migrations
                     b.Property<string>("HandoverContent")
                         .HasColumnType("longtext");
 
+                    b.Property<string>("HandoverDataJson")
+                        .HasColumnType("longtext");
+
                     b.Property<string>("HandoverKey")
                         .HasMaxLength(500)
                         .HasColumnType("varchar(500)");
