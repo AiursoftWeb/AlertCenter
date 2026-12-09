@@ -21,6 +21,12 @@
       <data name="Acknowledged" xml:space="preserve">
     <value>تم الإقرار</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>تمت الموافقة في</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>وقت الإقرار (الأحدث أولاً)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>الإقرار</value>
   </data>
@@ -117,6 +123,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>غير مسجّل</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>حدث</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>حدثت في</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>وقت الحدوث (الأحدث أولاً)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>OCE الأصلي المناوب</value>
   </data>
@@ -132,6 +147,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>الصفحة السابقة</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>استُلم</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>تاريخ الاستلام</value>
   </data>
@@ -140,6 +158,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>استُلم حتى (توقيت عالمي منسق، شامل)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>وقت الاستلام (الأحدث أولاً)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>إعادة تعيين عوامل التصفية</value>
@@ -150,11 +171,23 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>تم الحل (تم الحل)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>تم الحل في</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>وقت الحل (الأحدث أولاً)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>بحث</value>
   </data>
   <data name="Search incident titles, content, or applications..." xml:space="preserve">
     <value>ابحث في عناوين الحوادث أو محتواها أو التطبيقات...</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>الشدة (الأعلى أولاً)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>ترتيب حسب</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>التطبيق المصدر</value>
@@ -170,6 +203,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>غير مُعالَج</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>غير المحلولة أولاً (الأحدث أولاً)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>ليس لديك أي حوادث مسندة إليك</value>

@@ -21,6 +21,12 @@
       <data name="Acknowledged" xml:space="preserve">
     <value>Подтверждено</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>Подтверждено в</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>Время подтверждения (новые сверху)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Подтверждение</value>
   </data>
@@ -117,6 +123,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>Не записано</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>Произошло</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>Время возникновения</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>Время возникновения (сначала новые)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>Изначально дежурный OCE</value>
   </data>
@@ -132,6 +147,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>Предыдущая страница</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>Получено</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>Получено</value>
   </data>
@@ -140,6 +158,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>Получено до (UTC, включительно)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>Время получения (сначала новые)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Сбросить фильтры</value>
@@ -150,11 +171,23 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Решён (Решён)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>Решено в</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>Время разрешения (новые сверху)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Поиск</value>
   </data>
   <data name="Search incident titles, content, or applications..." xml:space="preserve">
     <value>Поиск по заголовкам инцидентов, содержимому или приложениям...</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>Критичность (самая высокая в начале)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Сортировать по</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>Исходное приложение</value>
@@ -170,6 +203,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>Не устранено</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>Сначала нерешённые (сначала новые)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>У вас нет назначенных инцидентов</value>

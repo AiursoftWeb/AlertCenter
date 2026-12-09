@@ -21,6 +21,12 @@
       <data name="Acknowledged" xml:space="preserve">
     <value>Bevestigd</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>Erkend om</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>Bevestigingstijd (nieuwste eerst)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Bevestiging</value>
   </data>
@@ -117,6 +123,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>Niet geregistreerd</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>Voorgevallen</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>Voorgevallen op</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>Voorgevallen tijd (nieuwste eerst)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>Oorspronkelijke on-call OCE</value>
   </data>
@@ -132,6 +147,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>Vorige pagina</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>Ontvangen</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>Ontvangen op</value>
   </data>
@@ -140,6 +158,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>Ontvangen t/m (UTC, inclusief)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>Ontvangsttijd (nieuwste eerst)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Filters resetten</value>
@@ -150,11 +171,23 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Opgelost (Resolved)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>Opgelost op</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>Opgelost op (nieuwste eerst)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Zoeken</value>
   </data>
   <data name="Search incident titles, content, or applications..." xml:space="preserve">
     <value>Zoek incidenttitels, inhoud of toepassingen...</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>Ernst (hoogste eerst)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Sorteren op</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>Bronapplicatie</value>
@@ -170,6 +203,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>Niet afgehandeld</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>Ongeoplost eerst (nieuwste eerst)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>U hebt geen incidenten toegewezen gekregen</value>

@@ -21,6 +21,12 @@
       <data name="Acknowledged" xml:space="preserve">
     <value>Recunoscut</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>Recunoscut la</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>Timp de recunoaștere (cele mai recente mai întâi)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Confirmare</value>
   </data>
@@ -117,6 +123,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>Neînregistrat</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>Apetut</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>Apetut la</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>Timp de apariție (cele mai recente mai întâi)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>OCE original de gardă</value>
   </data>
@@ -132,6 +147,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>Pagina anterioară</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>Primit</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>Primit la</value>
   </data>
@@ -140,6 +158,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>Primit până la (UTC, inclusiv)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>Timp de primire (cele mai noi mai întâi)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Resetează filtrele</value>
@@ -150,11 +171,23 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Rezolvat (Rezolvat)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>Rezolvat la</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>Timp de rezolvare (cele mai recente mai întâi)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Căutare</value>
   </data>
   <data name="Search incident titles, content, or applications..." xml:space="preserve">
     <value>Căutați în titlurile, conținutul sau aplicațiile incidentelor...</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>Severitate (cea mai mare prima)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Sortează după</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>Aplicația sursă</value>
@@ -170,6 +203,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>Nemitigat</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>Nerezolvate prima (cele mai noi primele)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>Nu aveți incidente atribuite</value>

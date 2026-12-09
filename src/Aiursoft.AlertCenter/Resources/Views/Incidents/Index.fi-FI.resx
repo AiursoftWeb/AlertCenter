@@ -21,6 +21,12 @@
       <data name="Acknowledged" xml:space="preserve">
     <value>Vastaanotettu</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>Tunnustettu</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>Vastaanottamisaika (uusin ensin)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Kuittaus</value>
   </data>
@@ -117,6 +123,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>Ei kirjattu</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>Tapahtunut</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>Tapahtunut</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>Tapahtuma-aika (uusin ensin)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>Alkuperäinen OCE-päivystäjä</value>
   </data>
@@ -132,6 +147,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>Edellinen sivu</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>Vastaanotettu</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>Vastaanotettu</value>
   </data>
@@ -140,6 +158,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>Vastaanotettu päivämäärään asti (UTC, mukaan lukien)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>Vastaanottamisaika (uusin ensin)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Tyhjennä suodattimet</value>
@@ -150,11 +171,23 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Ratkaistu (Ratkaistu)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>Ratkaistu</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>Ratkaistu aika (uusin ensin)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Haku</value>
   </data>
   <data name="Search incident titles, content, or applications..." xml:space="preserve">
     <value>Hae häiriöiden otsikoista, sisällöstä tai sovelluksista...</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>Vakavuus (korkein ensin)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Lajittele</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>Lähdesovellus</value>
@@ -170,6 +203,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>Käsittelemätön</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>Ratkomattomat ensin (uusimmat ensin)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>Sinulle ei ole osoitettu häiriötilanteita</value>
