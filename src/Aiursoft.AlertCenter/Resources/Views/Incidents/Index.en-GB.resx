@@ -27,6 +27,12 @@
   <data name="Acknowledged (Acked)" xml:space="preserve">
     <value>Acknowledged (Acked)</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>Acknowledged at</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>Acknowledged time (newest first)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Acknowledgement</value>
   </data>
@@ -126,6 +132,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>Not recorded</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>Occurred</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>Occurred at</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>Occurred time (newest first)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>Original on-call OCE</value>
   </data>
@@ -150,6 +165,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>Previous page</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>Received</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>Received at</value>
   </data>
@@ -158,6 +176,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>Received up to (UTC, inclusive)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>Received time (newest first)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Reset filters</value>
@@ -168,6 +189,12 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Resolved (Resolved)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>Resolved at</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>Resolved time (newest first)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Search</value>
   </data>
@@ -176,6 +203,12 @@
   </data>
   <data name="Service operating normally · No ongoing incidents" xml:space="preserve">
     <value>Service operating normally · No ongoing incidents</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>Severity (highest first)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Sort by</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>Source application</value>
@@ -206,6 +239,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>Not mitigated</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>Unresolved first (newest first)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>You have no assigned incidents</value>

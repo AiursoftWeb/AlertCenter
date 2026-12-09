@@ -27,6 +27,12 @@
   <data name="Acknowledged (Acked)" xml:space="preserve">
     <value>확인됨(Acked)</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>확인 시각</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>확인 시간 (최신순)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>확인</value>
   </data>
@@ -126,6 +132,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>기록되지 않음</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>발생</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>발생 시각</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>발생 시간 (최신순)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>원본 온콜 OCE</value>
   </data>
@@ -150,6 +165,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>이전 페이지</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>수신됨</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>수신 시각</value>
   </data>
@@ -158,6 +176,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>접수 종료일(UTC, 해당 일 포함)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>수신 시간 (최신순)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>필터 초기화</value>
@@ -168,6 +189,12 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>해결됨 (해결됨)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>해결된 시각</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>해결 시간 (최신순)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>검색</value>
   </data>
@@ -176,6 +203,12 @@
   </data>
   <data name="Service operating normally · No ongoing incidents" xml:space="preserve">
     <value>서비스가 정상적으로 운영 중입니다 · 진행 중인 인시던트가 없습니다</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>심각도 (높은 순)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>정렬 기준</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>원본 애플리케이션</value>
@@ -206,6 +239,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>미완화</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>미해결 우선 (최신순)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>할당이된 사건이 없습니다.</value>

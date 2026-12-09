@@ -27,6 +27,12 @@
   <data name="Acknowledged (Acked)" xml:space="preserve">
     <value>確認済み（Acked）</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>確認日時</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>確認済み時間（新しい順）</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>確認状況</value>
   </data>
@@ -126,6 +132,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>未記録</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>発生</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>発生時刻</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>発生時刻（新しい順）</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>元のオンコール担当 OCE</value>
   </data>
@@ -150,6 +165,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>前のページ</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>受信</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>受信日時</value>
   </data>
@@ -158,6 +176,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>受領日（UTC、日付を含む）</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>受信時刻（新しい順）</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>フィルターをリセット</value>
@@ -168,6 +189,12 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>解決済み（Resolved）</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>解決日時</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>解決日時（新しい順）</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>検索</value>
   </data>
@@ -176,6 +203,12 @@
   </data>
   <data name="Service operating normally · No ongoing incidents" xml:space="preserve">
     <value>サービスは正常に稼働中 · 現在、インシデントは発生していません</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>重大度（高い順）</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>並び替え</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>ソースアプリケーション</value>
@@ -206,6 +239,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>未対応</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>未解決優先（新しい順）</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>割り当てられたインシデントはありません</value>

@@ -21,6 +21,12 @@
       <data name="Acknowledged" xml:space="preserve">
     <value>Potwierdzone</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>Potwierdzone w</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>Czas potwierdzenia (najnowsze na początku)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Potwierdzenie</value>
   </data>
@@ -117,6 +123,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>Nie odnotowano</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>Wystąpił</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>Wystąpiło o</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>Czas wystąpienia (najnowsze na początku)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>Oryginalny dyżurny OCE</value>
   </data>
@@ -132,6 +147,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>Poprzednia strona</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>Otrzymano</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>Otrzymano</value>
   </data>
@@ -140,6 +158,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>Otrzymano do (UTC, włącznie)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>Czas otrzymania (najnowsze najpierw)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Wyczyść filtry</value>
@@ -150,11 +171,23 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Rozwiązano (Rozwiązano)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>Rozwiązano o</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>Czas rozwiązania (najnowsze pierwsze)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Szukaj</value>
   </data>
   <data name="Search incident titles, content, or applications..." xml:space="preserve">
     <value>Szukaj w tytułach i treści incydentów lub w aplikacjach...</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>Waga (najwyższa na początku)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Sortuj według</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>Aplikacja źródłowa</value>
@@ -170,6 +203,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>Nieopanowany</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>Nierozwiązane najpierw (najnowsze najpierw)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>Nie masz przypisanych incydentów</value>

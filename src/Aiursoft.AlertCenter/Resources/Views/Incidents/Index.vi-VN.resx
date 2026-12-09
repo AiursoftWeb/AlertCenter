@@ -27,6 +27,12 @@
   <data name="Acknowledged (Acked)" xml:space="preserve">
     <value>Đã xác nhận (Acked)</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>Đã xác nhận lúc</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>Thời gian xác nhận (mới nhất trước)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Xác nhận</value>
   </data>
@@ -126,6 +132,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>Chưa được ghi nhận</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>Xảy ra</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>Xảy ra lúc</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>Thời gian xảy ra (mới nhất trước)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>Nhân viên OCE trực ban ban đầu</value>
   </data>
@@ -150,6 +165,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>Trang trước</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>Đã nhận</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>Thời gian tiếp nhận</value>
   </data>
@@ -158,6 +176,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>Nhận đến (UTC, bao gồm)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>Thời gian nhận (mới nhất trước)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Đặt lại bộ lọc</value>
@@ -168,6 +189,12 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Đã giải quyết (Đã giải quyết)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>Đã giải quyết lúc</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>Thời gian đã giải quyết (mới nhất trước)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Tìm kiếm</value>
   </data>
@@ -176,6 +203,12 @@
   </data>
   <data name="Service operating normally · No ongoing incidents" xml:space="preserve">
     <value>Dịch vụ đang hoạt động bình thường · Không có sự cố nào đang diễn ra</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>Độ nghiêm trọng (cao nhất trước)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Sắp xếp theo</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>Ứng dụng nguồn</value>
@@ -206,6 +239,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>Chưa được xử lý</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>Chưa giải quyết trước (mới nhất trước)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>Bạn không có sự cố nào được phân công.</value>

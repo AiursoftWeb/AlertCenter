@@ -21,6 +21,12 @@
       <data name="Acknowledged" xml:space="preserve">
     <value>Onaylandı</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>Onaylandı</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>Onaylanma zamanı (en yeni önce)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Onay</value>
   </data>
@@ -117,6 +123,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>Kaydedilmedi</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>Oluşturuldu</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>Oluşma zamanı</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>Oluşma zamanı (en yeni önce)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>Başlangıçtaki nöbetçi OCE</value>
   </data>
@@ -132,6 +147,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>Önceki sayfa</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>Alındı</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>Alınma tarihi</value>
   </data>
@@ -140,6 +158,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>Alınan (UTC, dahil)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>Alınan zaman (en yeni önce)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Filtreleri Sıfırla</value>
@@ -150,11 +171,23 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Çözüldü (Çözüldü)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>Çözüldü</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>Çözüm zamanı (en yeni önce)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Ara</value>
   </data>
   <data name="Search incident titles, content, or applications..." xml:space="preserve">
     <value>Olay başlıklarını, içeriğini veya uygulamalarını arayın...</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>Önem Derecesi (en yüksek öncelikli)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Sıralama</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>Kaynak uygulama</value>
@@ -170,6 +203,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>Müdahale Edilmemiş</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>Çözülmemişler önce (en yeniler önce)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>Size atanmış bir olay yok</value>

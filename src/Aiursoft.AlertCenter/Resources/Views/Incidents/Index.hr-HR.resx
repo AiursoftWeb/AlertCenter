@@ -21,6 +21,12 @@
       <data name="Acknowledged" xml:space="preserve">
     <value>Potvrđeno</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>Prepoznato u</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>Vrijeme potvrde (najnovije prvo)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Potvrda</value>
   </data>
@@ -114,6 +120,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>Nije zabilježeno</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>Dogodilo se</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>Dogodilo se u</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>Vrijeme nastanka (najnovije prvo)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>Originalni on-call OCE</value>
   </data>
@@ -129,6 +144,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>Prethodna stranica</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>Primljeno</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>Primljeno u</value>
   </data>
@@ -137,6 +155,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>Primljeno do (UTC, uključivo)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>Vrijeme primitka (najnovije prvo)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Poništi filtre</value>
@@ -147,11 +168,23 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Riješeno (Riješeno)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>Riješeno u</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>Vrijeme rješavanja (najnovije prvo)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Pretraži</value>
   </data>
   <data name="Search incident titles, content, or applications..." xml:space="preserve">
     <value>Pretražite naslove, sadržaj ili aplikacije incidenta...</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>Ozbiljnost (najveća prva)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Sortiraj po</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>Izvorne aplikacije</value>
@@ -167,6 +200,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>Nemitigirano</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>Neriješeno prvo (najnovije prvo)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>Nemate dodijeljenih incidenata</value>

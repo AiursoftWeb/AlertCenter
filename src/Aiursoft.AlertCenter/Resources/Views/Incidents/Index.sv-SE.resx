@@ -21,6 +21,12 @@
       <data name="Acknowledged" xml:space="preserve">
     <value>Kvittens</value>
   </data>
+  <data name="Acknowledged at" xml:space="preserve">
+    <value>Bekräftad kl.</value>
+  </data>
+  <data name="Acknowledged time (newest first)" xml:space="preserve">
+    <value>Bekräftad tid (nyast först)</value>
+  </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Kvittering</value>
   </data>
@@ -117,6 +123,15 @@
   <data name="Not recorded" xml:space="preserve">
     <value>Inte registrerat</value>
   </data>
+  <data name="Occurred" xml:space="preserve">
+    <value>Hände</value>
+  </data>
+  <data name="Occurred at" xml:space="preserve">
+    <value>Hände kl.</value>
+  </data>
+  <data name="Occurred time (newest first)" xml:space="preserve">
+    <value>Tillträde (nyast först)</value>
+  </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>Ursprunglig on-call OCE</value>
   </data>
@@ -132,6 +147,9 @@
   <data name="Previous page" xml:space="preserve">
     <value>Föregående sida</value>
   </data>
+  <data name="Received" xml:space="preserve">
+    <value>Mottagen</value>
+  </data>
   <data name="Received at" xml:space="preserve">
     <value>Mottagen</value>
   </data>
@@ -140,6 +158,9 @@
   </data>
   <data name="Received through (UTC, inclusive)" xml:space="preserve">
     <value>Mottagen senast (UTC, inklusive)</value>
+  </data>
+  <data name="Received time (newest first)" xml:space="preserve">
+    <value>Mottagen tid (nyaste först)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Återställ filter</value>
@@ -150,11 +171,23 @@
   <data name="Resolved (Resolved)" xml:space="preserve">
     <value>Åtgärdad (Åtgärdad)</value>
   </data>
+  <data name="Resolved at" xml:space="preserve">
+    <value>Återställd kl.</value>
+  </data>
+  <data name="Resolved time (newest first)" xml:space="preserve">
+    <value>Återställd tid (nyast först)</value>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Sök</value>
   </data>
   <data name="Search incident titles, content, or applications..." xml:space="preserve">
     <value>Sök i incidenttitlar, innehåll eller applikationer...</value>
+  </data>
+  <data name="Severity (highest first)" xml:space="preserve">
+    <value>Allvarlighetsgrad (högsta först)</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>Sortera efter</value>
   </data>
   <data name="Source application" xml:space="preserve">
     <value>Källtillämpning</value>
@@ -170,6 +203,9 @@
   </data>
   <data name="Unmitigated" xml:space="preserve">
     <value>Oåtgärdad</value>
+  </data>
+  <data name="Unresolved first (newest first)" xml:space="preserve">
+    <value>Olöst först (nyast först)</value>
   </data>
   <data name="You have no assigned incidents" xml:space="preserve">
     <value>Du har inga tilldelade incidenter</value>
