@@ -116,14 +116,16 @@ internal sealed class PersonalListHandler : PersonalCommandHandler
     private readonly Option<string?> _keyword = new("--keyword");
     private readonly Option<bool> _mine = new("--mine") { Description = "Show only incidents assigned to you." };
     private readonly Option<bool> _allVisible = new("--all-visible") { Description = "Also include applications where you only have view access." };
+    private readonly Option<string?> _sort = new("--sort") { Description = "occurred-desc (default), received-desc, severity-desc, acked-desc, resolved-desc, or active-first." };
     protected override string Name => "list";
     protected override string Description => "List incidents across applications you can handle.";
-    protected override IEnumerable<Option> PersonalOptions() => [_page, _status, _applicationId, _level, _keyword, _mine, _allVisible];
+    protected override IEnumerable<Option> PersonalOptions() => [_page, _status, _applicationId, _level, _keyword, _mine, _allVisible, _sort];
     protected override async Task<AiurResponse> InvokeAsync(AlertCenterPersonalClient client, ParseResult context) =>
         await client.ListAsync(new PersonalIncidentQuery
         {
             Page = context.GetValue(_page), Status = context.GetValue(_status)!, ApplicationId = context.GetValue(_applicationId),
-            Level = context.GetValue(_level), Keyword = context.GetValue(_keyword), OnlyMine = context.GetValue(_mine), AllVisible = context.GetValue(_allVisible)
+            Level = context.GetValue(_level), Keyword = context.GetValue(_keyword), OnlyMine = context.GetValue(_mine),
+            AllVisible = context.GetValue(_allVisible), Sort = context.GetValue(_sort)
         });
 }
 

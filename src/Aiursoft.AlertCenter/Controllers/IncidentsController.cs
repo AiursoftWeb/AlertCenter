@@ -41,7 +41,7 @@ public class IncidentsController(TemplateDbContext db, IApplicationAccessService
         };
         if (!ModelState.IsValid) return this.StackView(model, nameof(Index));
         var incidents = await FilterIncidents(filter.Level == null ? visibleIncidents : accessibleIncidents, filter)
-            .OrderBy(incident => incident.Status == Incident.Resolved).ThenByDescending(incident => incident.ReceivedAtUtc).ThenByDescending(incident => incident.Id)
+            .ApplySort(filter.Sort)
             .Skip((filter.Page - 1) * 20).Take(21)
             .ToListAsync(cancellationToken);
         model.Incidents = incidents.Take(20).ToList();

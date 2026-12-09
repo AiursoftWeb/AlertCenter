@@ -67,6 +67,7 @@ public sealed class MobileIncidentQuery
     [RegularExpression("^(all|new|mitigated|resolved)$")] public string Status { get; set; } = "new";
     [RegularExpression("^(sev[0-4]|lte-sev[1-4])$")] public string? Level { get; set; }
     public bool? Acknowledged { get; set; }
+    [RegularExpression(IncidentSortOptions.ValidationPattern)] public string? Sort { get; set; }
 }
 
 public sealed class MobileIncidentsResponse : AiurResponse

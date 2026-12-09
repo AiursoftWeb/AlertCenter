@@ -142,6 +142,63 @@ public sealed class PersonalApiKeyTests : TestBase
     }
 
     [TestMethod]
+    public async Task PersonalListDefaultsToOccurredAtDescAndSupportsSortOption()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var baseTime = new DateTime(2026, 9, 13, 6, 0, 0, DateTimeKind.Utc);
+        Incident incResolved, incNew, incMitigated;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var accountId = (await db.Users.SingleAsync(user => user.Email == email)).Id;
+            var app = new SourceApplication { Name = "Personal sort app", OwnerId = accountId };
+            incResolved = new Incident
+            {
+                Application = app, Title = "Resolved newest occurred", Level = "sev2", Status = Incident.Resolved,
+                OccurredAtUtc = baseTime.AddMinutes(30), ReceivedAtUtc = baseTime.AddMinutes(31),
+                AcknowledgedAtUtc = baseTime.AddMinutes(35), ResolvedAtUtc = baseTime.AddMinutes(40)
+            };
+            incNew = new Incident
+            {
+                Application = app, Title = "New delayed received", Level = "sev3", Status = Incident.New,
+                OccurredAtUtc = baseTime.AddMinutes(10), ReceivedAtUtc = baseTime.AddMinutes(50)
+            };
+            incMitigated = new Incident
+            {
+                Application = app, Title = "Mitigated highest severity", Level = "sev0", Status = Incident.Mitigated,
+                OccurredAtUtc = baseTime.AddMinutes(20), ReceivedAtUtc = baseTime.AddMinutes(21),
+                AcknowledgedAtUtc = baseTime.AddMinutes(45)
+            };
+            db.Incidents.AddRange(incResolved, incNew, incMitigated);
+            await db.SaveChangesAsync();
+        }
+
+        var (_, key) = await CreateKey(canHandle: true);
+        CollectionAssert.AreEqual(
+            new[] { incResolved.Id, incMitigated.Id, incNew.Id },
+            ReadIds(Json(await RunCli(key, "list", "--status", "all"))));
+        CollectionAssert.AreEqual(
+            new[] { incNew.Id, incResolved.Id, incMitigated.Id },
+            ReadIds(Json(await RunCli(key, "list", "--status", "all", "--sort", IncidentSortOptions.ReceivedDesc))));
+        CollectionAssert.AreEqual(
+            new[] { incMitigated.Id, incResolved.Id, incNew.Id },
+            ReadIds(Json(await RunCli(key, "list", "--status", "all", "--sort", IncidentSortOptions.SeverityDesc))));
+        CollectionAssert.AreEqual(
+            new[] { incMitigated.Id, incResolved.Id, incNew.Id },
+            ReadIds(Json(await RunCli(key, "list", "--status", "all", "--sort", IncidentSortOptions.AckedDesc))));
+        CollectionAssert.AreEqual(
+            new[] { incResolved.Id, incMitigated.Id, incNew.Id },
+            ReadIds(Json(await RunCli(key, "list", "--status", "all", "--sort", IncidentSortOptions.ResolvedDesc))));
+        CollectionAssert.AreEqual(
+            new[] { incMitigated.Id, incNew.Id, incResolved.Id },
+            ReadIds(Json(await RunCli(key, "list", "--status", "all", "--sort", IncidentSortOptions.ActiveFirst))));
+
+        var invalid = await RunCli(key, "list", "--status", "all", "--sort", "invalid");
+        Assert.AreNotEqual(0, invalid.ProgramReturn);
+        Assert.Contains("InvalidInput", invalid.StdErr);
+    }
+
+    [TestMethod]
     public async Task PersonalCommentRecordsRealAuthorWithoutChangingStateOrBypassingPermissions()
     {
         var (email, _) = await RegisterAndLoginAsync();

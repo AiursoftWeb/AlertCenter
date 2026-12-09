@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
+using Aiursoft.AlertCenter.SDK.Models;
 using Microsoft.Extensions.Localization;
 
 namespace Aiursoft.AlertCenter.Models;
@@ -18,6 +19,8 @@ public class IncidentFilter : IValidatableObject
     public string? Level { get; set; }
     public DateOnly? FromDate { get; set; }
     public DateOnly? ToDate { get; set; }
+    [RegularExpression(IncidentSortOptions.ValidationPattern, ErrorMessage = "Please select a valid sort order.")]
+    public string? Sort { get; set; }
 
     public void Normalize()
     {
@@ -29,6 +32,7 @@ public class IncidentFilter : IValidatableObject
             Acknowledged = true;
         }
         Status ??= "all";
+        Sort = IncidentSortOptions.Normalize(Sort);
     }
 
     public Dictionary<string, string?> ToRouteValues(int? page = null)
@@ -43,6 +47,7 @@ public class IncidentFilter : IValidatableObject
         if (OnlyMine) values["onlyMine"] = "true";
         if (Acknowledged.HasValue) values["acknowledged"] = Acknowledged.Value ? "true" : "false";
         if (Status is not (null or "all")) values["status"] = Status;
+        if (Sort is not (null or IncidentSortOptions.OccurredDesc)) values["sort"] = Sort;
         return values;
     }
 

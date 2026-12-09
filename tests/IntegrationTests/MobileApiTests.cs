@@ -82,7 +82,11 @@ public partial class IncidentPagesTests
                 ApplicationId = incident.ApplicationId, Title = $"Queue {i:D2}", Level = "sev3",
                 OwnerId = admin.Id, OccurredAtUtc = DateTime.UtcNow
             });
-            db.Incidents.Add(new Incident { ApplicationId = incident.ApplicationId, Title = "Silent", Level = "sev4" });
+            db.Incidents.Add(new Incident
+            {
+                ApplicationId = incident.ApplicationId, Title = "Silent", Level = "sev4",
+                OccurredAtUtc = DateTime.UtcNow.AddSeconds(1)
+            });
             db.Incidents.Add(new Incident { Application = new SourceApplication { Name = "Private" }, Title = "Hidden", Level = "sev0" });
             await db.SaveChangesAsync();
         }
@@ -110,6 +114,63 @@ public partial class IncidentPagesTests
         Assert.AreEqual("Silent", silent.Incidents.Single().Title);
         var bad = await MobileCall<AiurResponse>(token, HttpMethod.Get, "/api/v1/mobile/incidents?level=sev9");
         Assert.AreEqual(Code.InvalidInput, bad.Code);
+    }
+
+    [TestMethod]
+    public async Task MobileDefaultsToOccurredAtDescAndSupportsSortOptions()
+    {
+        var baseTime = new DateTime(2026, 9, 12, 8, 0, 0, DateTimeKind.Utc);
+        Incident incResolved, incNew, incMitigated;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var admin = await db.Users.SingleAsync(item => item.Email == "admin@default.com");
+            var app = new SourceApplication { Name = "Mobile sort service", OwnerId = admin.Id };
+            incResolved = new Incident
+            {
+                Application = app, Title = "Resolved newest occurred", Level = "sev2", Status = Incident.Resolved,
+                OccurredAtUtc = baseTime.AddMinutes(30), ReceivedAtUtc = baseTime.AddMinutes(31),
+                AcknowledgedAtUtc = baseTime.AddMinutes(35), ResolvedAtUtc = baseTime.AddMinutes(40)
+            };
+            incNew = new Incident
+            {
+                Application = app, Title = "New delayed received", Level = "sev3", Status = Incident.New,
+                OccurredAtUtc = baseTime.AddMinutes(10), ReceivedAtUtc = baseTime.AddMinutes(50)
+            };
+            incMitigated = new Incident
+            {
+                Application = app, Title = "Mitigated highest severity", Level = "sev0", Status = Incident.Mitigated,
+                OccurredAtUtc = baseTime.AddMinutes(20), ReceivedAtUtc = baseTime.AddMinutes(21),
+                AcknowledgedAtUtc = baseTime.AddMinutes(45)
+            };
+            db.Incidents.AddRange(incResolved, incNew, incMitigated);
+            await db.SaveChangesAsync();
+        }
+        var token = await MobileLogin();
+
+        Guid[] Ids(MobileIncidentsResponse response) => response.Incidents.Select(item => item.Id).ToArray();
+
+        CollectionAssert.AreEqual(
+            new[] { incResolved.Id, incMitigated.Id, incNew.Id },
+            Ids(await MobileCall<MobileIncidentsResponse>(token, HttpMethod.Get, "/api/v1/mobile/incidents?status=all")));
+        CollectionAssert.AreEqual(
+            new[] { incNew.Id, incResolved.Id, incMitigated.Id },
+            Ids(await MobileCall<MobileIncidentsResponse>(token, HttpMethod.Get, $"/api/v1/mobile/incidents?status=all&sort={IncidentSortOptions.ReceivedDesc}")));
+        CollectionAssert.AreEqual(
+            new[] { incMitigated.Id, incResolved.Id, incNew.Id },
+            Ids(await MobileCall<MobileIncidentsResponse>(token, HttpMethod.Get, $"/api/v1/mobile/incidents?status=all&sort={IncidentSortOptions.SeverityDesc}")));
+        CollectionAssert.AreEqual(
+            new[] { incMitigated.Id, incResolved.Id, incNew.Id },
+            Ids(await MobileCall<MobileIncidentsResponse>(token, HttpMethod.Get, $"/api/v1/mobile/incidents?status=all&sort={IncidentSortOptions.AckedDesc}")));
+        CollectionAssert.AreEqual(
+            new[] { incResolved.Id, incMitigated.Id, incNew.Id },
+            Ids(await MobileCall<MobileIncidentsResponse>(token, HttpMethod.Get, $"/api/v1/mobile/incidents?status=all&sort={IncidentSortOptions.ResolvedDesc}")));
+        CollectionAssert.AreEqual(
+            new[] { incMitigated.Id, incNew.Id, incResolved.Id },
+            Ids(await MobileCall<MobileIncidentsResponse>(token, HttpMethod.Get, $"/api/v1/mobile/incidents?status=all&sort={IncidentSortOptions.ActiveFirst}")));
+
+        var badSort = await MobileCall<AiurResponse>(token, HttpMethod.Get, "/api/v1/mobile/incidents?sort=invalid");
+        Assert.AreEqual(Code.InvalidInput, badSort.Code);
     }
 
     [TestMethod]

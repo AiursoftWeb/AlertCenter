@@ -55,8 +55,7 @@ public abstract class EmployeeIncidentApiController(
                 : [filter.Level];
             query = query.Where(item => levels.Contains(item.Level));
         }
-        var incidents = await query.OrderBy(item => item.Status == Incident.Resolved)
-            .ThenByDescending(item => item.ReceivedAtUtc).ThenByDescending(item => item.Id)
+        var incidents = await query.ApplySort(filter.Sort)
             .Skip((filter.Page - 1) * 20).Take(21).ToListAsync(cancellationToken);
         return this.Protocol(new MobileIncidentsResponse
         {

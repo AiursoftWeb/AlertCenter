@@ -2,6 +2,8 @@ using System.Net;
 using Microsoft.EntityFrameworkCore;
 using System.Text.RegularExpressions;
 using Aiursoft.AlertCenter.Entities;
+using Aiursoft.AlertCenter.SDK.Models;
+using Aiursoft.WebTools;
 using Microsoft.AspNetCore.WebUtilities;
 
 namespace Aiursoft.AlertCenter.Tests.IntegrationTests;
@@ -291,6 +293,7 @@ public partial class IncidentPagesTests
         Assert.Contains("id=\"incident-keyword\"", html);
         Assert.Contains("id=\"incident-from-date\"", html);
         Assert.Contains("id=\"incident-to-date\"", html);
+        Assert.Contains("id=\"incident-sort\"", html);
         Assert.AreEqual(20, AlertIncidentIds(html).Length);
         var next = WebUtility.HtmlDecode(Regex.Match(html, "href=\"([^\"]+)\"[^>]*>Next page</a>").Groups[1].Value);
         Assert.IsFalse(string.IsNullOrEmpty(next));
@@ -299,6 +302,144 @@ public partial class IncidentPagesTests
             Assert.AreEqual(parameter.Value.ToString(), parameters[parameter.Key].ToString());
         Assert.AreEqual("2", parameters["page"].ToString());
         Assert.AreEqual(2, AlertIncidentIds(await Http.GetStringAsync(next)).Length);
+    }
+
+    [TestMethod]
+    public async Task IncidentListDefaultsToOccurredAtDescRegardlessOfStatusAndSupportsAllSortModes()
+    {
+        await LoginAsAdmin();
+        Incident incA, incB, incC, incD;
+        var baseTime = new DateTime(2026, 9, 10, 12, 0, 0, DateTimeKind.Utc);
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var ownerId = (await db.Users.SingleAsync(user => user.Email == "admin@default.com")).Id;
+            var app = new SourceApplication { Name = "Sort test app", OwnerId = ownerId };
+            incA = new Incident
+            {
+                Application = app, Title = "Resolved newest occurred", Level = "sev2", Status = Incident.Resolved,
+                OwnerId = ownerId,
+                OccurredAtUtc = baseTime.AddMinutes(40), ReceivedAtUtc = baseTime.AddMinutes(45),
+                AcknowledgedAtUtc = baseTime.AddMinutes(46), ResolvedAtUtc = baseTime.AddMinutes(60)
+            };
+            incB = new Incident
+            {
+                Application = app, Title = "New delayed report", Level = "sev3", Status = Incident.New,
+                OwnerId = ownerId,
+                OccurredAtUtc = baseTime.AddMinutes(10), ReceivedAtUtc = baseTime.AddMinutes(70)
+            };
+            incC = new Incident
+            {
+                Application = app, Title = "Mitigated sev0", Level = "sev0", Status = Incident.Mitigated,
+                OwnerId = ownerId,
+                OccurredAtUtc = baseTime.AddMinutes(20), ReceivedAtUtc = baseTime.AddMinutes(22),
+                AcknowledgedAtUtc = baseTime.AddMinutes(48)
+            };
+            incD = new Incident
+            {
+                Application = app, Title = "Resolved latest ack and resolve", Level = "sev1", Status = Incident.Resolved,
+                OwnerId = ownerId,
+                OccurredAtUtc = baseTime.AddMinutes(30), ReceivedAtUtc = baseTime.AddMinutes(50),
+                AcknowledgedAtUtc = baseTime.AddMinutes(58), ResolvedAtUtc = baseTime.AddMinutes(65)
+            };
+            db.Incidents.AddRange(incA, incB, incC, incD);
+            await db.SaveChangesAsync();
+        }
+
+        static string TimeCell(string html, Guid incidentId)
+        {
+            var match = Regex.Match(html, $"<td[^>]*data-incident-time=\"{incidentId}\"[^>]*>(.*?)</td>", RegexOptions.Singleline);
+            Assert.IsTrue(match.Success, $"Missing time cell for {incidentId}");
+            return match.Groups[1].Value;
+        }
+
+        // Default sort: strictly OccurredAtUtc DESC even across Resolved/Mitigated/New statuses
+        var defaultHtml = await Http.GetStringAsync("/Incidents");
+        CollectionAssert.AreEqual(new[] { incA.Id, incD.Id, incC.Id, incB.Id }, AlertIncidentIds(defaultHtml));
+        Assert.Contains("id=\"incident-sort\"", defaultHtml);
+        Assert.IsTrue(Regex.IsMatch(defaultHtml, "<option value=\"occurred-desc\" selected(?:=\"selected\")?>"));
+        Assert.Contains("Occurred at", defaultHtml);
+        Assert.DoesNotContain("Reset Filters", defaultHtml);
+        Assert.Contains($"data-utc-time=\"{incA.OccurredAtUtc.ToHtmlDateTime()}\"", TimeCell(defaultHtml, incA.Id));
+        Assert.Contains($"Received: <span data-utc-time=\"{incA.ReceivedAtUtc.ToHtmlDateTime()}\">", TimeCell(defaultHtml, incA.Id));
+
+        // /Incidents/Mine also defaults to OccurredAtUtc DESC
+        var mineHtml = await Http.GetStringAsync("/Incidents/Mine");
+        CollectionAssert.AreEqual(new[] { incA.Id, incD.Id, incC.Id, incB.Id }, AlertIncidentIds(mineHtml));
+
+        // All 6 sort modes produce their exact distinct orders and matching time headers
+        var expectedOrders = new (string Sort, Guid[] Order, string Header)[]
+        {
+            (IncidentSortOptions.OccurredDesc, [incA.Id, incD.Id, incC.Id, incB.Id], "Occurred at"),
+            (IncidentSortOptions.ReceivedDesc, [incB.Id, incD.Id, incA.Id, incC.Id], "Received at"),
+            (IncidentSortOptions.SeverityDesc, [incC.Id, incD.Id, incA.Id, incB.Id], "Occurred at"),
+            (IncidentSortOptions.AckedDesc, [incD.Id, incC.Id, incA.Id, incB.Id], "Acknowledged at"),
+            (IncidentSortOptions.ResolvedDesc, [incD.Id, incA.Id, incC.Id, incB.Id], "Resolved at"),
+            (IncidentSortOptions.ActiveFirst, [incC.Id, incB.Id, incA.Id, incD.Id], "Occurred at")
+        };
+
+        foreach (var (sort, expected, header) in expectedOrders)
+        {
+            var html = await Http.GetStringAsync("/Incidents?sort=" + sort);
+            CollectionAssert.AreEqual(expected, AlertIncidentIds(html), sort);
+            Assert.IsTrue(Regex.IsMatch(html, $"<option value=\"{sort}\" selected(?:=\"selected\")?>"), sort);
+            Assert.Contains(header, html, sort);
+            if (sort != IncidentSortOptions.OccurredDesc)
+                Assert.Contains("Reset Filters", html, sort);
+        }
+
+        // AckedDesc & ResolvedDesc display primary acked/resolved timestamps or placeholder, plus Occurred sub-line
+        var ackedHtml = await Http.GetStringAsync("/Incidents?sort=" + IncidentSortOptions.AckedDesc);
+        Assert.Contains($"data-utc-time=\"{incD.AcknowledgedAtUtc!.Value.ToHtmlDateTime()}\"", TimeCell(ackedHtml, incD.Id));
+        Assert.Contains("—", TimeCell(ackedHtml, incB.Id));
+        Assert.Contains($"Occurred: <span data-utc-time=\"{incB.OccurredAtUtc.ToHtmlDateTime()}\">", TimeCell(ackedHtml, incB.Id));
+
+        var resolvedHtml = await Http.GetStringAsync("/Incidents?sort=" + IncidentSortOptions.ResolvedDesc);
+        Assert.Contains($"data-utc-time=\"{incD.ResolvedAtUtc!.Value.ToHtmlDateTime()}\"", TimeCell(resolvedHtml, incD.Id));
+        Assert.Contains("—", TimeCell(resolvedHtml, incC.Id));
+
+        // ReceivedDesc shows ReceivedAtUtc primary + Occurred sub-line
+        var receivedHtml = await Http.GetStringAsync("/Incidents?sort=" + IncidentSortOptions.ReceivedDesc);
+        Assert.Contains($"data-utc-time=\"{incB.ReceivedAtUtc.ToHtmlDateTime()}\"", TimeCell(receivedHtml, incB.Id));
+        Assert.Contains($"Occurred: <span data-utc-time=\"{incB.OccurredAtUtc.ToHtmlDateTime()}\">", TimeCell(receivedHtml, incB.Id));
+    }
+
+    [TestMethod]
+    public async Task IncidentSortPersistsThroughPaginationAndWorksOnMine()
+    {
+        await LoginAsAdmin();
+        Guid appId;
+        var baseTime = new DateTime(2026, 9, 11, 0, 0, 0, DateTimeKind.Utc);
+        var ids = new List<Guid>();
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var ownerId = (await db.Users.SingleAsync(user => user.Email == "admin@default.com")).Id;
+            var app = new SourceApplication { Name = "Paged sort app", OwnerId = ownerId };
+            for (var index = 0; index < 22; index++)
+            {
+                var item = new Incident
+                {
+                    Application = app, Title = $"Paged {index:D2}", Level = "sev2", OwnerId = ownerId,
+                    OccurredAtUtc = baseTime.AddMinutes(index),
+                    ReceivedAtUtc = baseTime.AddMinutes(100 - index)
+                };
+                ids.Add(item.Id);
+                db.Incidents.Add(item);
+            }
+            await db.SaveChangesAsync();
+            appId = app.Id;
+        }
+
+        // With received-desc, index 0 (ReceivedAtUtc +100) comes first and index 20,21 (ReceivedAtUtc +80,+79) land on page 2.
+        var page1 = await Http.GetStringAsync($"/Incidents/Mine?applicationId={appId}&sort=received-desc");
+        CollectionAssert.AreEqual(ids.Take(20).ToArray(), AlertIncidentIds(page1));
+        var next = WebUtility.HtmlDecode(Regex.Match(page1, "href=\"([^\"]+)\"[^>]*>Next page</a>").Groups[1].Value);
+        Assert.Contains("/Incidents/Mine", next);
+        var parameters = QueryHelpers.ParseQuery(new Uri(Http.BaseAddress!, next).Query);
+        Assert.AreEqual("received-desc", parameters["sort"].ToString());
+        Assert.AreEqual("2", parameters["page"].ToString());
+        CollectionAssert.AreEqual(ids.Skip(20).ToArray(), AlertIncidentIds(await Http.GetStringAsync(next)));
     }
 
     [TestMethod]
@@ -348,6 +489,7 @@ public partial class IncidentPagesTests
     [DataRow("level=sev5")]
     [DataRow("level=lte-sev5")]
     [DataRow("level=gt-sev3")]
+    [DataRow("sort=invalid")]
     public async Task AlertMessageInvalidFiltersShowValidationInsteadOfUnfilteredResults(string query)
     {
         await SeedIncidentFilters();
