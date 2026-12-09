@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using Aiursoft.AlertCenter.Models;
+using Aiursoft.AlertCenter.SDK.Models;
 
 namespace Aiursoft.AlertCenter.Tests;
 
@@ -94,6 +95,55 @@ public class FilterModelTests
 
         Assert.AreEqual(0, alert.ToRouteValues().Count);
         Assert.AreEqual(0, inbox.ToRouteValues().Count);
+    }
+
+    [TestMethod]
+    [DataRow(null, IncidentSortOptions.OccurredDesc, null)]
+    [DataRow("", IncidentSortOptions.OccurredDesc, null)]
+    [DataRow("  ", IncidentSortOptions.OccurredDesc, null)]
+    [DataRow(IncidentSortOptions.OccurredDesc, IncidentSortOptions.OccurredDesc, null)]
+    [DataRow(IncidentSortOptions.ReceivedDesc, IncidentSortOptions.ReceivedDesc, IncidentSortOptions.ReceivedDesc)]
+    [DataRow(IncidentSortOptions.SeverityDesc, IncidentSortOptions.SeverityDesc, IncidentSortOptions.SeverityDesc)]
+    [DataRow(IncidentSortOptions.AckedDesc, IncidentSortOptions.AckedDesc, IncidentSortOptions.AckedDesc)]
+    [DataRow(IncidentSortOptions.ResolvedDesc, IncidentSortOptions.ResolvedDesc, IncidentSortOptions.ResolvedDesc)]
+    [DataRow(IncidentSortOptions.ActiveFirst, IncidentSortOptions.ActiveFirst, IncidentSortOptions.ActiveFirst)]
+    public void IncidentNormalizeDefaultsSortAndRoutesOnlySerializeNonDefaultSort(string? input, string expectedNormalized, string? expectedRoute)
+    {
+        var filter = new IncidentFilter { Sort = input };
+        filter.Normalize();
+
+        Assert.AreEqual(expectedNormalized, filter.Sort);
+        var routes = filter.ToRouteValues();
+        Assert.AreEqual(expectedRoute is null ? 0 : 1, routes.Count);
+        Assert.AreEqual(expectedRoute, routes.GetValueOrDefault("sort"));
+    }
+
+    [TestMethod]
+    [DataRow(IncidentSortOptions.OccurredDesc, true)]
+    [DataRow(IncidentSortOptions.ReceivedDesc, true)]
+    [DataRow(IncidentSortOptions.SeverityDesc, true)]
+    [DataRow(IncidentSortOptions.AckedDesc, true)]
+    [DataRow(IncidentSortOptions.ResolvedDesc, true)]
+    [DataRow(IncidentSortOptions.ActiveFirst, true)]
+    [DataRow("occurred-asc", false)]
+    [DataRow("OCCURRED-DESC", false)]
+    [DataRow("invalid", false)]
+    public void IncidentAndApiQueriesValidateSortOptions(string sort, bool valid)
+    {
+        object[] queries =
+        [
+            new IncidentFilter { Sort = sort },
+            new MobileIncidentQuery { Sort = sort },
+            new PersonalIncidentQuery { Sort = sort }
+        ];
+
+        foreach (var query in queries)
+        {
+            var errors = Validate(query);
+            Assert.AreEqual(valid ? 0 : 1, errors.Count, query.GetType().Name);
+            if (!valid)
+                CollectionAssert.AreEqual(new[] { "Sort" }, errors.Single().MemberNames.ToArray());
+        }
     }
 
     [TestMethod]

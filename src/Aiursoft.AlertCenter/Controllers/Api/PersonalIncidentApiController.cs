@@ -23,7 +23,8 @@ public sealed class PersonalIncidentApiController(
         ListIncidents(new MobileIncidentQuery
         {
             Page = filter.Page, ApplicationId = filter.ApplicationId, OnlyMine = filter.OnlyMine,
-            Keyword = filter.Keyword, Status = filter.Status == "active" ? "all" : filter.Status, Level = filter.Level
+            Keyword = filter.Keyword, Status = filter.Status == "active" ? "all" : filter.Status,
+            Level = filter.Level, Sort = filter.Sort
         }, cancellationToken, manageableOnly: !filter.AllVisible, unresolvedOnly: filter.Status == "active",
             applyVisibilityPolicy: false);
 

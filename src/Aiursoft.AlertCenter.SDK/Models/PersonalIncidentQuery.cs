@@ -11,4 +11,5 @@ public sealed class PersonalIncidentQuery
     [StringLength(200)] public string? Keyword { get; set; }
     [RegularExpression("^(active|all|new|mitigated|resolved)$")] public string Status { get; set; } = "active";
     [RegularExpression("^sev[0-4]$")] public string? Level { get; set; }
+    [RegularExpression(IncidentSortOptions.ValidationPattern)] public string? Sort { get; set; }
 }

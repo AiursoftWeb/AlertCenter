@@ -1,13 +1,23 @@
 @using Aiursoft.WebTools
 @model Aiursoft.AlertCenter.Models.IncidentsViewModel
 @using Aiursoft.AlertCenter.Entities
+@using Aiursoft.AlertCenter.SDK.Models
 @using System.Globalization
 @{
     ViewData["Title"] = Model.Filter.OnlyMine ? @Localizer["My incidents"].Value : @Localizer["Incident Handling Center"].Value;
     var listAction = Model.Filter.OnlyMine ? "Mine" : "Index";
     var filter = Model.Filter;
+    var currentSort = IncidentSortOptions.Normalize(filter.Sort);
     var hasFilters = filter.Keyword != null || filter.ApplicationId.HasValue || filter.Status != "all" || filter.Level != null ||
-        filter.FromDate.HasValue || filter.ToDate.HasValue || filter.Acknowledged.HasValue;
+        filter.FromDate.HasValue || filter.ToDate.HasValue || filter.Acknowledged.HasValue ||
+        currentSort != IncidentSortOptions.OccurredDesc;
+    var timeColumnHeader = currentSort switch
+    {
+        IncidentSortOptions.ReceivedDesc => @Localizer["Received at"].Value,
+        IncidentSortOptions.AckedDesc => @Localizer["Acknowledged at"].Value,
+        IncidentSortOptions.ResolvedDesc => @Localizer["Resolved at"].Value,
+        _ => @Localizer["Occurred at"].Value
+    };
 
     (string PillClass, string Icon, string Text) StatusInfo(string status) => status switch
     {
@@ -134,7 +144,18 @@
                 <label for="incident-to-date" class="form-label small text-muted mb-1">@Localizer["Received through (UTC, inclusive)"]</label>
                 <input id="incident-to-date" name="toDate" type="date" value="@(filter.ToDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))" class="form-control" />
             </div>
-            <div class="col-xl-2 d-flex gap-2">
+            <div class="col-sm-6 col-xl-4">
+                <label for="incident-sort" class="form-label small text-muted mb-1">@Localizer["Sort by"]</label>
+                <select id="incident-sort" name="sort" class="form-select">
+                    <option value="@IncidentSortOptions.OccurredDesc" selected="@(currentSort == IncidentSortOptions.OccurredDesc)">@Localizer["Occurred time (newest first)"]</option>
+                    <option value="@IncidentSortOptions.ReceivedDesc" selected="@(currentSort == IncidentSortOptions.ReceivedDesc)">@Localizer["Received time (newest first)"]</option>
+                    <option value="@IncidentSortOptions.SeverityDesc" selected="@(currentSort == IncidentSortOptions.SeverityDesc)">@Localizer["Severity (highest first)"]</option>
+                    <option value="@IncidentSortOptions.AckedDesc" selected="@(currentSort == IncidentSortOptions.AckedDesc)">@Localizer["Acknowledged time (newest first)"]</option>
+                    <option value="@IncidentSortOptions.ResolvedDesc" selected="@(currentSort == IncidentSortOptions.ResolvedDesc)">@Localizer["Resolved time (newest first)"]</option>
+                    <option value="@IncidentSortOptions.ActiveFirst" selected="@(currentSort == IncidentSortOptions.ActiveFirst)">@Localizer["Unresolved first (newest first)"]</option>
+                </select>
+            </div>
+            <div class="col-sm-6 col-xl-2 d-flex gap-2">
                 <button type="submit" class="btn btn-primary flex-grow-1">
                     <i class="align-middle me-1" data-lucide="filter" aria-hidden="true"></i>@Localizer["Search"]
                 </button>
@@ -184,7 +205,7 @@
                         <th class="py-3">@Localizer["Source application"]</th>
                         <th class="py-3" style="min-width: 140px;">@Localizer["Owner (last ACK)"]</th>
                         <th class="py-3" style="min-width: 160px;">@Localizer["Original on-call OCE"]</th>
-                        <th class="pe-4 py-3 text-end" style="min-width: 160px;">@Localizer["Received at"]</th>
+                        <th class="pe-4 py-3 text-end" style="min-width: 180px;">@timeColumnHeader</th>
                         <th class="py-3 text-center" style="width: 80px;">@Localizer["Enter"]</th>
                     </tr>
                 </thead>
@@ -243,8 +264,51 @@
                                     <span class="text-muted">@Localizer["Not recorded"]</span>
                                 }
                             </td>
-                            <td class="pe-4 py-3 text-end text-nowrap text-muted small font-monospace">
-                                <span data-utc-time="@incident.ReceivedAtUtc.ToHtmlDateTime()"></span>
+                            <td class="pe-4 py-3 text-end text-nowrap text-muted small font-monospace" data-incident-time="@incident.Id">
+                                @if (currentSort == IncidentSortOptions.ReceivedDesc)
+                                {
+                                    <div><span data-utc-time="@incident.ReceivedAtUtc.ToHtmlDateTime()"></span></div>
+                                    @if (Math.Abs((incident.OccurredAtUtc - incident.ReceivedAtUtc).TotalSeconds) >= 1)
+                                    {
+                                        <div class="text-body-tertiary" style="font-size: 0.72rem;">@Localizer["Occurred"]: <span data-utc-time="@incident.OccurredAtUtc.ToHtmlDateTime()"></span></div>
+                                    }
+                                }
+                                else if (currentSort == IncidentSortOptions.AckedDesc)
+                                {
+                                    <div>
+                                        @if (incident.AcknowledgedAtUtc.HasValue)
+                                        {
+                                            <span data-utc-time="@incident.AcknowledgedAtUtc.Value.ToHtmlDateTime()"></span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-body-tertiary">—</span>
+                                        }
+                                    </div>
+                                    <div class="text-body-tertiary" style="font-size: 0.72rem;">@Localizer["Occurred"]: <span data-utc-time="@incident.OccurredAtUtc.ToHtmlDateTime()"></span></div>
+                                }
+                                else if (currentSort == IncidentSortOptions.ResolvedDesc)
+                                {
+                                    <div>
+                                        @if (incident.ResolvedAtUtc.HasValue)
+                                        {
+                                            <span data-utc-time="@incident.ResolvedAtUtc.Value.ToHtmlDateTime()"></span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-body-tertiary">—</span>
+                                        }
+                                    </div>
+                                    <div class="text-body-tertiary" style="font-size: 0.72rem;">@Localizer["Occurred"]: <span data-utc-time="@incident.OccurredAtUtc.ToHtmlDateTime()"></span></div>
+                                }
+                                else
+                                {
+                                    <div><span data-utc-time="@incident.OccurredAtUtc.ToHtmlDateTime()"></span></div>
+                                    @if (Math.Abs((incident.ReceivedAtUtc - incident.OccurredAtUtc).TotalSeconds) >= 1)
+                                    {
+                                        <div class="text-body-tertiary" style="font-size: 0.72rem;">@Localizer["Received"]: <span data-utc-time="@incident.ReceivedAtUtc.ToHtmlDateTime()"></span></div>
+                                    }
+                                }
                             </td>
                             <td class="py-3 text-center">
                                 <a asp-action="Details" asp-route-id="@incident.Id" class="btn btn-sm btn-outline-primary" title="@Localizer["Enter Response War Room"]">
