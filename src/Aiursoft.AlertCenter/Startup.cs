@@ -19,6 +19,7 @@ using Aiursoft.AlertCenter.Services;
 using Aiursoft.UiStack.Layout;
 using Aiursoft.UiStack.Navigation;
 using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.Extensions.Options;
 using Aiursoft.ClickhouseLoggerProvider;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
@@ -63,7 +64,16 @@ public class Startup : IWebStartup
         services.Configure<SmsSettings>(configuration.GetSection("Sms"));
         services.AddSingleton<ISmsSender, TencentCloudSmsSender>();
         services.Configure<VoiceSettings>(configuration.GetSection("Voice"));
-        services.AddSingleton<IVoiceSender, TencentCloudVoiceSender>();
+        services.AddSingleton<AndroidDialerRegistry>();
+        services.AddSingleton<TencentCloudVoiceSender>();
+        services.AddSingleton<AndroidDialerVoiceSender>();
+        services.AddSingleton<IVoiceSender>(provider =>
+        {
+            var voiceSettings = provider.GetRequiredService<IOptions<VoiceSettings>>().Value;
+            return voiceSettings.UseAndroidDialer
+                ? provider.GetRequiredService<AndroidDialerVoiceSender>()
+                : provider.GetRequiredService<TencentCloudVoiceSender>();
+        });
         services.AddSingleton<IOnCallScheduleGenerator, OnCallScheduleGenerator>();
         services.AddScoped<IApplicationAccessService, ApplicationAccessService>();
         services.AddScoped<IPushChannelAccessService, PushChannelAccessService>();
@@ -142,6 +152,8 @@ public class Startup : IWebStartup
             }
         });
         app.UseStatusCodePagesWithReExecute("/Error/Code{0}");
+        app.UseWebSockets();
+        app.UseMiddleware<AndroidDialerWebSocketMiddleware>();
         app.UseStaticFiles();
         app.UseRouting();
         app.UseAuthentication();
