@@ -39,7 +39,7 @@ public sealed class VoiceSettings
     public AndroidDialerSettings? AndroidDialer { get; set; } = new();
 
     public bool UseAndroidDialer =>
-        string.Equals(Provider?.Trim(), AndroidDialerProvider, StringComparison.OrdinalIgnoreCase);
+        string.Equals(Provider.Trim(), AndroidDialerProvider, StringComparison.OrdinalIgnoreCase);
 
     // AndroidDialer 模式下模板 ID 即拨号端内置音频键（new_incident / escalated / reopened）。
     public string ResolveTemplateId(string? incidentEventType)

@@ -1,7 +1,6 @@
 using System.Net.WebSockets;
 using System.Text;
 using Aiursoft.AlertCenter.Services;
-using Microsoft.Extensions.DependencyInjection;
 using Newtonsoft.Json.Linq;
 
 namespace Aiursoft.AlertCenter.Tests.IntegrationTests;

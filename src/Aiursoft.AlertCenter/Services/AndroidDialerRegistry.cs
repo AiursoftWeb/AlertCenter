@@ -68,7 +68,7 @@ public sealed class AndroidDialerDeviceConnection : IAsyncDisposable
     {
         if (string.IsNullOrWhiteSpace(commandId) ||
             status == null ||
-            !TerminalCallStatuses.Contains(status, StringComparer.Ordinal))
+            !TerminalCallStatuses.Contains(status))
         {
             return false;
         }

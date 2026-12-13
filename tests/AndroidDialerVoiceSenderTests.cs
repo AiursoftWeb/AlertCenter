@@ -133,7 +133,7 @@ public class AndroidDialerVoiceSenderTests
     {
         var sender = CreateSender();
         var sendTask = sender.SendAsync(CreateMessage("+8613800138000"));
-        var dial = JObject.Parse(await WaitForSentDialAsync());
+        await WaitForSentDialAsync();
         _connection.FailAllPending(new AndroidDialerCallResult("disconnected", null, null, null));
 
         var exception = await Assert.ThrowsAsync<VoiceDeliveryException>(() => sendTask);

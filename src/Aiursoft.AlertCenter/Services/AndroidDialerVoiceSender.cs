@@ -60,6 +60,10 @@ public sealed class AndroidDialerVoiceSender(
                     var commandId = Guid.NewGuid().ToString("N");
                     var result = await DispatchAsync(connection, commandId, phoneNumber, message.TemplateId, dialer, cancellationToken);
                     outcome = MapOutcome(result);
+                    logger.LogInformation(
+                        "Android dialer device {DeviceId} completed command {CommandId} for {Phone} (status={Status}, outcome={Outcome}, durationSec={DurationSec})",
+                        connection.DeviceId, commandId, SmsChannelAdapter.MaskPhoneNumber(phoneNumber),
+                        result.Status, outcome, result.DurationSec);
                     if (outcome == VoiceCallOutcome.Unknown)
                     {
                         failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: {DescribeUncertain(result)}");
