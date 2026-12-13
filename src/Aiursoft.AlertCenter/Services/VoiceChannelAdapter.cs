@@ -188,12 +188,23 @@ public sealed class TencentCloudVoiceSender(IOptions<VoiceSettings> options) : I
     }
 
     // Treat every unrecognized provider error as an uncertain outcome.
-    private static bool IsExplicitRejection(string? code) =>
+    internal static bool IsExplicitRejection(string? code) =>
         code is "InvalidParameter" or "InvalidParameterValue" or "MissingParameter" or "AuthFailure"
-            or "UnauthorizedOperation" or "RequestLimitExceeded" or "FailedOperation.InsufficientBalanceInVoicePackage"
+            or "UnauthorizedOperation" or "RequestLimitExceeded" or "UnsupportedOperation"
+            or "LimitExceeded.DeliveryFrequencyLimit"
+            or "FailedOperation.InsufficientBalanceInVoicePackage"
+            or "FailedOperation.PhonenumberUnappliedOrExpired"
+            or "FailedOperation.TemplateIncorrectOrUnapproved"
+            or "FailedOperation.ContainSensitiveWord"
+            or "FailedOperation.InvalidJsonParameters"
+            or "FailedOperation.InvalidParameters"
+            or "FailedOperation.JsonParseFail"
+            or "FailedOperation.FailResolvePacket"
         || code?.StartsWith("InvalidParameter.", StringComparison.Ordinal) == true
         || code?.StartsWith("InvalidParameterValue.", StringComparison.Ordinal) == true
-        || code?.StartsWith("AuthFailure.", StringComparison.Ordinal) == true;
+        || code?.StartsWith("AuthFailure.", StringComparison.Ordinal) == true
+        || code?.StartsWith("UnauthorizedOperation.", StringComparison.Ordinal) == true
+        || code?.StartsWith("RequestLimitExceeded.", StringComparison.Ordinal) == true;
 }
 
 public class VoiceChannelAdapter(

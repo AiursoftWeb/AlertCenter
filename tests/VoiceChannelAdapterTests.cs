@@ -314,6 +314,50 @@ public class VoiceChannelAdapterTests
     }
 
     [TestMethod]
+    public void TencentCloudVoiceSenderClassifiesExplicitRejectionsAndUncertainErrors()
+    {
+        string[] explicitRejections =
+        [
+            "FailedOperation.PhonenumberUnappliedOrExpired",
+            "FailedOperation.TemplateIncorrectOrUnapproved",
+            "FailedOperation.ContainSensitiveWord",
+            "FailedOperation.InsufficientBalanceInVoicePackage",
+            "FailedOperation.InvalidJsonParameters",
+            "FailedOperation.InvalidParameters",
+            "FailedOperation.JsonParseFail",
+            "FailedOperation.FailResolvePacket",
+            "UnauthorizedOperation.SdkAppidIsDisabled",
+            "UnauthorizedOperation.ServiceSuspendDueToArrears",
+            "UnauthorizedOperation.VoiceSdkAppidVerifyFail",
+            "LimitExceeded.DeliveryFrequencyLimit",
+            "RequestLimitExceeded.GlobalRegionUinLimitExceeded",
+            "InvalidParameterValue.CalledNumberVerifyFail",
+            "AuthFailure.SignatureFailure",
+            "UnsupportedOperation"
+        ];
+        foreach (var code in explicitRejections)
+        {
+            Assert.IsTrue(TencentCloudVoiceSender.IsExplicitRejection(code), $"Expected {code} to be treated as an explicit rejection.");
+        }
+
+        string?[] uncertainErrors =
+        [
+            null,
+            "",
+            "FailedOperation.AccessUpstreamTimeout",
+            "FailedOperation.ParametersOtherError",
+            "InternalError.AccessUpstreamTimeout",
+            "InternalError.SsoSendRecvFail",
+            "InternalError.UpstreamError",
+            "FailedOperation.UnknownFutureCode"
+        ];
+        foreach (var code in uncertainErrors)
+        {
+            Assert.IsFalse(TencentCloudVoiceSender.IsExplicitRejection(code), $"Expected {code ?? "<null>"} to remain uncertain.");
+        }
+    }
+
+    [TestMethod]
     public async Task TencentCloudVoiceSenderCallsEachRecipientAndReportsPartialFailuresWithMaskedNumbers()
     {
         using var listener = new TcpListener(IPAddress.Loopback, 0);
