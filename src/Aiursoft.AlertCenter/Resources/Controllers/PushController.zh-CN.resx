@@ -39,6 +39,9 @@
   <data name="Only on-call emails with valid OCE snapshots or failed records with custom channels enabled can be retried. You cannot reselect recipients to resend old alerts if OCE or email is missing." xml:space="preserve">
     <value>只有包含有效 OCE 快照的值班邮件，或启用了自定义渠道的失败记录，才能重试。如果缺少 OCE 或电子邮件，您无法重新选择收件人来重新发送旧提醒。</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>仅可重试服务商明确拒绝的拨号请求。</value>
+  </data>
   <data name="Please enable the channel first." xml:space="preserve">
     <value>请先启用该渠道。</value>
   </data>
@@ -85,7 +88,4 @@
     <value>使用自定义请求标头时，必须配置 Webhook:HeaderProtectionKey。请通过受保护的环境变量提供此密钥。</value>
   </data>
 
-  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
-    <value>仅可重试服务商明确拒绝的拨号请求。</value>
-  </data>
 </root>

@@ -39,6 +39,9 @@
   <data name="Only on-call emails with valid OCE snapshots or failed records with custom channels enabled can be retried. You cannot reselect recipients to resend old alerts if OCE or email is missing." xml:space="preserve">
     <value>有効な OCE スナップショットを持つオンコールメール、またはカスタムチャネルが有効な失敗レコードのみ、再試行できます。OCE またはメールがない場合、古いアラートを再送信するために受信者を選び直すことはできません。</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>プロバイダーによって明示的に拒否された電話のみ再試行できます。</value>
+  </data>
   <data name="Please enable the channel first." xml:space="preserve">
     <value>先にチャンネルを有効にしてください。</value>
   </data>
