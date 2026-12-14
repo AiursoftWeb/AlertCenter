@@ -9,17 +9,17 @@ using Microsoft.Extensions.Options;
 namespace Aiursoft.AlertCenter.Services;
 
 /// <summary>
-/// Accepts Android dialer device connections on /ws/voice-dialer, authenticates them with
-/// Voice:AndroidDialer:DeviceToken (Authorization: Bearer), registers them in the registry and
-/// resolves pending dispatches from call_status reports.
+/// Accepts custom dialer service connections on the standardized /ws/voice-dialer endpoint,
+/// authenticates them with Voice:CustomDialer:Token (Authorization: Bearer), registers them
+/// in CustomDialerRegistry, and resolves pending dispatches from call_status reports.
 /// </summary>
-public sealed class AndroidDialerWebSocketMiddleware(
+public sealed class CustomDialerWebSocketMiddleware(
     RequestDelegate next,
-    AndroidDialerRegistry registry,
+    CustomDialerRegistry registry,
     IOptions<VoiceSettings> voiceOptions,
-    ILogger<AndroidDialerWebSocketMiddleware> logger)
+    ILogger<CustomDialerWebSocketMiddleware> logger)
 {
-    private const string DialerPath = "/ws/voice-dialer";
+    public const string DialerPath = "/ws/voice-dialer";
     private static readonly TimeSpan HelloTimeout = TimeSpan.FromSeconds(15);
 
     public async Task InvokeAsync(HttpContext context)
@@ -37,15 +37,15 @@ public sealed class AndroidDialerWebSocketMiddleware(
         }
 
         var settings = voiceOptions.Value;
-        if (!settings.UseAndroidDialer ||
-            settings.AndroidDialer is not { } dialer ||
-            string.IsNullOrWhiteSpace(dialer.DeviceToken))
+        if (!settings.UseCustomDialer ||
+            settings.CustomDialer is not { } dialer ||
+            string.IsNullOrWhiteSpace(dialer.Token))
         {
             context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             return;
         }
 
-        if (!IsAuthorized(context.Request.Headers.Authorization.ToString(), dialer.DeviceToken))
+        if (!IsAuthorized(context.Request.Headers.Authorization.ToString(), dialer.Token))
         {
             context.Response.StatusCode = StatusCodes.Status401Unauthorized;
             return;
@@ -57,7 +57,7 @@ public sealed class AndroidDialerWebSocketMiddleware(
 
     private async Task HandleConnectionAsync(WebSocket socket)
     {
-        var connection = new AndroidDialerDeviceConnection { Socket = socket };
+        var connection = new CustomDialerClientConnection { Socket = socket };
         var registered = false;
         var buffer = ArrayPool<byte>.Shared.Rent(64 * 1024);
         try
@@ -74,9 +74,9 @@ public sealed class AndroidDialerWebSocketMiddleware(
             registry.AddOrUpdate(connection);
             registered = true;
             logger.LogInformation(
-                "Android dialer device {DeviceId} connected (appVersion={AppVersion}, rooted={Rooted}, clips={Clips}, audioMode={AudioMode})",
-                connection.DeviceId, connection.AppVersion, connection.Rooted,
-                string.Join(',', connection.Clips), connection.AudioMode);
+                "Custom dialer client {ClientId} connected (protocolVersion={ProtocolVersion}, clientVersion={ClientVersion}, capabilities={Capabilities}, clips={Clips})",
+                connection.ClientId, connection.ProtocolVersion, connection.ClientVersion,
+                string.Join(',', connection.Capabilities), string.Join(',', connection.Clips));
 
             while (socket.State == WebSocketState.Open)
             {
@@ -86,26 +86,26 @@ public sealed class AndroidDialerWebSocketMiddleware(
                     break;
                 }
 
-                HandleDeviceMessage(connection, text);
+                HandleClientMessage(connection, text);
             }
         }
         catch (OperationCanceledException) when (!registered)
         {
-            logger.LogWarning("Android dialer device sent no hello within {Timeout}; closing connection", HelloTimeout);
+            logger.LogWarning("Custom dialer client sent no hello within {Timeout}; closing connection", HelloTimeout);
             await CloseQuietlyAsync(socket, WebSocketCloseStatus.PolicyViolation, "Hello timeout");
         }
         catch (WebSocketException exception)
         {
-            logger.LogDebug("Android dialer connection error: {Message}", exception.Message);
+            logger.LogDebug("Custom dialer connection error: {Message}", exception.Message);
         }
         finally
         {
             ArrayPool<byte>.Shared.Return(buffer);
             if (registered)
             {
-                registry.Remove(connection.DeviceId, connection);
-                connection.FailAllPending(new AndroidDialerCallResult("disconnected", null, null, null));
-                logger.LogInformation("Android dialer device {DeviceId} disconnected", connection.DeviceId);
+                registry.Remove(connection.ClientId, connection);
+                connection.FailAllPending(new CustomDialerCallResult("disconnected", null, null, null));
+                logger.LogInformation("Custom dialer client {ClientId} disconnected", connection.ClientId);
             }
 
             await CloseQuietlyAsync(socket, WebSocketCloseStatus.NormalClosure, null);
@@ -113,7 +113,7 @@ public sealed class AndroidDialerWebSocketMiddleware(
         }
     }
 
-    private void HandleDeviceMessage(AndroidDialerDeviceConnection connection, string text)
+    private void HandleClientMessage(CustomDialerClientConnection connection, string text)
     {
         try
         {
@@ -134,17 +134,17 @@ public sealed class AndroidDialerWebSocketMiddleware(
                     HandleCallStatus(connection, document.RootElement);
                     break;
                 default:
-                    logger.LogDebug("Ignored unknown dialer message type: {Type}", type ?? "(empty)");
+                    logger.LogDebug("Ignored unknown custom dialer message type: {Type}", type ?? "(empty)");
                     break;
             }
         }
         catch (JsonException exception)
         {
-            logger.LogDebug("Malformed dialer message: {Message}", exception.Message);
+            logger.LogDebug("Malformed custom dialer message: {Message}", exception.Message);
         }
     }
 
-    private void HandleCallStatus(AndroidDialerDeviceConnection connection, JsonElement root)
+    private static void HandleCallStatus(CustomDialerClientConnection connection, JsonElement root)
     {
         var commandId = root.TryGetProperty("commandId", out var commandIdElement)
             ? commandIdElement.GetString()?.Trim()
@@ -163,13 +163,18 @@ public sealed class AndroidDialerWebSocketMiddleware(
                            durationElement.TryGetInt32(out var duration)
             ? duration
             : null;
+        int? httpStatus = root.TryGetProperty("httpStatus", out var httpStatusElement) &&
+                          httpStatusElement.ValueKind == JsonValueKind.Number &&
+                          httpStatusElement.TryGetInt32(out var code)
+            ? code
+            : null;
 
         // Intermediate reports (dialing/answered) are ignored inside the connection; only
         // terminal reports complete the pending dispatch.
-        connection.ReportCallStatus(commandId, status, outcome, reason, durationSec);
+        connection.ReportCallStatus(commandId, status, outcome, reason, durationSec, httpStatus);
     }
 
-    private static bool TryReadHello(string json, AndroidDialerDeviceConnection connection)
+    private static bool TryReadHello(string json, CustomDialerClientConnection connection)
     {
         try
         {
@@ -181,42 +186,58 @@ public sealed class AndroidDialerWebSocketMiddleware(
                 return false;
             }
 
-            var deviceId = root.TryGetProperty("deviceId", out var deviceIdElement)
-                ? deviceIdElement.GetString()?.Trim()
+            var clientId = root.TryGetProperty("clientId", out var clientIdElement) && clientIdElement.ValueKind == JsonValueKind.String
+                ? clientIdElement.GetString()?.Trim()
                 : null;
-            if (string.IsNullOrWhiteSpace(deviceId))
+            if (string.IsNullOrWhiteSpace(clientId))
             {
                 return false;
             }
 
-            var appVersion = root.TryGetProperty("appVersion", out var appVersionElement) && appVersionElement.ValueKind == JsonValueKind.String
-                ? appVersionElement.GetString()
-                : null;
-            var rooted = root.TryGetProperty("rooted", out var rootedElement) && rootedElement.ValueKind == JsonValueKind.True;
-            var clips = new List<string>();
-            if (root.TryGetProperty("clips", out var clipsElement) && clipsElement.ValueKind == JsonValueKind.Array)
-            {
-                foreach (var clip in clipsElement.EnumerateArray())
-                {
-                    var clipKey = clip.GetString()?.Trim();
-                    if (!string.IsNullOrWhiteSpace(clipKey))
-                    {
-                        clips.Add(clipKey);
-                    }
-                }
-            }
+            var protocolVersion = root.TryGetProperty("protocolVersion", out var protocolVersionElement) &&
+                                  protocolVersionElement.ValueKind == JsonValueKind.Number &&
+                                  protocolVersionElement.TryGetInt32(out var parsedVersion) &&
+                                  parsedVersion > 0
+                ? parsedVersion
+                : CustomDialerClientConnection.DefaultProtocolVersion;
 
-            var audioMode = root.TryGetProperty("audioMode", out var audioModeElement) && audioModeElement.ValueKind == JsonValueKind.String
-                ? audioModeElement.GetString()
+            var clientVersion = root.TryGetProperty("clientVersion", out var clientVersionElement) && clientVersionElement.ValueKind == JsonValueKind.String
+                ? clientVersionElement.GetString()?.Trim()
                 : null;
 
-            connection.UpdateHello(deviceId, appVersion, rooted, clips, audioMode);
+            var capabilities = ReadStringList(root, "capabilities");
+            var clips = ReadStringList(root, "clips");
+
+            connection.UpdateHello(clientId, protocolVersion, clientVersion, capabilities, clips);
             return true;
         }
         catch (JsonException)
         {
             return false;
         }
+    }
+
+    private static List<string> ReadStringList(JsonElement root, string propertyName)
+    {
+        var items = new List<string>();
+        if (root.TryGetProperty(propertyName, out var arrayElement) && arrayElement.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var element in arrayElement.EnumerateArray())
+            {
+                if (element.ValueKind != JsonValueKind.String)
+                {
+                    continue;
+                }
+
+                var value = element.GetString()?.Trim();
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    items.Add(value);
+                }
+            }
+        }
+
+        return items;
     }
 
     private static async Task<string?> ReceiveTextAsync(WebSocket socket, byte[] buffer, CancellationToken cancellationToken)
@@ -233,7 +254,7 @@ public sealed class AndroidDialerWebSocketMiddleware(
             message.Write(buffer, 0, received.Count);
             if (message.Length > 256 * 1024)
             {
-                throw new InvalidOperationException("Dialer message exceeds the 256KB limit.");
+                throw new InvalidOperationException("Custom dialer message exceeds the 256KB limit.");
             }
 
             if (received.EndOfMessage)

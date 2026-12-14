@@ -4,6 +4,8 @@ using System.Text;
 using Aiursoft.AlertCenter.Configuration;
 using Aiursoft.AlertCenter.Entities;
 using Aiursoft.AlertCenter.Services;
+using Aiursoft.AlertCenter.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json.Linq;
@@ -11,55 +13,55 @@ using Newtonsoft.Json.Linq;
 namespace Aiursoft.AlertCenter.Tests;
 
 [TestClass]
-public class AndroidDialerVoiceSenderTests
+public class CustomDialerVoiceSenderTests
 {
-    private AndroidDialerRegistry _registry = null!;
+    private CustomDialerRegistry _registry = null!;
     private FakeDialerSocket _socket = null!;
-    private AndroidDialerDeviceConnection _connection = null!;
+    private CustomDialerClientConnection _connection = null!;
     private List<(string Phone, VoiceCallOutcome Outcome)> _outcomes = null!;
 
     [TestInitialize]
     public void Initialize()
     {
-        _registry = new AndroidDialerRegistry();
+        _registry = new CustomDialerRegistry();
         _socket = new FakeDialerSocket();
-        _connection = new AndroidDialerDeviceConnection { Socket = _socket };
+        _connection = new CustomDialerClientConnection { Socket = _socket };
         _connection.UpdateHello(
             "dialer-test",
-            "0.1.0",
-            rooted: true,
-            ["new_incident", "escalated", "reopened"],
-            "SPEAKERPHONE");
+            protocolVersion: 1,
+            clientVersion: "1.0.0",
+            capabilities: ["dial", "clip"],
+            clips: ["new_incident", "escalated", "reopened"]);
         _registry.AddOrUpdate(_connection);
         _outcomes = [];
     }
 
-    private AndroidDialerVoiceSender CreateSender(AndroidDialerSettings? dialerSettings = null)
+    private CustomDialerVoiceSender CreateSender(CustomDialerSettings? dialerSettings = null)
     {
         var settings = new VoiceSettings
         {
-            Provider = VoiceSettings.AndroidDialerProvider,
-            AndroidDialer = dialerSettings ?? new AndroidDialerSettings { DeviceToken = "device-secret" }
+            Provider = VoiceSettings.CustomDialerProvider,
+            CustomDialer = dialerSettings ?? new CustomDialerSettings { Token = "dialer-secret" }
         };
-        return new AndroidDialerVoiceSender(
+        return new CustomDialerVoiceSender(
             _registry,
             Options.Create(settings),
-            NullLogger<AndroidDialerVoiceSender>.Instance);
+            NullLogger<CustomDialerVoiceSender>.Instance);
     }
 
     private VoiceCallMessage CreateMessage(params string[] phones) =>
         new VoiceCallMessage(phones, "new_incident", Array.Empty<string>()) with
-    {
-        RecordOutcomeAsync = (phone, outcome) =>
         {
-            lock (_outcomes)
+            RecordOutcomeAsync = (phone, outcome) =>
             {
-                _outcomes.Add((phone, outcome));
-            }
+                lock (_outcomes)
+                {
+                    _outcomes.Add((phone, outcome));
+                }
 
-            return Task.CompletedTask;
-        }
-    };
+                return Task.CompletedTask;
+            }
+        };
 
     private async Task<string> WaitForSentDialAsync()
     {
@@ -91,7 +93,7 @@ public class AndroidDialerVoiceSenderTests
         Assert.AreEqual(45, dial["ringTimeoutSec"]!.Value<int>());
 
         Assert.IsTrue(_connection.ResolvePending(dial["commandId"]!.ToString(),
-            new AndroidDialerCallResult("completed", "accepted", "Played 'new_incident' (3x)", 14)));
+            new CustomDialerCallResult("completed", "accepted", "Played 'new_incident' (3x)", 14, 200)));
         await sendTask;
 
         CollectionAssert.AreEqual(
@@ -100,15 +102,18 @@ public class AndroidDialerVoiceSenderTests
     }
 
     [TestMethod]
-    public async Task DeviceRejectionIsRecordedAsRejectedWithoutDeliveryException()
+    public async Task ClientRejectionIsRecordedAsRejectedAndThrowsDeliveryException()
     {
         var sender = CreateSender();
         var sendTask = sender.SendAsync(CreateMessage("+8613800138000"));
         var dial = JObject.Parse(await WaitForSentDialAsync());
         _connection.ResolvePending(dial["commandId"]!.ToString(),
-            new AndroidDialerCallResult("completed", "rejected", "Unknown audio clip", null));
+            new CustomDialerCallResult("rejected", "rejected", "Phone number is not in allowlist", null, 403));
 
-        await sendTask;
+        var exception = await Assert.ThrowsAsync<VoiceDeliveryException>(() => sendTask);
+        StringAssert.Contains(exception.Message, "HTTP 403");
+        StringAssert.Contains(exception.Message, "+861****8000");
+        Assert.DoesNotContain("+8613800138000", exception.Message);
 
         CollectionAssert.AreEqual(
             new[] { VoiceCallOutcome.Unknown, VoiceCallOutcome.Rejected },
@@ -116,12 +121,13 @@ public class AndroidDialerVoiceSenderTests
     }
 
     [TestMethod]
-    public async Task NoOnlineDeviceIsRecordedAsRejectedWithoutException()
+    public async Task NoOnlineClientIsRecordedAsRejectedAndThrowsDeliveryException()
     {
-        _registry.Remove(_connection.DeviceId, _connection);
+        _registry.Remove(_connection.ClientId, _connection);
         var sender = CreateSender();
 
-        await sender.SendAsync(CreateMessage("+8613800138000"));
+        var exception = await Assert.ThrowsAsync<VoiceDeliveryException>(() => sender.SendAsync(CreateMessage("+8613800138000")));
+        StringAssert.Contains(exception.Message, "no custom dialer client is online");
 
         CollectionAssert.AreEqual(
             new[] { VoiceCallOutcome.Unknown, VoiceCallOutcome.Rejected },
@@ -129,12 +135,12 @@ public class AndroidDialerVoiceSenderTests
     }
 
     [TestMethod]
-    public async Task DeviceDisconnectFailsPendingDispatchAsUnknown()
+    public async Task ClientDisconnectFailsPendingDispatchAsUnknown()
     {
         var sender = CreateSender();
         var sendTask = sender.SendAsync(CreateMessage("+8613800138000"));
         await WaitForSentDialAsync();
-        _connection.FailAllPending(new AndroidDialerCallResult("disconnected", null, null, null));
+        _connection.FailAllPending(new CustomDialerCallResult("disconnected", null, null, null));
 
         var exception = await Assert.ThrowsAsync<VoiceDeliveryException>(() => sendTask);
         StringAssert.Contains(exception.Message, "uncertain result");
@@ -147,9 +153,9 @@ public class AndroidDialerVoiceSenderTests
     [TestMethod]
     public async Task MissingFinalReportTimesOutAsUnknown()
     {
-        var sender = CreateSender(new AndroidDialerSettings
+        var sender = CreateSender(new CustomDialerSettings
         {
-            DeviceToken = "irrelevant-for-sender",
+            Token = "irrelevant-for-sender",
             DispatchTimeoutSeconds = 5
         });
 
@@ -179,7 +185,7 @@ public class AndroidDialerVoiceSenderTests
         Assert.IsFalse(sendTask.IsCompleted);
 
         Assert.IsTrue(_connection.ReportCallStatus(dial["commandId"]!.ToString(),
-            "no_answer", null, "No answer within 45s", null));
+            "no_answer", null, "No answer within 45s", null, 408));
         var exception = await Assert.ThrowsAsync<VoiceDeliveryException>(() => sendTask);
         StringAssert.Contains(exception.Message, "No answer within 45s");
 
@@ -189,36 +195,101 @@ public class AndroidDialerVoiceSenderTests
     }
 
     [TestMethod]
-    public void AndroidDialerModeUsesAudioKeysAsTemplateIds()
+    public void CustomDialerModeResolvesDefaultAndOverriddenClipKeys()
     {
-        var settings = new VoiceSettings { Provider = VoiceSettings.AndroidDialerProvider };
-        Assert.AreEqual("new_incident", settings.ResolveTemplateId(null));
-        Assert.AreEqual("escalated", settings.ResolveTemplateId(IncidentTimelineEntry.LevelChanged));
-        Assert.AreEqual("reopened", settings.ResolveTemplateId(IncidentTimelineEntry.Reopened));
-        Assert.AreEqual(string.Empty, settings.ResolveTemplateId("something-else"));
+        var defaults = new VoiceSettings { Provider = VoiceSettings.CustomDialerProvider };
+        Assert.AreEqual("new_incident", defaults.ResolveTemplateId(null));
+        Assert.AreEqual("escalated", defaults.ResolveTemplateId(IncidentTimelineEntry.LevelChanged));
+        Assert.AreEqual("reopened", defaults.ResolveTemplateId(IncidentTimelineEntry.Reopened));
+        Assert.AreEqual(string.Empty, defaults.ResolveTemplateId("something-else"));
+
+        var overridden = new VoiceSettings
+        {
+            Provider = VoiceSettings.CustomDialerProvider,
+            CustomDialer = new CustomDialerSettings
+            {
+                Token = "secret",
+                Clips = new CustomDialerClipSettings
+                {
+                    NewIncident = "ops_alert_new",
+                    Escalated = "ops_alert_escalated",
+                    Reopened = "ops_alert_reopened"
+                }
+            }
+        };
+        Assert.AreEqual("ops_alert_new", overridden.ResolveTemplateId(null));
+        Assert.AreEqual("ops_alert_escalated", overridden.ResolveTemplateId(IncidentTimelineEntry.LevelChanged));
+        Assert.AreEqual("ops_alert_reopened", overridden.ResolveTemplateId(IncidentTimelineEntry.Reopened));
     }
 
     [TestMethod]
-    public void AndroidDialerValidationDoesNotRequireTencentCredentials()
+    public void CustomDialerValidationDoesNotRequireTencentCredentialsAndRejectsUnknownProvider()
     {
         var valid = new VoiceSettings
         {
-            Provider = VoiceSettings.AndroidDialerProvider,
-            AndroidDialer = new AndroidDialerSettings { DeviceToken = "device-secret" }
+            Provider = VoiceSettings.CustomDialerProvider,
+            CustomDialer = new CustomDialerSettings { Token = "dialer-secret" }
         };
         Assert.IsTrue(valid.TryValidate(out var error));
         Assert.IsNull(error);
 
         var missingToken = new VoiceSettings
         {
-            Provider = VoiceSettings.AndroidDialerProvider,
-            AndroidDialer = new AndroidDialerSettings { DeviceToken = string.Empty }
+            Provider = VoiceSettings.CustomDialerProvider,
+            CustomDialer = new CustomDialerSettings { Token = string.Empty }
         };
         Assert.IsFalse(missingToken.TryValidate(out error));
-        StringAssert.Contains(error, "Voice:AndroidDialer:DeviceToken");
+        StringAssert.Contains(error, "Voice:CustomDialer:Token");
+
+        var unknownProvider = new VoiceSettings { Provider = "InvalidProvider" };
+        Assert.IsFalse(unknownProvider.TryValidate(out error));
+        StringAssert.Contains(error, "Unsupported Voice:Provider");
 
         var tencentDefaults = new VoiceSettings();
         Assert.IsFalse(tencentDefaults.TryValidate(out _));
+    }
+
+    [TestMethod]
+    public void RegistryFiltersByDialCapabilityAndPrefersMatchingClip()
+    {
+        var registry = new CustomDialerRegistry();
+
+        var nonDialClient = new CustomDialerClientConnection { Socket = new FakeDialerSocket() };
+        nonDialClient.UpdateHello("sms-only", 1, "1.0.0", ["sms"], ["new_incident"]);
+        registry.AddOrUpdate(nonDialClient);
+        Assert.IsNull(registry.PickOnlineClient("new_incident"));
+
+        var genericDialClient = new CustomDialerClientConnection { Socket = new FakeDialerSocket() };
+        genericDialClient.UpdateHello("dial-generic", 1, "1.0.0", ["dial"], ["other_clip"]);
+        registry.AddOrUpdate(genericDialClient);
+
+        var clipDialClient = new CustomDialerClientConnection { Socket = new FakeDialerSocket() };
+        clipDialClient.UpdateHello("dial-with-clip", 1, "1.0.0", ["dial", "clip"], ["custom_clip"]);
+        registry.AddOrUpdate(clipDialClient);
+
+        Assert.AreEqual("dial-with-clip", registry.PickOnlineClient("custom_clip")?.ClientId);
+        Assert.IsNotNull(registry.PickOnlineClient("unlisted_clip"));
+    }
+
+    [TestMethod]
+    public async Task VoiceChannelAdapterUsesGenericCustomDialerDefinitionWhenConfigured()
+    {
+        await using var db = new SqliteContext(new DbContextOptionsBuilder<SqliteContext>().UseSqlite("DataSource=:memory:").Options);
+        var settings = new VoiceSettings
+        {
+            Provider = VoiceSettings.CustomDialerProvider,
+            CustomDialer = new CustomDialerSettings { Token = "dialer-secret" }
+        };
+        var adapter = new VoiceChannelAdapter(
+            db,
+            CreateSender(),
+            Options.Create(settings),
+            TestLocalization.For<VoiceChannelAdapter>());
+
+        Assert.AreEqual("Phone Call (Custom Dialer)", adapter.Definition.Name);
+        StringAssert.Contains(adapter.Definition.Description, "custom dialer service");
+        Assert.DoesNotContain("Tencent", adapter.Definition.Name, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Android", adapter.Definition.Description, StringComparison.OrdinalIgnoreCase);
     }
 
     private sealed class FakeDialerSocket : WebSocket

@@ -58,7 +58,7 @@ public partial class PushCenterTests
         _http.Dispose();
     }
 
-    private PushController Controller(string userId = "admin-one", bool administrator = true, params Claim[] claims) => new(_db, _adapters, _processor, _webhookConfigurationProtector, new ApplicationAccessService(_db), _channelAccess, localizer: TestLocalization.For<PushController>(), localizerFactory: TestLocalization.Factory)
+    private PushController Controller(string userId = "admin-one", bool administrator = true, params Claim[] claims) => new(_db, _adapters, _processor, _webhookConfigurationProtector, new ApplicationAccessService(_db), _channelAccess, Options.Create(new VoiceSettings()), new CustomDialerRegistry(), localizer: TestLocalization.For<PushController>(), localizerFactory: TestLocalization.Factory)
     {
         ControllerContext = new ControllerContext
         {

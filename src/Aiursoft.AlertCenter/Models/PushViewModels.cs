@@ -26,7 +26,17 @@ public class PushViewModel : UiStackLayoutViewModel
     public bool CanRetryDelivery { get; set; }
     public bool CanManagePush { get; set; }
     public HashSet<Guid> ManageableApplicationIds { get; set; } = [];
+    public bool UseCustomDialer { get; set; }
+    public List<CustomDialerClientStatus> OnlineDialerClients { get; set; } = [];
 }
+
+public sealed record CustomDialerClientStatus(
+    string ClientId,
+    int ProtocolVersion,
+    string? ClientVersion,
+    IReadOnlyList<string> Capabilities,
+    IReadOnlyList<string> Clips,
+    DateTimeOffset LastSeenAt);
 
 public class ApplicationPushBindingsRequest
 {
@@ -67,4 +77,6 @@ public class PushChannelEditViewModel : UiStackLayoutViewModel
     [StringLength(8000)] public string? EmailCcRecipients { get; set; }
     public bool IsEnabled { get; set; } = true;
     public List<ChannelTypeDefinition> ChannelTypes { get; set; } = [];
+    public bool UseCustomDialer { get; set; }
+    public List<CustomDialerClientStatus> OnlineDialerClients { get; set; } = [];
 }

@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Aiursoft.AlertCenter.Authorization;
+using Aiursoft.AlertCenter.Configuration;
 using Aiursoft.AlertCenter.Entities;
 using Aiursoft.AlertCenter.Models;
 using Aiursoft.AlertCenter.Services;
@@ -8,17 +9,29 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 
 namespace Aiursoft.AlertCenter.Controllers;
 
 [Authorize]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class PushController(TemplateDbContext db, IEnumerable<INotificationChannelAdapter> adapters, PushDeliveryProcessor processor, WebhookConfigurationProtector webhookConfigurationProtector, IApplicationAccessService applicationAccess, IPushChannelAccessService channelAccess, IStringLocalizer<PushController> localizer, IStringLocalizerFactory localizerFactory) : Controller
+public class PushController(TemplateDbContext db, IEnumerable<INotificationChannelAdapter> adapters, PushDeliveryProcessor processor, WebhookConfigurationProtector webhookConfigurationProtector, IApplicationAccessService applicationAccess, IPushChannelAccessService channelAccess, IOptions<VoiceSettings> voiceOptions, CustomDialerRegistry dialerRegistry, IStringLocalizer<PushController> localizer, IStringLocalizerFactory localizerFactory) : Controller
 {
     public static readonly Guid BuiltInOnCallSmsChannelId = new("00000000-0000-0000-0000-000000000001");
     public static readonly Guid BuiltInOnCallVoiceChannelId = new("00000000-0000-0000-0000-000000000002");
 
     private List<ChannelTypeDefinition> Types => adapters.Select(adapter => adapter.Definition).ToList();
+
+    private List<CustomDialerClientStatus> GetOnlineDialerClients() =>
+        dialerRegistry.Snapshot()
+            .Select(client => new CustomDialerClientStatus(
+                client.ClientId,
+                client.ProtocolVersion,
+                client.ClientVersion,
+                client.Capabilities,
+                client.Clips,
+                client.LastSeenAt))
+            .ToList();
 
     [RenderInNavBar(NavGroupName = "Features", NavGroupOrder = 1,
         CascadedLinksGroupName = "Notifications", CascadedLinksIcon = "send", CascadedLinksOrder = 2,
@@ -27,7 +40,9 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
     public async Task<IActionResult> Index() => this.StackView(new PushViewModel
     {
         ChannelTypes = Types,
-        Channels = await db.PushChannels.AsNoTracking().OrderByDescending(channel => channel.CreatedAtUtc).ToListAsync()
+        Channels = await db.PushChannels.AsNoTracking().OrderByDescending(channel => channel.CreatedAtUtc).ToListAsync(),
+        UseCustomDialer = voiceOptions.Value.UseCustomDialer,
+        OnlineDialerClients = voiceOptions.Value.UseCustomDialer ? GetOnlineDialerClients() : []
     });
 
     [HttpGet]
@@ -36,7 +51,10 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
     {
         var model = new PushChannelEditViewModel
         {
-            Type = Types.Any(item => item.Key == type) ? type! : string.Empty, ChannelTypes = Types
+            Type = Types.Any(item => item.Key == type) ? type! : string.Empty,
+            ChannelTypes = Types,
+            UseCustomDialer = voiceOptions.Value.UseCustomDialer,
+            OnlineDialerClients = voiceOptions.Value.UseCustomDialer ? GetOnlineDialerClients() : []
         };
         await PopulateRecipients(model);
         return this.StackView(model, "Edit");
@@ -57,6 +75,8 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
             WebhookHeadersJson = webhookHeadersJson, WebhookPayloadTemplate = channel.WebhookPayloadTemplate,
             EmailRecipient = channel.EmailRecipient, EmailCcRecipients = channel.EmailCcRecipients,
             IsEnabled = channel.IsEnabled, ChannelTypes = Types,
+            UseCustomDialer = voiceOptions.Value.UseCustomDialer,
+            OnlineDialerClients = voiceOptions.Value.UseCustomDialer ? GetOnlineDialerClients() : [],
             RecipientUserIds = await db.PushChannelUsers.Where(link => link.ChannelId == id).Select(link => link.UserId).ToArrayAsync(),
             RecipientRoleIds = await db.PushChannelRoles.Where(link => link.ChannelId == id).Select(link => link.RoleId).ToArrayAsync(),
             BindingUserIds = await db.PushChannelBindingUsers.Where(link => link.ChannelId == id).Select(link => link.UserId).ToArrayAsync(),
@@ -71,6 +91,8 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
     public async Task<IActionResult> Save(PushChannelEditViewModel model)
     {
         model.ChannelTypes = Types;
+        model.UseCustomDialer = voiceOptions.Value.UseCustomDialer;
+        model.OnlineDialerClients = voiceOptions.Value.UseCustomDialer ? GetOnlineDialerClients() : [];
         await PopulateRecipients(model);
         model.RecipientUserIds = model.RecipientUserIds.Distinct().ToArray();
         model.RecipientRoleIds = model.RecipientRoleIds.Distinct().ToArray();

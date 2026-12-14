@@ -7,15 +7,15 @@ using Microsoft.Extensions.Options;
 namespace Aiursoft.AlertCenter.Services;
 
 /// <summary>
-/// Dispatches voice alert calls to connected rooted Android dialer devices over WebSocket and
-/// maps the reported call_status to VoiceCallOutcome. Outcome semantics match the Tencent Cloud
-/// sender: uncertain results stay Unknown (never auto-retried), explicit rejections are Rejected
-/// (retryable by an administrator).
+/// Dispatches voice alert calls to connected custom dialer service clients over the standardized
+/// /ws/voice-dialer WebSocket interface and maps the reported call_status to VoiceCallOutcome.
+/// Outcome semantics match TencentCloudVoiceSender: uncertain results stay Unknown (never auto-retried),
+/// explicit rejections are Rejected (retryable by an administrator).
 /// </summary>
-public sealed class AndroidDialerVoiceSender(
-    AndroidDialerRegistry registry,
+public sealed class CustomDialerVoiceSender(
+    CustomDialerRegistry registry,
     IOptions<VoiceSettings> options,
-    ILogger<AndroidDialerVoiceSender> logger) : IVoiceSender
+    ILogger<CustomDialerVoiceSender> logger) : IVoiceSender
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -31,29 +31,30 @@ public sealed class AndroidDialerVoiceSender(
             throw new InvalidOperationException(error);
         }
 
-        var dialer = settings.AndroidDialer!;
+        var dialer = settings.CustomDialer!;
         var failed = new List<string>();
 
         foreach (var phoneNumber in message.PhoneNumbers)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            // Persist the uncertain outcome before the command can reach the device.
+            // Persist the uncertain outcome before the command can reach the dialer service.
             if (message.RecordOutcomeAsync != null)
                 await message.RecordOutcomeAsync(phoneNumber, VoiceCallOutcome.Unknown);
 
             var outcome = VoiceCallOutcome.Unknown;
             try
             {
-                var connection = registry.PickOnlineDevice(message.TemplateId);
+                var connection = registry.PickOnlineClient(message.TemplateId);
                 if (connection == null)
                 {
-                    // No dialer device is online: an explicit, retryable rejection.
+                    // No dialer service client is online: an explicit, retryable rejection.
                     outcome = VoiceCallOutcome.Rejected;
                     logger.LogWarning(
-                        "No Android dialer device is online for clip {Clip}; {Phone} is marked as rejected",
+                        "No custom dialer client is online for clip {Clip}; {Phone} is marked as rejected",
                         message.TemplateId,
                         SmsChannelAdapter.MaskPhoneNumber(phoneNumber));
+                    failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: no custom dialer client is online");
                 }
                 else
                 {
@@ -61,10 +62,14 @@ public sealed class AndroidDialerVoiceSender(
                     var result = await DispatchAsync(connection, commandId, phoneNumber, message.TemplateId, dialer, cancellationToken);
                     outcome = MapOutcome(result);
                     logger.LogInformation(
-                        "Android dialer device {DeviceId} completed command {CommandId} for {Phone} (status={Status}, outcome={Outcome}, durationSec={DurationSec})",
-                        connection.DeviceId, commandId, SmsChannelAdapter.MaskPhoneNumber(phoneNumber),
-                        result.Status, outcome, result.DurationSec);
-                    if (outcome == VoiceCallOutcome.Unknown)
+                        "Custom dialer client {ClientId} completed command {CommandId} for {Phone} (status={Status}, outcome={Outcome}, httpStatus={HttpStatus}, durationSec={DurationSec})",
+                        connection.ClientId, commandId, SmsChannelAdapter.MaskPhoneNumber(phoneNumber),
+                        result.Status, outcome, result.HttpStatus, result.DurationSec);
+                    if (outcome == VoiceCallOutcome.Rejected)
+                    {
+                        failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: {DescribeRejected(result)}");
+                    }
+                    else if (outcome == VoiceCallOutcome.Unknown)
                     {
                         failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: {DescribeUncertain(result)}");
                     }
@@ -76,11 +81,11 @@ public sealed class AndroidDialerVoiceSender(
             }
             catch (OperationCanceledException)
             {
-                failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: timed out after {dialer.DispatchTimeoutSeconds}s waiting for the dialer device");
+                failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: timed out after {dialer.DispatchTimeoutSeconds}s waiting for the custom dialer service");
             }
             catch (WebSocketException)
             {
-                failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: dialer device connection dropped");
+                failed.Add($"{SmsChannelAdapter.MaskPhoneNumber(phoneNumber)}: custom dialer service connection dropped");
             }
 
             if (outcome != VoiceCallOutcome.Unknown && message.RecordOutcomeAsync != null)
@@ -89,19 +94,19 @@ public sealed class AndroidDialerVoiceSender(
 
         if (failed.Count > 0)
         {
-            throw new VoiceDeliveryException($"Android dialer failed for {failed.Count} recipient(s): {string.Join("; ", failed)}");
+            throw new VoiceDeliveryException($"Custom dialer service failed for {failed.Count} recipient(s): {string.Join("; ", failed)}");
         }
     }
 
-    private async Task<AndroidDialerCallResult> DispatchAsync(
-        AndroidDialerDeviceConnection connection,
+    private async Task<CustomDialerCallResult> DispatchAsync(
+        CustomDialerClientConnection connection,
         string commandId,
         string phoneNumber,
         string clipKey,
-        AndroidDialerSettings dialer,
+        CustomDialerSettings dialer,
         CancellationToken cancellationToken)
     {
-        var completion = new TaskCompletionSource<AndroidDialerCallResult>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var completion = new TaskCompletionSource<CustomDialerCallResult>(TaskCreationOptions.RunContinuationsAsynchronously);
         connection.TrackPending(commandId, completion);
         try
         {
@@ -126,7 +131,7 @@ public sealed class AndroidDialerVoiceSender(
         }
     }
 
-    internal static VoiceCallOutcome MapOutcome(AndroidDialerCallResult result) =>
+    internal static VoiceCallOutcome MapOutcome(CustomDialerCallResult result) =>
         result.Outcome?.Trim().ToLowerInvariant() switch
         {
             "accepted" => VoiceCallOutcome.Accepted,
@@ -134,7 +139,14 @@ public sealed class AndroidDialerVoiceSender(
             _ => VoiceCallOutcome.Unknown
         };
 
-    private static string DescribeUncertain(AndroidDialerCallResult result)
+    private static string DescribeRejected(CustomDialerCallResult result)
+    {
+        var statusPrefix = result.HttpStatus.HasValue ? $"HTTP {result.HttpStatus.Value}" : "rejected";
+        var reason = string.IsNullOrWhiteSpace(result.Reason) ? null : result.Reason.Trim();
+        return reason == null ? statusPrefix : $"{statusPrefix}: {reason}";
+    }
+
+    private static string DescribeUncertain(CustomDialerCallResult result)
     {
         var reason = string.IsNullOrWhiteSpace(result.Reason) ? null : result.Reason.Trim();
         return reason ?? $"uncertain result (status={result.Status})";

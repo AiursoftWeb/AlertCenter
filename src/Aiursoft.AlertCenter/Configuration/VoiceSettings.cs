@@ -15,18 +15,30 @@ public sealed class VoiceTemplateSettings
         !string.IsNullOrWhiteSpace(Reopened);
 }
 
-public sealed class AndroidDialerSettings
+public sealed class CustomDialerClipSettings
 {
-    public string DeviceToken { get; set; } = string.Empty;
+    public const string DefaultNewIncident = "new_incident";
+    public const string DefaultEscalated = "escalated";
+    public const string DefaultReopened = "reopened";
+
+    public string NewIncident { get; set; } = DefaultNewIncident;
+    public string Escalated { get; set; } = DefaultEscalated;
+    public string Reopened { get; set; } = DefaultReopened;
+}
+
+public sealed class CustomDialerSettings
+{
+    public string Token { get; set; } = string.Empty;
     public int DispatchTimeoutSeconds { get; set; } = 90;
     public int PlayTimes { get; set; } = 3;
     public int RingTimeoutSeconds { get; set; } = 45;
+    public CustomDialerClipSettings? Clips { get; set; } = new();
 }
 
 public sealed class VoiceSettings
 {
     public const string TencentCloudProvider = "TencentCloud";
-    public const string AndroidDialerProvider = "AndroidDialer";
+    public const string CustomDialerProvider = "CustomDialer";
 
     public string Provider { get; set; } = TencentCloudProvider;
     public string SecretId { get; set; } = string.Empty;
@@ -36,23 +48,23 @@ public sealed class VoiceSettings
     public int PlayTimes { get; set; } = 2;
     public string Region { get; set; } = "ap-guangzhou";
     public string Endpoint { get; set; } = "vms.tencentcloudapi.com";
-    public AndroidDialerSettings? AndroidDialer { get; set; } = new();
+    public CustomDialerSettings? CustomDialer { get; set; } = new();
 
-    public bool UseAndroidDialer =>
-        string.Equals(Provider.Trim(), AndroidDialerProvider, StringComparison.OrdinalIgnoreCase);
+    public bool UseCustomDialer =>
+        string.Equals(Provider.Trim(), CustomDialerProvider, StringComparison.OrdinalIgnoreCase);
 
-    // AndroidDialer 模式下模板 ID 即拨号端内置音频键（new_incident / escalated / reopened）。
     public string ResolveTemplateId(string? incidentEventType)
     {
-        if (UseAndroidDialer)
+        if (UseCustomDialer)
         {
-            return incidentEventType switch
+            var clips = CustomDialer?.Clips;
+            return (incidentEventType switch
             {
-                null => "new_incident",
-                IncidentTimelineEntry.LevelChanged => "escalated",
-                IncidentTimelineEntry.Reopened => "reopened",
-                _ => string.Empty
-            };
+                null => FallbackClip(clips?.NewIncident, CustomDialerClipSettings.DefaultNewIncident),
+                IncidentTimelineEntry.LevelChanged => FallbackClip(clips?.Escalated, CustomDialerClipSettings.DefaultEscalated),
+                IncidentTimelineEntry.Reopened => FallbackClip(clips?.Reopened, CustomDialerClipSettings.DefaultReopened),
+                _ => null
+            })?.Trim() ?? string.Empty;
         }
 
         return (incidentEventType switch
@@ -64,20 +76,34 @@ public sealed class VoiceSettings
         })?.Trim() ?? string.Empty;
     }
 
+    private static string FallbackClip(string? configured, string defaultKey) =>
+        string.IsNullOrWhiteSpace(configured) ? defaultKey : configured;
+
     public bool TryValidate(out string? error, IStringLocalizer? localizer = null)
     {
         error = null;
-        if (UseAndroidDialer)
+        var normalizedProvider = Provider.Trim();
+        if (!string.IsNullOrEmpty(normalizedProvider) &&
+            !string.Equals(normalizedProvider, TencentCloudProvider, StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(normalizedProvider, CustomDialerProvider, StringComparison.OrdinalIgnoreCase))
         {
-            var dialer = AndroidDialer ?? new AndroidDialerSettings();
-            if (string.IsNullOrWhiteSpace(dialer.DeviceToken) ||
+            error = localizer is null
+                ? $"Unsupported Voice:Provider '{Provider}'. Supported values are '{TencentCloudProvider}' and '{CustomDialerProvider}'."
+                : localizer["Unsupported Voice:Provider '{0}'. Supported values are '{1}' and '{2}'.", Provider, TencentCloudProvider, CustomDialerProvider].Value;
+            return false;
+        }
+
+        if (UseCustomDialer)
+        {
+            var dialer = CustomDialer ?? new CustomDialerSettings();
+            if (string.IsNullOrWhiteSpace(dialer.Token) ||
                 dialer.DispatchTimeoutSeconds is < 5 or > 600 ||
                 dialer.PlayTimes is < 1 or > 5 ||
                 dialer.RingTimeoutSeconds is < 10 or > 120)
             {
                 error = localizer is null
-                    ? "Please configure Voice:AndroidDialer:DeviceToken, Voice:AndroidDialer:DispatchTimeoutSeconds (5-600), Voice:AndroidDialer:PlayTimes (1-5), and Voice:AndroidDialer:RingTimeoutSeconds (10-120)."
-                    : localizer["Please configure Voice:AndroidDialer:DeviceToken, Voice:AndroidDialer:DispatchTimeoutSeconds (5-600), Voice:AndroidDialer:PlayTimes (1-5), and Voice:AndroidDialer:RingTimeoutSeconds (10-120)."].Value;
+                    ? "Please configure Voice:CustomDialer:Token, Voice:CustomDialer:DispatchTimeoutSeconds (5-600), Voice:CustomDialer:PlayTimes (1-5), and Voice:CustomDialer:RingTimeoutSeconds (10-120)."
+                    : localizer["Please configure Voice:CustomDialer:Token, Voice:CustomDialer:DispatchTimeoutSeconds (5-600), Voice:CustomDialer:PlayTimes (1-5), and Voice:CustomDialer:RingTimeoutSeconds (10-120)."].Value;
                 return false;
             }
 

@@ -213,12 +213,19 @@ public class VoiceChannelAdapter(
     IOptions<VoiceSettings> options,
     IStringLocalizer<VoiceChannelAdapter> localizer) : INotificationChannelAdapter
 {
-    public ChannelTypeDefinition Definition { get; } = new(
-        "voice",
-        localizer["Phone Call (Tencent Cloud)"].Value,
-        localizer["Place voice call alerts via Tencent Cloud VMS to the bound phone numbers of selected users and user groups."].Value,
-        "phone-call",
-        false);
+    public ChannelTypeDefinition Definition { get; } = options.Value.UseCustomDialer
+        ? new(
+            "voice",
+            localizer["Phone Call (Custom Dialer)"].Value,
+            localizer["Place voice call alerts via a custom dialer service over the standardized WebSocket interface to the bound phone numbers of selected users and user groups."].Value,
+            "phone-call",
+            false)
+        : new(
+            "voice",
+            localizer["Phone Call (Tencent Cloud)"].Value,
+            localizer["Place voice call alerts via Tencent Cloud VMS to the bound phone numbers of selected users and user groups."].Value,
+            "phone-call",
+            false);
 
     public async Task<NotificationDeliveryResult> DeliverAsync(PushDelivery delivery, CancellationToken cancellationToken = default)
     {
@@ -272,7 +279,9 @@ public class VoiceChannelAdapter(
         var templateId = options.Value.ResolveTemplateId(delivery.IncidentEvent?.Type);
         if (string.IsNullOrWhiteSpace(templateId))
         {
-            return new(false, ErrorMessage: localizer["Tencent Cloud VMS template ID is not configured for this notification type. Please check Voice:Templates settings."].Value);
+            return new(false, ErrorMessage: options.Value.UseCustomDialer
+                ? localizer["Custom dialer audio clip key is not configured for this notification type. Please check Voice:CustomDialer:Clips settings."].Value
+                : localizer["Tencent Cloud VMS template ID is not configured for this notification type. Please check Voice:Templates settings."].Value);
         }
 
         try
@@ -309,7 +318,9 @@ public class VoiceChannelAdapter(
         }
         catch (InvalidOperationException)
         {
-            return new(false, ErrorMessage: localizer["Invalid Tencent Cloud VMS configuration. Please check Voice settings."].Value);
+            return new(false, ErrorMessage: options.Value.UseCustomDialer
+                ? localizer["Invalid custom dialer service configuration. Please check Voice:CustomDialer settings."].Value
+                : localizer["Invalid Tencent Cloud VMS configuration. Please check Voice settings."].Value);
         }
         catch (VoiceDeliveryException exception)
         {

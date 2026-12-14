@@ -1,3 +1,4 @@
+@using Aiursoft.WebTools
 @model Aiursoft.AlertCenter.Models.PushViewModel
 
 @section styles {
@@ -49,6 +50,33 @@
                         </div>
                     </div>
                     <p class="text-muted small mb-4" style="line-height: 1.5;">@type.Description</p>
+                    @if (type.Key == "voice" && Model.UseCustomDialer)
+                    {
+                        <div class="mb-3">
+                            @if (Model.OnlineDialerClients.Count > 0)
+                            {
+                                <span class="badge bg-success-subtle text-success border border-success-subtle mb-2">
+                                    <span class="ac-status-dot dot-success ac-pulse"></span>@Localizer["{0} dialer service client(s) online", Model.OnlineDialerClients.Count]
+                                </span>
+                                <div class="small text-muted">
+                                    @foreach (var client in Model.OnlineDialerClients)
+                                    {
+                                        <div class="d-flex justify-content-between align-items-center gap-2">
+                                            <code class="text-truncate">@client.ClientId</code>
+                                            <span class="text-nowrap" data-utc-time="@client.LastSeenAt.UtcDateTime.ToHtmlDateTime()"></span>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle mb-1">
+                                    <span class="ac-status-dot dot-muted"></span>@Localizer["No custom dialer service online"]
+                                </span>
+                                <div class="small text-muted">@Localizer["Waiting for a custom dialer service to connect to /ws/voice-dialer."]</div>
+                            }
+                        </div>
+                    }
                 </div>
                 <div>
                     <a asp-action="Create" asp-route-type="@type.Key" class="btn btn-outline-primary btn-sm w-100">

@@ -64,14 +64,14 @@ public class Startup : IWebStartup
         services.Configure<SmsSettings>(configuration.GetSection("Sms"));
         services.AddSingleton<ISmsSender, TencentCloudSmsSender>();
         services.Configure<VoiceSettings>(configuration.GetSection("Voice"));
-        services.AddSingleton<AndroidDialerRegistry>();
+        services.AddSingleton<CustomDialerRegistry>();
         services.AddSingleton<TencentCloudVoiceSender>();
-        services.AddSingleton<AndroidDialerVoiceSender>();
+        services.AddSingleton<CustomDialerVoiceSender>();
         services.AddSingleton<IVoiceSender>(provider =>
         {
             var voiceSettings = provider.GetRequiredService<IOptions<VoiceSettings>>().Value;
-            return voiceSettings.UseAndroidDialer
-                ? provider.GetRequiredService<AndroidDialerVoiceSender>()
+            return voiceSettings.UseCustomDialer
+                ? provider.GetRequiredService<CustomDialerVoiceSender>()
                 : provider.GetRequiredService<TencentCloudVoiceSender>();
         });
         services.AddSingleton<IOnCallScheduleGenerator, OnCallScheduleGenerator>();
@@ -153,7 +153,7 @@ public class Startup : IWebStartup
         });
         app.UseStatusCodePagesWithReExecute("/Error/Code{0}");
         app.UseWebSockets();
-        app.UseMiddleware<AndroidDialerWebSocketMiddleware>();
+        app.UseMiddleware<CustomDialerWebSocketMiddleware>();
         app.UseStaticFiles();
         app.UseRouting();
         app.UseAuthentication();
