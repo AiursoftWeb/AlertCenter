@@ -12,18 +12,23 @@ public partial class IncidentPagesTests
         await LoginAsAdmin();
         var html = await Http.GetStringAsync("/SeverityPolicy");
         Assert.DoesNotContain("SMS policy can be saved", html);
+        Assert.DoesNotContain("Phone call policy can be saved", html);
         Assert.Contains("Rules[4].ShowInLists", html);
         Assert.Contains("SmsEvents.NewIncident", html);
         Assert.Contains("SmsEvents.Escalated", html);
         Assert.Contains("SmsEvents.Mitigated", html);
         Assert.Contains("SmsEvents.Resolved", html);
         Assert.Contains("SmsEvents.Reopened", html);
+        Assert.Contains("VoiceEvents.NewIncident", html);
+        Assert.Contains("VoiceEvents.Escalated", html);
+        Assert.Contains("VoiceEvents.Reopened", html);
         var values = new Dictionary<string, string>();
         for (var i = 0; i < 5; i++)
         {
             values[$"Rules[{i}].Level"] = $"sev{i}";
             values[$"Rules[{i}].Email"] = (i == 4).ToString();
             values[$"Rules[{i}].Sms"] = (i == 3).ToString();
+            values[$"Rules[{i}].Voice"] = (i == 0).ToString();
             values[$"Rules[{i}].Webhook"] = (i == 2).ToString();
             values[$"Rules[{i}].InApp"] = (i == 1).ToString();
             values[$"Rules[{i}].ShowInLists"] = (i == 0).ToString();
@@ -33,6 +38,9 @@ public partial class IncidentPagesTests
         values["SmsEvents.Reopened"] = "true";
         values["SmsEvents.Mitigated"] = "false";
         values["SmsEvents.Resolved"] = "false";
+        values["VoiceEvents.NewIncident"] = "true";
+        values["VoiceEvents.Escalated"] = "false";
+        values["VoiceEvents.Reopened"] = "true";
         using var noToken = await PostForm("/SeverityPolicy/Save", values, "/SeverityPolicy", includeToken: false);
         Assert.AreEqual(HttpStatusCode.BadRequest, noToken.StatusCode);
         using var saved = await PostForm("/SeverityPolicy/Save", values, "/SeverityPolicy");
@@ -46,16 +54,22 @@ public partial class IncidentPagesTests
             {
                 Assert.AreEqual(i == 4, rows[i].Email);
                 Assert.AreEqual(i == 3, rows[i].Sms);
+                Assert.AreEqual(i == 0, rows[i].Voice);
                 Assert.AreEqual(i == 2, rows[i].Webhook);
                 Assert.AreEqual(i == 1, rows[i].InApp);
                 Assert.AreEqual(i == 0, rows[i].ShowInLists);
             }
-            var smsEvents = await new Services.SeverityPolicyStore(db).LoadSmsEventsAsync();
+            var store = new Services.SeverityPolicyStore(db);
+            var smsEvents = await store.LoadSmsEventsAsync();
             Assert.IsTrue(smsEvents.NewIncident);
             Assert.IsTrue(smsEvents.Escalated);
             Assert.IsTrue(smsEvents.Reopened);
             Assert.IsFalse(smsEvents.Mitigated);
             Assert.IsFalse(smsEvents.Resolved);
+            var voiceEvents = await store.LoadVoiceEventsAsync();
+            Assert.IsTrue(voiceEvents.NewIncident);
+            Assert.IsFalse(voiceEvents.Escalated);
+            Assert.IsTrue(voiceEvents.Reopened);
         }
         values["Rules[4].Level"] = "sev3";
         using var duplicate = await PostForm("/SeverityPolicy/Save", values, "/SeverityPolicy");
@@ -144,6 +158,44 @@ public partial class IncidentPagesTests
             var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
             var channel = await db.PushChannels.SingleAsync(c => c.Name == "Ops SMS Channel");
             Assert.AreEqual("sms", channel.Type);
+            Assert.IsTrue(await db.PushChannelUsers.AnyAsync(u => u.ChannelId == channel.Id && u.UserId == adminId));
+        }
+    }
+
+    [TestMethod]
+    public async Task VoiceChannelCanBeCreatedAndAppearsInPushIndex()
+    {
+        await LoginAsAdmin();
+
+        var indexHtml = await Http.GetStringAsync("/Push");
+        Assert.Contains("Phone Call (Tencent Cloud)", indexHtml);
+
+        var createHtml = await Http.GetStringAsync("/Push/Create?type=voice");
+        Assert.Contains("Tencent Cloud Voice service", createHtml);
+        Assert.Contains("/Manage/ChangePhoneNumber", createHtml);
+        Assert.Contains("/SeverityPolicy", createHtml);
+
+        string adminId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            adminId = (await db.Users.FirstAsync()).Id;
+        }
+
+        using var saveResponse = await PostForm("/Push/Save", new Dictionary<string, string>
+        {
+            ["Name"] = "Ops Voice Channel",
+            ["Type"] = "voice",
+            ["RecipientUserIds"] = adminId,
+            ["IsEnabled"] = "true"
+        }, "/Push/Create?type=voice");
+        Assert.AreEqual(HttpStatusCode.Redirect, saveResponse.StatusCode);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var channel = await db.PushChannels.SingleAsync(c => c.Name == "Ops Voice Channel");
+            Assert.AreEqual("voice", channel.Type);
             Assert.IsTrue(await db.PushChannelUsers.AnyAsync(u => u.ChannelId == channel.Id && u.UserId == adminId));
         }
     }

@@ -17,13 +17,18 @@ public class SeverityPolicyController(TemplateDbContext db, IEnumerable<INotific
     [RenderInNavBar(NavGroupName = "Features", NavGroupOrder = 1,
         CascadedLinksGroupName = "Notifications", CascadedLinksIcon = "send", CascadedLinksOrder = 2,
         LinkText = "Severity policy", LinkOrder = 3)]
-    public async Task<IActionResult> Index(CancellationToken cancellationToken) =>
-        this.StackView(new SeverityPolicyViewModel
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    {
+        var store = new SeverityPolicyStore(db);
+        return this.StackView(new SeverityPolicyViewModel
         {
             SmsAvailable = adapters.Any(adapter => adapter.Definition.Key == "sms"),
+            VoiceAvailable = adapters.Any(adapter => adapter.Definition.Key == "voice"),
             Rules = await db.SeverityRules.AsNoTracking().OrderBy(rule => rule.Level).ToListAsync(cancellationToken),
-            SmsEvents = await new SeverityPolicyStore(db).LoadSmsEventsAsync(cancellationToken)
+            SmsEvents = await store.LoadSmsEventsAsync(cancellationToken),
+            VoiceEvents = await store.LoadVoiceEventsAsync(cancellationToken)
         });
+    }
 
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Save(SeverityPolicyViewModel model, CancellationToken cancellationToken)
@@ -35,6 +40,7 @@ public class SeverityPolicyController(TemplateDbContext db, IEnumerable<INotific
         if (!ModelState.IsValid)
         {
             model.SmsAvailable = adapters.Any(adapter => adapter.Definition.Key == "sms");
+            model.VoiceAvailable = adapters.Any(adapter => adapter.Definition.Key == "voice");
             return this.StackView(model, nameof(Index));
         }
         foreach (var rule in rules)
@@ -42,12 +48,15 @@ public class SeverityPolicyController(TemplateDbContext db, IEnumerable<INotific
             var submitted = model.Rules.Single(item => item.Level == rule.Level);
             rule.Email = submitted.Email;
             rule.Sms = submitted.Sms;
+            rule.Voice = submitted.Voice;
             rule.Webhook = submitted.Webhook;
             rule.InApp = submitted.InApp;
             rule.ShowInLists = submitted.ShowInLists;
         }
-        await new SeverityPolicyStore(db).StageSmsEventsAsync(model.SmsEvents, cancellationToken);
-        // Save the entire matrix and SMS event switches atomically. Each subsequent operation loads the current policy.
+        var store = new SeverityPolicyStore(db);
+        await store.StageSmsEventsAsync(model.SmsEvents, cancellationToken);
+        await store.StageVoiceEventsAsync(model.VoiceEvents, cancellationToken);
+        // Save the entire matrix and event switches atomically. Each subsequent operation loads the current policy.
         await db.SaveChangesAsync(cancellationToken);
         TempData["PolicySaved"] = true;
         return RedirectToAction(nameof(Index));

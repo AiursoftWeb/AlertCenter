@@ -1,3 +1,4 @@
+@using Aiursoft.WebTools
 @model Aiursoft.AlertCenter.Models.PushChannelEditViewModel
 
 @section styles {
@@ -31,6 +32,7 @@
             "webhook" => "icon-success",
             "email" => "icon-warning",
             "sms" => "icon-indigo",
+            "voice" => "icon-danger",
             "inapp" => "icon-primary",
             _ => "icon-indigo"
         };
@@ -203,6 +205,130 @@
                                 </div>
                             </div>
                         }
+                        else if (Model.Type == "voice")
+                        {
+                            @if (Model.UseCustomDialer)
+                            {
+                                <div class="alert alert-info small mb-3" role="alert">
+                                    <div class="alert-icon">
+                                        <i class="align-middle" data-lucide="info" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="alert-message text-break">
+                                        <strong>@Localizer["Custom dialer service"]</strong>@Localizer[": Phone calls are dispatched to the bound phone numbers of the selected users and user group members via a custom dialer service connected over the standardized WebSocket endpoint"] <code>/ws/voice-dialer</code> @Localizer["(configure"] <code>Voice__Provider=CustomDialer</code> @Localizer["and"] <code>Voice__CustomDialer__Token</code> @Localizer["via environment variables). Users can bind their phone numbers in"] <a asp-controller="Manage" asp-action="ChangePhoneNumber">@Localizer["Profile Settings"]</a>@Localizer[", and global phone call severity rules can be configured in"] <a asp-controller="SeverityPolicy" asp-action="Index">@Localizer["Severity policy"]</a>.
+                                    </div>
+                                </div>
+
+                                @if (Model.OnlineDialerClients.Count > 0)
+                                {
+                                    <div class="card border mb-3">
+                                        <div class="card-header bg-transparent py-2 d-flex align-items-center justify-content-between">
+                                            <h3 class="h6 mb-0 fw-semibold">
+                                                <i class="align-middle me-1 text-success" data-lucide="radio" aria-hidden="true"></i>@Localizer["Connected custom dialer service clients"]
+                                            </h3>
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle">@Model.OnlineDialerClients.Count</span>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm align-middle mb-0 small">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="ps-3">@Localizer["Client ID"]</th>
+                                                        <th>@Localizer["Version"]</th>
+                                                        <th>@Localizer["Capabilities"]</th>
+                                                        <th>@Localizer["Audio Clips"]</th>
+                                                        <th class="pe-3">@Localizer["Last Heartbeat"]</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                @foreach (var client in Model.OnlineDialerClients)
+                                                {
+                                                    <tr>
+                                                        <td class="ps-3 font-monospace">@client.ClientId</td>
+                                                        <td class="font-monospace">v@(client.ProtocolVersion)@(string.IsNullOrWhiteSpace(client.ClientVersion) ? "" : $" / {client.ClientVersion}")</td>
+                                                        <td class="font-monospace">@(client.Capabilities.Count > 0 ? string.Join(", ", client.Capabilities) : "—")</td>
+                                                        <td class="font-monospace">@(client.Clips.Count > 0 ? string.Join(", ", client.Clips) : "—")</td>
+                                                        <td class="pe-3"><span data-utc-time="@client.LastSeenAt.UtcDateTime.ToHtmlDateTime()"></span></td>
+                                                    </tr>
+                                                }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-warning small mb-3" role="status">
+                                        <div class="alert-icon">
+                                            <i class="align-middle" data-lucide="alert-triangle" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="alert-message">
+                                            @Localizer["No custom dialer service client is currently online. Calls will be rejected until a client connects to /ws/voice-dialer."]
+                                        </div>
+                                    </div>
+                                }
+
+                                <details class="card border bg-body-tertiary mb-4">
+                                    <summary class="card-header bg-transparent py-2" style="cursor: pointer;">
+                                        <span class="h6 mb-0 fw-semibold text-primary">
+                                            <i class="align-middle me-1" data-lucide="file-json" aria-hidden="true"></i>@Localizer["Standardized WebSocket Dialer Interface Specification"]
+                                        </span>
+                                    </summary>
+                                    <div class="card-body py-2 small">
+                                        <p class="text-muted mb-2">@Localizer["Any custom dialer service implementing this protocol can connect to AlertCenter as a voice call provider."]</p>
+                                        <dl class="row mb-2">
+                                            <dt class="col-sm-3">@Localizer["Endpoint"]</dt>
+                                            <dd class="col-sm-9"><code>wss://&lt;host&gt;/ws/voice-dialer</code></dd>
+                                            <dt class="col-sm-3">@Localizer["Authentication"]</dt>
+                                            <dd class="col-sm-9 mb-0"><code>Authorization: Bearer &lt;Voice__CustomDialer__Token&gt;</code></dd>
+                                        </dl>
+                                        <div class="ac-code-container mb-2">
+                                            <pre class="ac-code-pre py-2 small"><code>// Client -&gt; Server (registration)
+{
+  "type": "hello",
+  "protocolVersion": 1,
+  "clientId": "dialer-01",
+  "clientVersion": "1.0.0",
+  "capabilities": ["dial", "clip"],
+  "clips": ["new_incident", "escalated", "reopened"],
+  "ts": 1733750000000
+}
+
+// Server -&gt; Client (dial command)
+{
+  "type": "dial",
+  "commandId": "&lt;id&gt;",
+  "phoneNumber": "+8613800138000",
+  "clip": "new_incident",
+  "playTimes": 3,
+  "ringTimeoutSec": 45
+}
+
+// Client -&gt; Server (terminal call status)
+{
+  "type": "call_status",
+  "commandId": "&lt;id&gt;",
+  "status": "completed | no_answer | rejected | failed | cancelled",
+  "outcome": "accepted | rejected | unknown",
+  "httpStatus": 200,
+  "reason": "Played 'new_incident' (3x)",
+  "durationSec": 14,
+  "ts": 1733750014000
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </details>
+                            }
+                            else
+                            {
+                                <div class="alert alert-info small mb-3" role="alert">
+                                    <div class="alert-icon">
+                                        <i class="align-middle" data-lucide="info" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="alert-message text-break">
+                                        <strong>@Localizer["Tencent Cloud Voice service"]</strong>@Localizer[": Phone calls are placed to the bound phone numbers of the selected users and user group members via global Tencent Cloud VMS configuration (provide"] <code>Voice__SecretId</code> @Localizer["and"] <code>Voice__SecretKey</code> @Localizer["via environment variables). Users can bind their phone numbers in"] <a asp-controller="Manage" asp-action="ChangePhoneNumber">@Localizer["Profile Settings"]</a>@Localizer[", and global phone call severity rules can be configured in"] <a asp-controller="SeverityPolicy" asp-action="Index">@Localizer["Severity policy"]</a>.
+                                    </div>
+                                </div>
+                            }
+                        }
                         else
                         {
                             <div class="alert alert-info small mb-3" role="alert">
@@ -215,7 +341,7 @@
                             </div>
                         }
 
-                        @if (Model.Type is "inapp" or "sms")
+                        @if (Model.Type is "inapp" or "sms" or "voice")
                         {
                             <div class="card border mb-4">
                                 <div class="card-header bg-transparent py-2">

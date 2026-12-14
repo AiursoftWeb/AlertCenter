@@ -159,6 +159,84 @@ public static class OnCallEmailQueue
         await AddDeliveryAsync(db, delivery, cancellationToken, policy);
     }
 
+    public static async Task CreateVoiceEventAsync(TemplateDbContext db, IncidentTimelineEntry entry, CancellationToken cancellationToken,
+        IStringLocalizer? localizer = null, IStringLocalizerFactory? localizerFactory = null, IncidentSeverityPolicy? policy = null)
+    {
+        localizer ??= localizerFactory?.Create(typeof(OnCallEmailQueue));
+        var original = await GetOriginalSnapshotAsync(db, entry.Incident.Id, cancellationToken, "voice");
+        var delivery = new PushDelivery
+        {
+            IncidentEvent = entry, IncidentEventId = entry.Id, CreatedAtUtc = entry.CreatedAtUtc
+        };
+        if (original == null)
+        {
+            var group = await db.SourceApplications.AsNoTracking()
+                .Where(application => application.Id == entry.Incident.ApplicationId)
+                .Select(application => application.OnCallGroup).SingleOrDefaultAsync(cancellationToken);
+            if (group == null || !group.VoiceNotificationsEnabled) return;
+            delivery.OnCallEmail = new OnCallEmailSnapshot
+            {
+                ChannelType = "voice",
+                GroupId = group.Id, GroupName = group.Name,
+                NotificationAtUtc = DateTime.SpecifyKind(entry.Incident.OccurredAtUtc, DateTimeKind.Utc),
+                ValidationError = localizer is null ? "The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE."
+                    : localizer["The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE."].Value
+            };
+        }
+        else
+        {
+            // Keep the original OCE roster (UserIds), but resolve each engineer's latest bound phone number
+            // so number changes, bindings, or unbindings take effect for subsequent lifecycle updates.
+            var recipientIds = original.Recipients.Select(person => person.UserId).Distinct(StringComparer.Ordinal).ToList();
+            var currentPhones = recipientIds.Count == 0
+                ? new Dictionary<string, string?>(StringComparer.Ordinal)
+                : await db.Users.AsNoTracking()
+                    .Where(user => recipientIds.Contains(user.Id))
+                    .ToDictionaryAsync(user => user.Id, user => user.PhoneNumber, StringComparer.Ordinal, cancellationToken);
+
+            var voiceRecipients = original.Recipients.Select(person =>
+            {
+                var rawPhone = currentPhones.GetValueOrDefault(person.UserId);
+                var valid = SmsChannelAdapter.TryNormalizePhoneNumber(rawPhone, out var normalized, out _);
+                return new OnCallEmailRecipient
+                {
+                    UserId = person.UserId,
+                    DisplayName = person.DisplayName,
+                    Email = person.Email,
+                    PhoneNumber = valid ? normalized : null
+                };
+            }).ToList();
+
+            string? voiceError;
+            if (original.Recipients.Count == 0)
+            {
+                voiceError = original.ValidationError;
+            }
+            else if (!voiceRecipients.Any(r => r.PhoneNumber != null))
+            {
+                voiceError = localizer is null
+                    ? "Current OCE lacks a valid bound phone number; on-call phone call not placed."
+                    : localizer["Current OCE lacks a valid bound phone number; on-call phone call not placed."].Value;
+            }
+            else
+            {
+                voiceError = null;
+            }
+
+            delivery.OnCallEmail = new OnCallEmailSnapshot
+            {
+                ChannelType = "voice",
+                GroupId = original.GroupId, GroupName = original.GroupName, ShiftId = original.ShiftId,
+                StartsAtUtc = original.StartsAtUtc, EndsAtUtc = original.EndsAtUtc,
+                NotificationAtUtc = original.NotificationAtUtc,
+                IsFallback = original.IsFallback,
+                ValidationError = voiceError,
+                Recipients = voiceRecipients
+            };
+        }
+        await AddDeliveryAsync(db, delivery, cancellationToken, policy);
+    }
+
     private static async Task CreateAsync(TemplateDbContext db, Guid applicationId, PushDelivery delivery, DateTime atUtc, CancellationToken cancellationToken, IStringLocalizer? localizer = null, IStringLocalizerFactory? localizerFactory = null, IncidentSeverityPolicy? policy = null)
     {
         var group = await db.SourceApplications.AsNoTracking().Where(application => application.Id == applicationId)
@@ -244,6 +322,50 @@ public static class OnCallEmailQueue
                 }
             };
             await AddDeliveryAsync(db, smsDelivery, cancellationToken, policy);
+        }
+
+        if (group.VoiceNotificationsEnabled)
+        {
+            var voiceRecipients = oce.Engineers.Select(engineer =>
+            {
+                var valid = SmsChannelAdapter.TryNormalizePhoneNumber(engineer.PhoneNumber, out var normalized, out _);
+                return new OnCallEmailRecipient
+                {
+                    UserId = engineer.UserId,
+                    DisplayName = engineer.DisplayName,
+                    Email = engineer.Email,
+                    PhoneNumber = valid ? normalized : null
+                };
+            }).ToList();
+
+            var voiceError = oce.Error;
+            if (voiceError == null && !voiceRecipients.Any(r => r.PhoneNumber != null))
+            {
+                voiceError = localizer is null
+                    ? "Current OCE lacks a valid bound phone number; on-call phone call not placed."
+                    : localizer["Current OCE lacks a valid bound phone number; on-call phone call not placed."].Value;
+            }
+
+            var voiceDelivery = new PushDelivery
+            {
+                Incident = delivery.Incident,
+                IncidentId = delivery.IncidentId,
+                CreatedAtUtc = delivery.CreatedAtUtc,
+                OnCallEmail = new OnCallEmailSnapshot
+                {
+                    ChannelType = "voice",
+                    GroupId = group.Id,
+                    GroupName = group.Name,
+                    ShiftId = oce.ShiftId,
+                    StartsAtUtc = oce.StartsAtUtc,
+                    EndsAtUtc = oce.EndsAtUtc,
+                    NotificationAtUtc = atUtc,
+                    IsFallback = oce.IsFallback,
+                    ValidationError = voiceError,
+                    Recipients = voiceRecipients
+                }
+            };
+            await AddDeliveryAsync(db, voiceDelivery, cancellationToken, policy);
         }
     }
 

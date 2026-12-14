@@ -4,11 +4,11 @@
 
 <div class="card col-md-8 col-lg-6">
     <div class="card-header">
-        <h5 class="card-title mb-0">@Localizer["SMS Alert Phone Number"]</h5>
+        <h5 class="card-title mb-0">@Localizer["Alert Phone Number"]</h5>
     </div>
     <div class="card-body">
         <p class="text-muted small">
-            @Localizer["Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS alert notifications when you or your user group are configured as recipients of an SMS push channel."]
+            @Localizer["Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS and phone call alert notifications when you are on call or configured as a recipient of an SMS or phone call push channel."]
         </p>
 
         <form asp-controller="Manage" asp-action="ChangePhoneNumber" method="post">

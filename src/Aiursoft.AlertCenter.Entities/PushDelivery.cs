@@ -25,5 +25,7 @@ public class PushDelivery
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
     public DateTime? AttemptedAtUtc { get; set; }
     public DateTime? CompletedAtUtc { get; set; }
+    public string? VoiceCallOutcomes { get; set; }
+    public bool HasRejectedVoiceCalls { get; set; }
     [MaxLength(2000)] public string? Error { get; set; }
 }

@@ -117,6 +117,9 @@
   <data name="Test" xml:space="preserve">
     <value>测试</value>
   </data>
+  <data name="No custom dialer service online" xml:space="preserve">
+    <value>暂无自定义拨号服务在线</value>
+  </data>
   <data name="Test message content" xml:space="preserve">
     <value>测试消息内容</value>
   </data>
@@ -129,8 +132,14 @@
   <data name="View all delivery records" xml:space="preserve">
     <value>查看所有投递记录</value>
   </data>
+  <data name="Waiting for a custom dialer service to connect to /ws/voice-dialer." xml:space="preserve">
+    <value>等待自定义拨号服务连接到 /ws/voice-dialer。</value>
+  </data>
   <data name="channels" xml:space="preserve">
     <value>渠道</value>
+  </data>
+  <data name="{0} dialer service client(s) online" xml:space="preserve">
+    <value>{0} 个自定义拨号服务客户端在线</value>
   </data>
 
 </root>

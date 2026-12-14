@@ -19,6 +19,7 @@ using Aiursoft.AlertCenter.Services;
 using Aiursoft.UiStack.Layout;
 using Aiursoft.UiStack.Navigation;
 using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.Extensions.Options;
 using Aiursoft.ClickhouseLoggerProvider;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
@@ -62,12 +63,24 @@ public class Startup : IWebStartup
         services.AddScoped<IEmailSender, SmtpEmailSender>();
         services.Configure<SmsSettings>(configuration.GetSection("Sms"));
         services.AddSingleton<ISmsSender, TencentCloudSmsSender>();
+        services.Configure<VoiceSettings>(configuration.GetSection("Voice"));
+        services.AddSingleton<CustomDialerRegistry>();
+        services.AddSingleton<TencentCloudVoiceSender>();
+        services.AddSingleton<CustomDialerVoiceSender>();
+        services.AddSingleton<IVoiceSender>(provider =>
+        {
+            var voiceSettings = provider.GetRequiredService<IOptions<VoiceSettings>>().Value;
+            return voiceSettings.UseCustomDialer
+                ? provider.GetRequiredService<CustomDialerVoiceSender>()
+                : provider.GetRequiredService<TencentCloudVoiceSender>();
+        });
         services.AddSingleton<IOnCallScheduleGenerator, OnCallScheduleGenerator>();
         services.AddScoped<IApplicationAccessService, ApplicationAccessService>();
         services.AddScoped<IPushChannelAccessService, PushChannelAccessService>();
         services.AddScoped<IIncidentDispatcher, QueuedIncidentDispatcher>();
         services.AddScoped<INotificationChannelAdapter, EmailChannelAdapter>();
         services.AddScoped<INotificationChannelAdapter, SmsChannelAdapter>();
+        services.AddScoped<INotificationChannelAdapter, VoiceChannelAdapter>();
         services.AddScoped<INotificationChannelAdapter, WebhookChannelAdapter>();
         services.AddScoped<INotificationChannelAdapter, InAppChannelAdapter>();
         services.AddScoped<PushDeliveryProcessor>();
@@ -139,6 +152,8 @@ public class Startup : IWebStartup
             }
         });
         app.UseStatusCodePagesWithReExecute("/Error/Code{0}");
+        app.UseWebSockets();
+        app.UseMiddleware<CustomDialerWebSocketMiddleware>();
         app.UseStaticFiles();
         app.UseRouting();
         app.UseAuthentication();

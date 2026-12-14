@@ -599,6 +599,9 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("VoiceNotificationsEnabled")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("WeekStartsOn")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER")
@@ -935,6 +938,9 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("HasRejectedVoiceCalls")
+                        .HasColumnType("INTEGER");
+
                     b.Property<Guid?>("IncidentEventId")
                         .HasColumnType("TEXT");
 
@@ -948,6 +954,9 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
 
                     b.Property<string>("TestContent")
                         .HasMaxLength(4000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("VoiceCallOutcomes")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -1026,6 +1035,9 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
                     b.Property<bool>("Sms")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("Voice")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("Webhook")
                         .HasColumnType("INTEGER");
 
@@ -1041,6 +1053,7 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
                             InApp = true,
                             ShowInLists = true,
                             Sms = true,
+                            Voice = true,
                             Webhook = true
                         },
                         new
@@ -1050,6 +1063,7 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
                             InApp = true,
                             ShowInLists = true,
                             Sms = true,
+                            Voice = true,
                             Webhook = true
                         },
                         new
@@ -1059,6 +1073,7 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
                             InApp = true,
                             ShowInLists = true,
                             Sms = true,
+                            Voice = false,
                             Webhook = true
                         },
                         new
@@ -1068,6 +1083,7 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
                             InApp = true,
                             ShowInLists = true,
                             Sms = false,
+                            Voice = false,
                             Webhook = true
                         },
                         new
@@ -1077,6 +1093,7 @@ namespace Aiursoft.AlertCenter.Sqlite.Migrations
                             InApp = false,
                             ShowInLists = true,
                             Sms = false,
+                            Voice = false,
                             Webhook = false
                         });
                 });

@@ -56,18 +56,62 @@ public sealed class SmsEventPolicy
     }
 }
 
+public sealed class VoiceEventPolicy
+{
+    public const string NewIncidentKey = "VoiceEventPolicy_NewIncident";
+    public const string EscalatedKey = "VoiceEventPolicy_Escalated";
+    public const string ReopenedKey = "VoiceEventPolicy_Reopened";
+
+    public static readonly string[] AllKeys =
+    [
+        NewIncidentKey, EscalatedKey, ReopenedKey
+    ];
+
+    public bool NewIncident { get; set; } = true;
+    public bool Escalated { get; set; } = true;
+    public bool Reopened { get; set; } = true;
+
+    public bool Allows(string? incidentEventType) => incidentEventType switch
+    {
+        null => NewIncident,
+        IncidentTimelineEntry.LevelChanged => Escalated,
+        IncidentTimelineEntry.Reopened => Reopened,
+        _ => false
+    };
+
+    public Dictionary<string, string> ToSettingsMap() => new()
+    {
+        [NewIncidentKey] = NewIncident.ToString(),
+        [EscalatedKey] = Escalated.ToString(),
+        [ReopenedKey] = Reopened.ToString()
+    };
+
+    public static VoiceEventPolicy FromSettingsMap(IReadOnlyDictionary<string, string?> values)
+    {
+        bool Read(string key) => !values.TryGetValue(key, out var raw) || !bool.TryParse(raw, out var parsed) || parsed;
+        return new VoiceEventPolicy
+        {
+            NewIncident = Read(NewIncidentKey),
+            Escalated = Read(EscalatedKey),
+            Reopened = Read(ReopenedKey)
+        };
+    }
+}
+
 // One policy snapshot per operation; consumers do not interpret severity codes.
-public sealed class IncidentSeverityPolicy(IEnumerable<SeverityRule> rules, SmsEventPolicy? smsEvents = null)
+public sealed class IncidentSeverityPolicy(IEnumerable<SeverityRule> rules, SmsEventPolicy? smsEvents = null, VoiceEventPolicy? voiceEvents = null)
 {
     private readonly Dictionary<string, SeverityRule> _rules = rules.ToDictionary(rule => rule.Level);
 
     public SmsEventPolicy SmsEvents { get; } = smsEvents ?? new SmsEventPolicy();
+    public VoiceEventPolicy VoiceEvents { get; } = voiceEvents ?? new VoiceEventPolicy();
 
     public bool Allows(string? level, string? channelType, string? incidentEventType = null) =>
         level != null &&
         _rules.TryGetValue(level, out var rule) &&
         rule.Allows(channelType) &&
-        (channelType != "sms" || SmsEvents.Allows(incidentEventType));
+        (channelType != "sms" || SmsEvents.Allows(incidentEventType)) &&
+        (channelType != "voice" || VoiceEvents.Allows(incidentEventType));
 
     public bool Allows(PushDelivery delivery)
     {
@@ -96,7 +140,8 @@ public sealed class SeverityPolicyStore(TemplateDbContext db)
     {
         var rules = await db.SeverityRules.AsNoTracking().ToListAsync(cancellationToken);
         var smsEvents = await LoadSmsEventsAsync(cancellationToken);
-        return new(rules, smsEvents);
+        var voiceEvents = await LoadVoiceEventsAsync(cancellationToken);
+        return new(rules, smsEvents, voiceEvents);
     }
 
     public async Task<SmsEventPolicy> LoadSmsEventsAsync(CancellationToken cancellationToken = default)
@@ -113,6 +158,32 @@ public sealed class SeverityPolicyStore(TemplateDbContext db)
             .Where(setting => SmsEventPolicy.AllKeys.Contains(setting.Key))
             .ToDictionaryAsync(setting => setting.Key, cancellationToken);
         foreach (var (key, value) in smsEvents.ToSettingsMap())
+        {
+            if (existing.TryGetValue(key, out var row))
+            {
+                row.Value = value;
+            }
+            else
+            {
+                db.GlobalSettings.Add(new GlobalSetting { Key = key, Value = value });
+            }
+        }
+    }
+
+    public async Task<VoiceEventPolicy> LoadVoiceEventsAsync(CancellationToken cancellationToken = default)
+    {
+        var entries = await db.GlobalSettings.AsNoTracking()
+            .Where(setting => VoiceEventPolicy.AllKeys.Contains(setting.Key))
+            .ToDictionaryAsync(setting => setting.Key, setting => setting.Value, cancellationToken);
+        return VoiceEventPolicy.FromSettingsMap(entries);
+    }
+
+    public async Task StageVoiceEventsAsync(VoiceEventPolicy voiceEvents, CancellationToken cancellationToken = default)
+    {
+        var existing = await db.GlobalSettings
+            .Where(setting => VoiceEventPolicy.AllKeys.Contains(setting.Key))
+            .ToDictionaryAsync(setting => setting.Key, cancellationToken);
+        foreach (var (key, value) in voiceEvents.ToSettingsMap())
         {
             if (existing.TryGetValue(key, out var row))
             {
