@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Custom dialer audio clip key is not configured for this notification type. Please check Voice:CustomDialer:Clips settings." xml:space="preserve">
+    <value>此通知類型未設定自訂撥號器的音訊片段金鑰。請檢查 Voice:CustomDialer:Clips 設定。</value>
+  </data>
+  <data name="Invalid Tencent Cloud VMS configuration. Please check Voice settings." xml:space="preserve">
+    <value>騰訊雲 VMS 設定無效。請檢查 Voice 設定。</value>
+  </data>
+  <data name="Invalid custom dialer service configuration. Please check Voice:CustomDialer settings." xml:space="preserve">
+    <value>自訂撥號器服務設定無效。請檢查 Voice:CustomDialer 設定。</value>
+  </data>
+  <data name="No phone calls are eligible for retry." xml:space="preserve">
+    <value>沒有符合重試條件的電話。</value>
+  </data>
+  <data name="No users available to receive phone call notifications. Please configure recipient users or user groups." xml:space="preserve">
+    <value>沒有可用的使用者來接收電話通知。請設定接收者使用者或使用者群組。</value>
+  </data>
+  <data name="None of the target recipients have a valid phone number bound. Ask users to bind their phone number in Profile Settings." xml:space="preserve">
+    <value>所有目標收件者均未綁定有效的電話號碼。請要求使用者在個人設定中綁定其電話號碼。</value>
+  </data>
+  <data name="Phone Call (Custom Dialer)" xml:space="preserve">
+    <value>電話（自訂撥號器）</value>
+  </data>
+  <data name="Phone Call (Tencent Cloud)" xml:space="preserve">
+    <value>語音電話（騰訊雲）</value>
+  </data>
+  <data name="Phone call notifications are only placed when an incident is created, escalated, or reopened." xml:space="preserve">
+    <value>電話通知僅在事件建立、升級或重新開啟時撥打。</value>
+  </data>
+  <data name="Phone call request timed out. Some recipients may have received the call; please verify and retry." xml:space="preserve">
+    <value>電話請求逾時。部分接收者可能已接聽電話；請確認後再試。</value>
+  </data>
+  <data name="Place voice call alerts via Tencent Cloud VMS to the bound phone numbers of selected users and user groups." xml:space="preserve">
+    <value>透過騰訊雲 VMS 向選取的使用者及使用者群組的綁定電話號碼撥打電話提醒。</value>
+  </data>
+  <data name="Place voice call alerts via a custom dialer service over the standardized WebSocket interface to the bound phone numbers of selected users and user groups." xml:space="preserve">
+    <value>透過自訂撥號服務，利用標準化的 WebSocket 介面，向所選使用者及使用者群組的已綁定電話號碼發送語音通話提醒。</value>
+  </data>
+  <data name="Some phone calls have an unknown result and will not be retried." xml:space="preserve">
+    <value>部分通話結果未知，且不會重試。</value>
+  </data>
+  <data name="Tencent Cloud VMS API error: {0}" xml:space="preserve">
+    <value>Tencent Cloud VMS API 錯誤：{0}</value>
+  </data>
+  <data name="Tencent Cloud VMS template ID is not configured for this notification type. Please check Voice:Templates settings." xml:space="preserve">
+    <value>此通知類型未設定 Tencent Cloud VMS 範本 ID。請檢查 Voice:Templates 設定。</value>
+  </data>
+  <data name="The on-call phone call recipient snapshot has no valid phone numbers; cannot re-select the current OCE delivery." xml:space="preserve">
+    <value>值班電話通知的收件人快照中沒有有效的電話號碼，無法重新選擇目前的 OCE 傳遞。</value>
+  </data>
+
+</root>

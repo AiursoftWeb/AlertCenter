@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Please configure Voice:CustomDialer:Token, Voice:CustomDialer:DispatchTimeoutSeconds (5-600), Voice:CustomDialer:PlayTimes (1-5), and Voice:CustomDialer:RingTimeoutSeconds (10-120)." xml:space="preserve">
+    <value>Voice:CustomDialer:Token, Voice:CustomDialer:DispatchTimeoutSeconds (5-600), Voice:CustomDialer:PlayTimes (1-5), Voice:CustomDialer:RingTimeoutSeconds (10-120)을 구성해 주세요.</value>
+  </data>
+  <data name="Please configure Voice:SecretId, Voice:SecretKey, Voice:VoiceSdkAppid, Voice:Region, Voice:PlayTimes (1-3), and all three template IDs under Voice:Templates (NewIncident, Escalated, Reopened)." xml:space="preserve">
+    <value>Voice:SecretId, Voice:SecretKey, Voice:VoiceSdkAppid, Voice:Region, Voice:PlayTimes (1-3), Voice:Templates의 세 가지 템플릿 ID(NewIncident, Escalated, Reopened)를 모두 구성하십시오.</value>
+  </data>
+  <data name="Unsupported Voice:Provider &apos;{0}&apos;. Supported values are &apos;{1}&apos; and &apos;{2}&apos;." xml:space="preserve">
+    <value>지원되지 않는 Voice:Provider &apos;{0}&apos;. 지원되는 값은 &apos;{1}&apos; 및 &apos;{2}&apos;입니다.</value>
+  </data>
+
+</root>

@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>目前 OCE 沒有有效的已綁定電話號碼；未發送值班簡訊。</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>目前 OCE 缺少有效的已綁定電話號碼；值班電話未撥出。</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>目前的 OCE 沒有有效的系統登錄電子郵件；未寄送值班通知電子郵件。</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>原始事件的 OCE 簡訊快照無法使用；簡訊未寄送至目前的 OCE。</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>無法取得原始事件的 OCE 通話快照；未向目前的 OCE 撥打電話。</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>原始事件的 OCE 快照無法使用；未向目前的 OCE 傳送電子郵件。</value>

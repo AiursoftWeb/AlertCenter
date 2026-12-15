@@ -18,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Custom dialer audio clip key is not configured for this notification type. Please check Voice:CustomDialer:Clips settings." xml:space="preserve">
+      <data name="Custom dialer audio clip key is not configured for this notification type. Please check Voice:CustomDialer:Clips settings." xml:space="preserve">
     <value>未为此通知类型配置自定义拨号服务的音频键。请检查 Voice:CustomDialer:Clips 设置。</value>
   </data>
   <data name="Invalid Tencent Cloud VMS configuration. Please check Voice settings." xml:space="preserve">
@@ -66,4 +66,5 @@
   <data name="The on-call phone call recipient snapshot has no valid phone numbers; cannot re-select the current OCE delivery." xml:space="preserve">
     <value>值班语音电话接收者快照中没有有效的电话号码；无法重新选择当前的 OCE 投递。</value>
   </data>
+
 </root>
