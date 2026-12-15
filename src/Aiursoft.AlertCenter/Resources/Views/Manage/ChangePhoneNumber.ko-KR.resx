@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Bind phone number" xml:space="preserve">
+      <data name="Alert Phone Number" xml:space="preserve">
+    <value>경보 전화번호</value>
+  </data>
+  <data name="Bind phone number" xml:space="preserve">
     <value>전화번호 연결</value>
   </data>
   <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS alert notifications when you or your user group are configured as recipients of an SMS push channel." xml:space="preserve">
     <value>E.164 형식(국가 코드 포함, 예: +8613800138000)의 전화번호를 연결하여, 본인 또는 사용자 그룹이 SMS 푸시 채널의 수신자로 설정되었을 때 SMS 알림을 받으세요.</value>
+  </data>
+  <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS and phone call alert notifications when you are on call or configured as a recipient of an SMS or phone call push channel." xml:space="preserve">
+    <value>E.164 형식(국가 코드 포함, 예: +8613800138000)의 전화번호를 바인딩하여 온콜(on-call) 상태이거나 SMS 또는 전화 알림 푸시 채널의 수신자로 설정된 경우 SMS 및 전화 알림 통지를 받으세요.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>취소</value>

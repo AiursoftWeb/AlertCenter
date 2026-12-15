@@ -39,6 +39,9 @@
   <data name="Only on-call emails with valid OCE snapshots or failed records with custom channels enabled can be retried. You cannot reselect recipients to resend old alerts if OCE or email is missing." xml:space="preserve">
     <value>Повторно надіслати можна лише листи чергових із дійсними знімками OCE або невдалі сповіщення з увімкненими власними каналами. Неможливо повторно вибрати одержувачів, щоб надіслати старі сповіщення, якщо дані OCE або адреса електронної пошти відсутні.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Повторно можна надіслати лише телефонні дзвінки, які були явно відхилені провайдером.</value>
+  </data>
   <data name="Please enable the channel first." xml:space="preserve">
     <value>Спочатку ввімкніть канал.</value>
   </data>

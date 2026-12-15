@@ -39,6 +39,9 @@
   <data name="Only on-call emails with valid OCE snapshots or failed records with custom channels enabled can be retried. You cannot reselect recipients to resend old alerts if OCE or email is missing." xml:space="preserve">
     <value>Vain sellaiset päivystysviestit, joilla on kelvolliset OCE-tilannevedokset, tai epäonnistuneet tietueet, joissa mukautetut kanavat ovat käytössä, voidaan yrittää lähettää uudelleen. Vastaanottajia ei voi valita uudelleen vanhojen hälytysten lähettämiseksi, jos OCE tai sähköposti puuttuu.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Vain operaattorin nimenomaisesti hylkäämiä puheluita voidaan yrittää uudelleen.</value>
+  </data>
   <data name="Please enable the channel first." xml:space="preserve">
     <value>Ota kanava ensin käyttöön.</value>
   </data>

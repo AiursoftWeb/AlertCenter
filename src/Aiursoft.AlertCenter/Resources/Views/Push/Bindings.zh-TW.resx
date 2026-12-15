@@ -36,6 +36,9 @@
   <data name="Built-in On-call Email" xml:space="preserve">
     <value>內建值班電子郵件</value>
   </data>
+  <data name="Built-in On-call Phone Call" xml:space="preserve">
+    <value>內建值班來電</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>內建值班簡訊</value>
   </data>
@@ -74,6 +77,9 @@
   </data>
   <data name="On-call group:" xml:space="preserve">
     <value>值班群組：</value>
+  </data>
+  <data name="Places phone calls to on-duty OCEs&apos; bound phone numbers according to the global phone call severity policy." xml:space="preserve">
+    <value>依據全域電話通話嚴重性策略，向值班 OCE 的綁定電話號碼撥打電話。</value>
   </data>
   <data name="Please contact the push channel administrator to grant channel binding permissions." xml:space="preserve">
     <value>請聯絡推播管道管理員，以授予管道綁定權限。</value>

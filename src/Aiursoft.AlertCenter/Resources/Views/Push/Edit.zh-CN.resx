@@ -18,8 +18,14 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
+      <data name="(configure" xml:space="preserve">
+    <value>（请通过环境变量配置</value>
+  </data>
+  <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
     <value>，全局短信严重级别规则可在</value>
+  </data>
+  <data name=", and global phone call severity rules can be configured in" xml:space="preserve">
+    <value>，全局语音电话严重级别规则可在</value>
   </data>
   <data name=", can be used on the receiving end with" xml:space="preserve">
     <value>，可在接收端配合</value>
@@ -29,6 +35,12 @@
   </data>
   <data name=": Messages are sent to the bound phone numbers of the selected users and user group members via global Tencent Cloud SMS configuration (provide" xml:space="preserve">
     <value>：通过全局腾讯云短信配置（提供</value>
+  </data>
+  <data name=": Phone calls are dispatched to the bound phone numbers of the selected users and user group members via a custom dialer service connected over the standardized WebSocket endpoint" xml:space="preserve">
+    <value>：通过接入标准化 WebSocket 接口的自定义拨号服务向所选用户和用户组的绑定手机号发起语音呼叫，端点为</value>
+  </data>
+  <data name=": Phone calls are placed to the bound phone numbers of the selected users and user group members via global Tencent Cloud VMS configuration (provide" xml:space="preserve">
+    <value>：通过全局腾讯云语音通知（VMS）配置向所选用户和用户组的绑定手机号发起语音呼叫（请通过环境变量提供</value>
   </data>
   <data name=": Supports binding multiple users and user groups (roles) simultaneously. The system automatically deduplicates, ensuring each member receives only one unread notification." xml:space="preserve">
     <value>：支持同时绑定多个用户和用户组（角色）。系统会自动去重，确保每位成员只收到一条未读通知。</value>
@@ -57,6 +69,9 @@
   <data name="Advanced Custom Request (Custom headers and templates)" xml:space="preserve">
     <value>高级自定义请求（自定义请求头和模板）</value>
   </data>
+  <data name="Any custom dialer service implementing this protocol can connect to AlertCenter as a voice call provider." xml:space="preserve">
+    <value>任何实现此协议的自定义拨号服务均可接入 AlertCenter 作为语音呼叫提供方。</value>
+  </data>
   <data name="Application Binding Authorization" xml:space="preserve">
     <value>应用绑定授权</value>
   </data>
@@ -65,6 +80,12 @@
   </data>
   <data name="Aside from push channel administrators, no users can currently bind this channel." xml:space="preserve">
     <value>目前，除推送渠道管理员外，其他用户均无法绑定此渠道。</value>
+  </data>
+  <data name="Audio Clips" xml:space="preserve">
+    <value>可用音频片段</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>鉴权方式</value>
   </data>
   <data name="Authorization Type" xml:space="preserve">
     <value>授权类型</value>
@@ -84,6 +105,9 @@
   <data name="Cannot overwrite." xml:space="preserve">
     <value>无法覆盖。</value>
   </data>
+  <data name="Capabilities" xml:space="preserve">
+    <value>支持能力</value>
+  </data>
   <data name="Channel name" xml:space="preserve">
     <value>渠道名称</value>
   </data>
@@ -93,8 +117,17 @@
   <data name="Click to insert placeholder:" xml:space="preserve">
     <value>点击以插入占位符：</value>
   </data>
+  <data name="Client ID" xml:space="preserve">
+    <value>客户端 ID</value>
+  </data>
   <data name="Configuration details" xml:space="preserve">
     <value>配置详情</value>
+  </data>
+  <data name="Connected custom dialer service clients" xml:space="preserve">
+    <value>已连接的自定义拨号服务客户端</value>
+  </data>
+  <data name="Custom dialer service" xml:space="preserve">
+    <value>自定义拨号服务</value>
   </data>
   <data name="Default request format description" xml:space="preserve">
     <value>默认请求格式说明</value>
@@ -110,6 +143,9 @@
   </data>
   <data name="Enable this push channel now" xml:space="preserve">
     <value>立即启用此推送通道</value>
+  </data>
+  <data name="Endpoint" xml:space="preserve">
+    <value>接入端点</value>
   </data>
   <data name="Environment variables provide authentication credentials." xml:space="preserve">
     <value>环境变量用于提供身份验证凭据。</value>
@@ -135,11 +171,17 @@
   <data name="In-app notification scope" xml:space="preserve">
     <value>应用内通知范围</value>
   </data>
+  <data name="Last Heartbeat" xml:space="preserve">
+    <value>最近心跳</value>
+  </data>
   <data name="Modifying delivery parameters for channel &quot;{0}&quot;." xml:space="preserve">
     <value>正在修改频道“{0}”的投递参数。</value>
   </data>
   <data name="No CC recipients added yet." xml:space="preserve">
     <value>尚未添加抄送收件人。</value>
+  </data>
+  <data name="No custom dialer service client is currently online. Calls will be rejected until a client connects to /ws/voice-dialer." xml:space="preserve">
+    <value>当前没有在线的自定义拨号服务客户端。在有客户端连接到 /ws/voice-dialer 之前，语音呼叫将被拒绝。</value>
   </data>
   <data name="No recipients added yet. Please select role groups or specify users above." xml:space="preserve">
     <value>尚未添加收件人。请在上方选择角色组或指定用户。</value>
@@ -219,8 +261,14 @@
   <data name="Specify User (User)" xml:space="preserve">
     <value>指定用户（用户）</value>
   </data>
+  <data name="Standardized WebSocket Dialer Interface Specification" xml:space="preserve">
+    <value>标准化 WebSocket 拨号接口规范</value>
+  </data>
   <data name="Tencent Cloud SMS service" xml:space="preserve">
     <value>腾讯云短信服务</value>
+  </data>
+  <data name="Tencent Cloud Voice service" xml:space="preserve">
+    <value>腾讯云语音服务</value>
   </data>
   <data name="The receiver must support HTTP POST JSON. A 2xx response is considered a successful delivery. The system request timeout is 10 seconds, and cross-origin redirects are not followed." xml:space="preserve">
     <value>接收端必须支持 HTTP POST JSON。2xx 响应视为投递成功。系统请求超时时间为 10 秒，且不会跟随跨源重定向。</value>
@@ -240,6 +288,9 @@
   <data name="User Group · Members dynamically inherit bound permissions" xml:space="preserve">
     <value>用户组 · 成员动态继承已绑定的权限</value>
   </data>
+  <data name="Version" xml:space="preserve">
+    <value>版本</value>
+  </data>
   <data name="Webhook Receiver URL" xml:space="preserve">
     <value>Webhook 接收端 URL</value>
   </data>
@@ -251,57 +302,6 @@
   </data>
   <data name="via environment variables). Users can bind their phone numbers in" xml:space="preserve">
     <value>通过环境变量）。用户可以在</value>
-  </data>
-  <data name="(configure" xml:space="preserve">
-    <value>（请通过环境变量配置</value>
-  </data>
-  <data name=", and global phone call severity rules can be configured in" xml:space="preserve">
-    <value>，全局语音电话严重级别规则可在</value>
-  </data>
-  <data name=": Phone calls are dispatched to the bound phone numbers of the selected users and user group members via a custom dialer service connected over the standardized WebSocket endpoint" xml:space="preserve">
-    <value>：通过接入标准化 WebSocket 接口的自定义拨号服务向所选用户和用户组的绑定手机号发起语音呼叫，端点为</value>
-  </data>
-  <data name=": Phone calls are placed to the bound phone numbers of the selected users and user group members via global Tencent Cloud VMS configuration (provide" xml:space="preserve">
-    <value>：通过全局腾讯云语音通知（VMS）配置向所选用户和用户组的绑定手机号发起语音呼叫（请通过环境变量提供</value>
-  </data>
-  <data name="Any custom dialer service implementing this protocol can connect to AlertCenter as a voice call provider." xml:space="preserve">
-    <value>任何实现此协议的自定义拨号服务均可接入 AlertCenter 作为语音呼叫提供方。</value>
-  </data>
-  <data name="Audio Clips" xml:space="preserve">
-    <value>可用音频片段</value>
-  </data>
-  <data name="Authentication" xml:space="preserve">
-    <value>鉴权方式</value>
-  </data>
-  <data name="Capabilities" xml:space="preserve">
-    <value>支持能力</value>
-  </data>
-  <data name="Client ID" xml:space="preserve">
-    <value>客户端 ID</value>
-  </data>
-  <data name="Connected custom dialer service clients" xml:space="preserve">
-    <value>已连接的自定义拨号服务客户端</value>
-  </data>
-  <data name="Custom dialer service" xml:space="preserve">
-    <value>自定义拨号服务</value>
-  </data>
-  <data name="Endpoint" xml:space="preserve">
-    <value>接入端点</value>
-  </data>
-  <data name="Last Heartbeat" xml:space="preserve">
-    <value>最近心跳</value>
-  </data>
-  <data name="No custom dialer service client is currently online. Calls will be rejected until a client connects to /ws/voice-dialer." xml:space="preserve">
-    <value>当前没有在线的自定义拨号服务客户端。在有客户端连接到 /ws/voice-dialer 之前，语音呼叫将被拒绝。</value>
-  </data>
-  <data name="Standardized WebSocket Dialer Interface Specification" xml:space="preserve">
-    <value>标准化 WebSocket 拨号接口规范</value>
-  </data>
-  <data name="Tencent Cloud Voice service" xml:space="preserve">
-    <value>腾讯云语音服务</value>
-  </data>
-  <data name="Version" xml:space="preserve">
-    <value>版本</value>
   </data>
 
 </root>

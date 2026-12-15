@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Custom dialer audio clip key is not configured for this notification type. Please check Voice:CustomDialer:Clips settings." xml:space="preserve">
+    <value>Der Audioclip-Schlüssel des benutzerdefinierten Dialers ist für diesen Benachrichtigungstyp nicht konfiguriert. Bitte prüfen Sie die Einstellungen unter Voice:CustomDialer:Clips.</value>
+  </data>
+  <data name="Invalid Tencent Cloud VMS configuration. Please check Voice settings." xml:space="preserve">
+    <value>Ungültige Konfiguration von Tencent Cloud VMS. Bitte prüfen Sie die Voice-Einstellungen.</value>
+  </data>
+  <data name="Invalid custom dialer service configuration. Please check Voice:CustomDialer settings." xml:space="preserve">
+    <value>Ungültige Konfiguration des benutzerdefinierten Dialer-Dienstes. Bitte prüfen Sie die Einstellungen unter Voice:CustomDialer.</value>
+  </data>
+  <data name="No phone calls are eligible for retry." xml:space="preserve">
+    <value>Keine Anrufe sind für eine Wiederholung geeignet.</value>
+  </data>
+  <data name="No users available to receive phone call notifications. Please configure recipient users or user groups." xml:space="preserve">
+    <value>Keine Benutzer für die Empfang von Anrufbenachrichtigungen verfügbar. Bitte konfigurieren Sie Empfängerbenutzer oder Benutzergruppen.</value>
+  </data>
+  <data name="None of the target recipients have a valid phone number bound. Ask users to bind their phone number in Profile Settings." xml:space="preserve">
+    <value>Keiner der Zielempfänger hat eine gültige Telefonnummer verknüpft. Bitte Nutzer bitten, ihre Telefonnummer in den Profil-Einstellungen zu verknüpfen.</value>
+  </data>
+  <data name="Phone Call (Custom Dialer)" xml:space="preserve">
+    <value>Telefonanruf (Eigener Dialer)</value>
+  </data>
+  <data name="Phone Call (Tencent Cloud)" xml:space="preserve">
+    <value>Anruf (Tencent Cloud)</value>
+  </data>
+  <data name="Phone call notifications are only placed when an incident is created, escalated, or reopened." xml:space="preserve">
+    <value>Telefonische Benachrichtigungen werden nur gesendet, wenn ein Vorfall erstellt, eskaliert oder wieder geöffnet wird.</value>
+  </data>
+  <data name="Phone call request timed out. Some recipients may have received the call; please verify and retry." xml:space="preserve">
+    <value>Die Anfrages für den Anruf ist abgelaufen. Einige Empfänger haben den Anruf möglicherweise erhalten; bitte überprüfen Sie dies und versuchen Sie es erneut.</value>
+  </data>
+  <data name="Place voice call alerts via Tencent Cloud VMS to the bound phone numbers of selected users and user groups." xml:space="preserve">
+    <value>Sende Sprachanrufbenachrichtigungen über Tencent Cloud VMS an die zugewiesenen Telefonnummern der ausgewählten Benutzer und Benutzergruppen.</value>
+  </data>
+  <data name="Place voice call alerts via a custom dialer service over the standardized WebSocket interface to the bound phone numbers of selected users and user groups." xml:space="preserve">
+    <value>Stellen Sie Sprachanrufbenachrichtigungen über einen benutzerdefinierten Dialer-Dienst über die standardisierte WebSocket-Schnittstelle an die gebundenen Telefonnummern der ausgewählten Benutzer und Benutzergruppen.</value>
+  </data>
+  <data name="Some phone calls have an unknown result and will not be retried." xml:space="preserve">
+    <value>Einige Telefonanrufe haben ein unbekanntes Ergebnis und werden nicht erneut versucht.</value>
+  </data>
+  <data name="Tencent Cloud VMS API error: {0}" xml:space="preserve">
+    <value>Tencent Cloud VMS API-Fehler: {0}</value>
+  </data>
+  <data name="Tencent Cloud VMS template ID is not configured for this notification type. Please check Voice:Templates settings." xml:space="preserve">
+    <value>Die Tencent Cloud VMS-Vorlagen-ID ist für diesen Benachrichtigungstyp nicht konfiguriert. Bitte prüfen Sie die Einstellungen unter Voice:Templates.</value>
+  </data>
+  <data name="The on-call phone call recipient snapshot has no valid phone numbers; cannot re-select the current OCE delivery." xml:space="preserve">
+    <value>Der Snapshot der On-Call-Telefonanruf-Empfänger enthält keine gültigen Telefonnummern; die aktuelle OCE-Zustellung kann nicht neu ausgewählt werden.</value>
+  </data>
+
+</root>

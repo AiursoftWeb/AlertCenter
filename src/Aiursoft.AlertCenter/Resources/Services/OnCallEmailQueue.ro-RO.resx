@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>OCE-ul curent nu are un număr de telefon valid asociat; SMS-ul de gardă nu a fost trimis.</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>OCE-ul curent nu are un număr de telefon valid asociat; apelul telefonic de serviciu nu a fost efectuat.</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>OCE-ul curent nu are o adresă de e-mail validă înregistrată în sistem; e-mailul de permanență nu a fost trimis.</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>Instantaneul OCE SMS original al incidentului nu este disponibil; SMS nu a fost trimis către OCE-ul curent.</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>Instantaneul original al apelului telefonic OCE pentru incident nu este disponibil; apelul telefonic nu a fost efectuat către OCE-ul curent.</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>Instantaneul OCE original al incidentului nu este disponibil; e-mailul nu a fost trimis către OCE-ul curent.</value>

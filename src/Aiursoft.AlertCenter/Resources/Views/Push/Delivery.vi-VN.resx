@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>Email trực ca tích hợp sẵn · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>Gọi điện trực ca tích hợp · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>SMS trực tiếp tích hợp · {0}</value>
   </data>
@@ -162,14 +165,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>Thông báo đã bị ngăn gửi</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>Các số điện thoại đủ điều kiện để thử lại</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Việc gửi lại SMS cho nhân viên trực luôn sử dụng bản chụp số điện thoại OCE từ thời điểm tin nhắn được đưa vào hàng đợi và không chuyển hướng đến nhân viên trực hiện tại. Việc gửi lại không khả dụng nếu không có bản chụp hợp lệ.</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Các lần gửi lại email trực ca luôn sử dụng ảnh chụp nhanh OCE và CC tại thời điểm đưa thư vào hàng đợi, không chuyển hướng đến nhân sự trực ca hiện tại. Không thể gửi lại nếu không có ảnh chụp nhanh hợp lệ.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Chỉ có các cuộc gọi điện thoại bị nhà cung cấp từ chối rõ ràng mới có thể được thử lại.</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>Đang chờ gửi</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Điện thoại</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Vui lòng bật kênh đích trước.</value>

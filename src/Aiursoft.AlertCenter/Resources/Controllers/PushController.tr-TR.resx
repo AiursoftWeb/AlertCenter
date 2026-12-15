@@ -39,6 +39,9 @@
   <data name="Only on-call emails with valid OCE snapshots or failed records with custom channels enabled can be retried. You cannot reselect recipients to resend old alerts if OCE or email is missing." xml:space="preserve">
     <value>Yalnızca geçerli OCE anlık görüntülerine sahip nöbet e-postaları veya özel kanalları etkin olan başarısız kayıtlar yeniden denenebilir. OCE veya e-posta yoksa eski uyarıları yeniden göndermek için alıcıları yeniden seçemezsiniz.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Yalnızca sağlayıcı tarafından açıkça reddedilen telefon aramaları yeniden denenebilir.</value>
+  </data>
   <data name="Please enable the channel first." xml:space="preserve">
     <value>Lütfen önce kanalı etkinleştirin.</value>
   </data>

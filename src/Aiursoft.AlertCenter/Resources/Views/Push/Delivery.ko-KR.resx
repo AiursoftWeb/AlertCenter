@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>내장 당직 이메일 · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>내장 온콜 전화 통화 · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>내장 온콜 SMS · {0}</value>
   </data>
@@ -162,14 +165,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>알림이 억제되었습니다</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>재시도 대상 번호</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>온콜 SMS 재시도는 항상 메시지가 큐에 추가된 시점의 OCE 전화번호 스냅샷을 사용하며, 현재 온콜 담당자에게 재지정되지 않습니다. 유효한 스냅샷이 없으면 재시도는 사용할 수 없습니다.</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>당직 이메일 재시도는 항상 메시지가 대기열에 등록된 시점의 OCE 및 CC 스냅샷을 사용하며, 현재 당직자에게 재전송하지 않습니다. 유효한 스냅샷이 없으면 재시도할 수 없습니다.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>제공자가 명시적으로 거부한 전화 통화만 재시도할 수 있습니다.</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>발송 대기 중</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>전화</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>먼저 대상 채널을 활성화해 주세요.</value>

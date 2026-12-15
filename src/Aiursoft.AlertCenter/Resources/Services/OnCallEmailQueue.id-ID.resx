@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>OCE saat ini tidak memiliki nomor telepon yang terikat dan valid; SMS on-call tidak dikirim.</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>OCE saat ini tidak memiliki nomor telepon terikat yang valid; panggilan telepon on-call tidak dilakukan.</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>OCE saat ini tidak memiliki alamat email terdaftar yang valid di sistem; email piket tidak dikirim.</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>Snapshot SMS OCE insiden asli tidak tersedia; SMS tidak dikirim ke OCE saat ini.</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>Snapshot panggilan telepon OCE insiden asli tidak tersedia; panggilan telepon tidak dilakukan ke OCE saat ini.</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>Snapshot OCE insiden asli tidak tersedia; email tidak dikirim ke OCE saat ini.</value>

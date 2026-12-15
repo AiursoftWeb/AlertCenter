@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>OCE ปัจจุบันไม่มีหมายเลขโทรศัพท์ที่ผูกไว้ซึ่งถูกต้อง; ไม่มีการส่ง SMS แจ้งเตือนเวร</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>OCE ปัจจุบันไม่มีหมายเลขโทรศัพท์ที่ผูกไว้ที่ถูกต้อง; ไม่มีการโทรแจ้งเตือนเวร</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>OCE ปัจจุบันไม่มีอีเมลที่ลงทะเบียนไว้ในระบบและถูกต้อง จึงไม่ได้ส่งอีเมลแจ้งเวร</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>สแนปช็อต OCE SMS ของเหตุการณ์ต้นฉบับไม่พร้อมใช้งาน; ไม่ได้ส่ง SMS ไปยัง OCE ปัจจุบัน</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>ไม่สามารถเข้าถึงข้อมูลสำรอง (snapshot) ของการโทรศัพท์ OCE สำหรับเหตุการณ์เดิมได้; การโทรศัพท์ไม่ได้ดำเนินการไปยัง OCE ปัจจุบัน</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>ไม่สามารถเข้าถึงข้อมูล OCE snapshot ของเหตุการณ์เดิมได้ จึงไม่ได้ส่งอีเมลไปยัง OCE ปัจจุบัน</value>

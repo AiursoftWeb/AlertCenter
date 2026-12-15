@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>Aktuel OCE mangler et gyldigt bundet telefonnummer; on-call-SMS blev ikke sendt.</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>Den aktuelle OCE mangler et gyldigt bundet telefonnummer; on-call-opkald blev ikke gennemført.</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>Den aktuelle OCE mangler en gyldig systemregistreret e-mailadresse; vagt-e-mailen er ikke sendt.</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>Den oprindelige hændelses OCE SMS-snapshot er utilgængelig; SMS blev ikke sendt til den nuværende OCE.</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>Den oprindelige hændelses OCE-opkaldssnapshot er utilgængelig; opkaldet blev ikke placeret til den nuværende OCE.</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>Den oprindelige hændelses-OCE-snapshot er ikke tilgængelig; e-mail blev ikke sendt til den aktuelle OCE.</value>

@@ -36,6 +36,9 @@
   <data name="Built-in On-call Email" xml:space="preserve">
     <value>標準オンコールメール</value>
   </data>
+  <data name="Built-in On-call Phone Call" xml:space="preserve">
+    <value>内蔵オンコール電話</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>組み込みオンコールSMS</value>
   </data>
@@ -74,6 +77,9 @@
   </data>
   <data name="On-call group:" xml:space="preserve">
     <value>オンコールグループ：</value>
+  </data>
+  <data name="Places phone calls to on-duty OCEs&apos; bound phone numbers according to the global phone call severity policy." xml:space="preserve">
+    <value>グローバルな電話アラートの重大度ポリシーに基づき、当直中のOCEに紐付けられた電話番号へ電話をかけます。</value>
   </data>
   <data name="Please contact the push channel administrator to grant channel binding permissions." xml:space="preserve">
     <value>チャンネルの紐付け権限を付与してもらうには、プッシュチャンネル管理者にお問い合わせください。</value>

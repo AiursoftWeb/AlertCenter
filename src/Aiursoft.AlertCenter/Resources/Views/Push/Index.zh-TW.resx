@@ -87,6 +87,9 @@
   <data name="Manage notification delivery channels to deliver incidents to responsible parties and external systems accurately based on severity levels." xml:space="preserve">
     <value>管理通知傳送管道，依嚴重程度準確地將事件通知傳送給相關負責人及外部系統。</value>
   </data>
+  <data name="No custom dialer service online" xml:space="preserve">
+    <value>無自訂撥號服務線上</value>
+  </data>
   <data name="No push channels configured yet" xml:space="preserve">
     <value>尚未設定任何推播管道</value>
   </data>
@@ -129,8 +132,14 @@
   <data name="View all delivery records" xml:space="preserve">
     <value>查看所有傳送記錄</value>
   </data>
+  <data name="Waiting for a custom dialer service to connect to /ws/voice-dialer." xml:space="preserve">
+    <value>正在等待自訂撥號服務連線至 /ws/voice-dialer。</value>
+  </data>
   <data name="channels" xml:space="preserve">
     <value>管道</value>
+  </data>
+  <data name="{0} dialer service client(s) online" xml:space="preserve">
+    <value>{0} 個撥號服務用戶端線上</value>
   </data>
 
 </root>

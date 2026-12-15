@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>لا يحتوي OCE الحالي على رقم هاتف مرتبط صالح؛ لم يتم إرسال رسالة SMS المناوبة.</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>لا يحتوي OCE الحالي على رقم هاتف مرتبط صالح؛ لم يتم إجراء مكالمة هاتفية أثناء الدوام.</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>لا يتوفر لدى مسؤول المناوبة الحالي (OCE) بريد إلكتروني صالح مسجّل في النظام؛ لم يُرسَل بريد المناوبة.</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>لقطة SMS الأصلية لحدث OCE غير متاحة؛ لم يتم إرسال SMS إلى OCE الحالي.</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>لقطة مكالمة الهاتف الأصلية لـ OCE للحدث غير متاحة؛ لم تتم المكالمة إلى OCE الحالي.</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>لقطة OCE الأصلية للحادث غير متوفرة؛ لم يتم إرسال البريد الإلكتروني إلى OCE الحالي.</value>

@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Bind phone number" xml:space="preserve">
+      <data name="Alert Phone Number" xml:space="preserve">
+    <value>告警电话号码</value>
+  </data>
+  <data name="Bind phone number" xml:space="preserve">
     <value>绑定手机号</value>
   </data>
   <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS alert notifications when you or your user group are configured as recipients of an SMS push channel." xml:space="preserve">
     <value>请以 E.164 格式（包含国家代码，例如 +8613800138000）绑定您的手机号码，以便在您或您的用户组被配置为短信推送通道的接收者时接收短信警报通知。</value>
+  </data>
+  <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS and phone call alert notifications when you are on call or configured as a recipient of an SMS or phone call push channel." xml:space="preserve">
+    <value>请绑定 E.164 格式的手机号码（含国家代码，例如 +8613800138000），以便在您处于值班状态或被配置为短信或电话推送通道的接收者时，接收短信和电话告警通知。</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
