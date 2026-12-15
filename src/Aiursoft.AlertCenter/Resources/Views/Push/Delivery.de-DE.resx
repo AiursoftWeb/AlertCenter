@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>Integrierte Bereitschafts-E-Mail · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>Integrierter On-Call-Telefonanruf · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>Integrierte On-Call-SMS · {0}</value>
   </data>
@@ -153,14 +156,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>Benachrichtigung unterdrückt</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>Nummern, die für eine erneute Zustellung in Frage kommen</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>SMS-Wiederholungen für Bereitschaftsdienste verwenden immer die OCE-Telefonnummern-Schnappschüsse aus dem Zeitpunkt, zu dem die Nachricht in die Warteschlange gestellt wurde, und leiten nicht an das aktuelle Bereitschaftspersonal weiter. Wiederholungen sind nicht verfügbar, wenn kein gültiger Schnappschuss vorliegt.</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Bei erneuten Zustellversuchen von Bereitschafts-E-Mails werden immer die OCE- und CC-Snapshots verwendet, die beim Einreihen der Nachricht erstellt wurden. Die Empfänger werden nicht auf das aktuell zuständige Bereitschaftspersonal umgeleitet. Erneute Zustellversuche sind nicht möglich, wenn kein gültiger Snapshot vorhanden ist.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Nur explizit vom Anbieter abgelehnte Anrufe können wiederholt werden.</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>Ausstehende Zustellung</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Telefon</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Bitte aktivieren Sie zuerst den Zielkanal.</value>

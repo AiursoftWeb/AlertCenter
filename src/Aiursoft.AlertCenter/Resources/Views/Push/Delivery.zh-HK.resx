@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>內置值班電郵 · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>內置值班電話通話 · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>內置值班短訊 · {0}</value>
   </data>
@@ -162,14 +165,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>通知已抑制</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>符合重試條件的號碼</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>值班 SMS 重試一律使用訊息入隊時的 OCE 電話號碼快照，不會轉發予現任值班人員。若無有效快照，則無法重試。</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>值班電郵重試一律使用訊息排入佇列時的 OCE 和 CC 快照，不會轉寄給目前的值班人員。如沒有有效快照，便無法重試。</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>只有被供應商明確拒絕的電話才可重新嘗試。</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>等待派送</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>電話</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>請先啟用目標頻道。</value>

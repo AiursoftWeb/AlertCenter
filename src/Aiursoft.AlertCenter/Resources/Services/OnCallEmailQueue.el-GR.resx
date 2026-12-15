@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>Το τρέχον OCE δεν διαθέτει έγκυρο συνδεδεμένο αριθμό τηλεφώνου· το SMS κλήσης δεν εστάλη.</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>Το τρέχον OCE δεν διαθέτει έγκυρο συνδεδεμένο αριθμό τηλεφώνου; δεν έγινε κλήση on-call.</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>Το τρέχον OCE δεν διαθέτει έγκυρη διεύθυνση email καταχωρισμένη στο σύστημα· το email εφημερίας δεν στάλθηκε.</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>Το αρχικό στιγμιότυπο SMS του OCE του περιστατικού δεν είναι διαθέσιμο· το SMS δεν αποστέλλθηκε στο τρέχον OCE.</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>Το αρχικό στιγμιότυπο κλήσης OCE του συμβάντος δεν είναι διαθέσιμο· η κλήση δεν πραγματοποιήθηκε προς τον τρέχοντα OCE.</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>Το αρχικό στιγμιότυπο OCE του περιστατικού δεν είναι διαθέσιμο· δεν στάλθηκε email στο τρέχον OCE.</value>

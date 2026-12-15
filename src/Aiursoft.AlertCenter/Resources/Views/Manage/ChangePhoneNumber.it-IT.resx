@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Bind phone number" xml:space="preserve">
+      <data name="Alert Phone Number" xml:space="preserve">
+    <value>Numero di telefono per gli avvisi</value>
+  </data>
+  <data name="Bind phone number" xml:space="preserve">
     <value>Associa numero di telefono</value>
   </data>
   <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS alert notifications when you or your user group are configured as recipients of an SMS push channel." xml:space="preserve">
     <value>Associa il tuo numero di telefono in formato E.164 (incluso il prefisso internazionale, ad es. +8613800138000) per ricevere notifiche di allerta via SMS quando tu o il tuo gruppo di utenti sono configurati come destinatari di un canale di invio SMS.</value>
+  </data>
+  <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS and phone call alert notifications when you are on call or configured as a recipient of an SMS or phone call push channel." xml:space="preserve">
+    <value>Associa il tuo numero di telefono in formato E.164 (incluso il prefisso internazionale, ad es. +8613800138000) per ricevere notifiche di avviso via SMS e chiamata telefonica quando sei in servizio o configurato come destinatario di un canale di push SMS o di chiamata telefonica.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Annulla</value>

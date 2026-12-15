@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>Trenutni OCE nema valjan vezani broj telefona; SMS poruka za dežurstvo nije poslana.</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>Trenutni OCE nema valjanu vezanu broj telefona; poziv na dežurstvo nije izvršen.</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>Trenutni OCE nema važeću e-poštu registriranu u sustavu; e-pošta dežurnog nije poslana.</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>Izvorni SMS snimak incidenta OCE nije dostupan; SMS nije poslan trenutnom OCE-u.</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>Izvorni snimka OCE telefonskog poziva incidenta nije dostupan; poziv nije upućen trenutnom OCE.</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>Izvorni snimak OCE-a za incident nije dostupan; e-pošta nije poslana trenutnom OCE-u.</value>

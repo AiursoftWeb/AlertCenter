@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>У поточного OCE немає дійсного прив&apos;язаного номера телефону; SMS про черговість не надіслано.</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>У поточного OCE немає валідного прив&apos;язаного номера телефону; дзвінок черговому не виконано.</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>У поточного OCE немає дійсної електронної адреси, зареєстрованої в системі; електронний лист черговому не надіслано.</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>Оригінальний знімок SMS OCE інциденту недоступний; SMS не було надіслано до поточного OCE.</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>Оригінальний знімок дзвінка OCE інциденту недоступний; дзвінок не був здійснений до поточного OCE.</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>Знімок чергової команди OCE для первинного інциденту недоступний; електронний лист не надіслано поточній черговій команді OCE.</value>

@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>Email On-call integrata · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>Chiamata telefonica On-call integrata · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>SMS On-call integrato · {0}</value>
   </data>
@@ -153,14 +156,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>Notifica soppressa</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>Numeri idonei per il nuovo tentativo</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>I retry degli SMS on-call utilizzano sempre lo snapshot del numero di telefono OCE presente al momento in cui il messaggio è stato inserito nella coda e non vengono reindirizzati al personale on-call attuale. I retry non sono disponibili se non esiste uno snapshot valido.</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>I retry delle email on-call utilizzano sempre gli snapshot OCE e CC del momento in cui il messaggio è stato messo in coda e non reindirizzano al personale on-call corrente. I retry non sono disponibili se non esiste uno snapshot valido.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Solo le chiamate telefoniche rifiutate esplicitamente dal provider possono essere riprovate.</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>In attesa di invio</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Telefono</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Abilita prima il canale di destinazione.</value>

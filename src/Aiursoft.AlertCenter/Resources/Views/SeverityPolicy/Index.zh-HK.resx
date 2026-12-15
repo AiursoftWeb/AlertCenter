@@ -27,6 +27,9 @@
   <data name="Choose which incident lifecycle events trigger SMS notifications. SMS is sent only when both the incident severity level (SMS column above) and the event type below are enabled." xml:space="preserve">
     <value>揀邊啲事故生命週期事件會觸發 SMS 通知。只有當事故嚴重程度（上面嘅 SMS 欄）同埋下面嘅事件類型都啟用咗，先會發送 SMS。</value>
   </data>
+  <data name="Choose which incident lifecycle events trigger phone call alerts. Calls are placed only when both the incident severity level (Phone Call column above) and the event type below are enabled. Mitigated and resolved events never place phone calls." xml:space="preserve">
+    <value>選擇哪些事故生命週期事件會觸發電話通知。只有當事故嚴重程度（上方的「電話」欄）及下方的事件類型均已啟用時，才會撥打電話。已緩解及已解決的事件不會撥打電話。</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>電郵</value>
   </data>
@@ -53,6 +56,18 @@
   </data>
   <data name="New incident" xml:space="preserve">
     <value>新事件</value>
+  </data>
+  <data name="Phone Call" xml:space="preserve">
+    <value>電話</value>
+  </data>
+  <data name="Phone Call for {0}" xml:space="preserve">
+    <value>{0} 嘅電話</value>
+  </data>
+  <data name="Phone call notification events" xml:space="preserve">
+    <value>電話通知事件</value>
+  </data>
+  <data name="Phone call policy can be saved, but no phone call delivery channel is installed. Selecting Phone Call does not place voice calls." xml:space="preserve">
+    <value>電話通知策略可以儲存，但未安裝任何電話通知傳遞渠道。選擇「電話通知」不會撥出語音通話。</value>
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
@@ -92,6 +107,9 @@
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>這是全局通知上限。應用程式必須啟用頻道並訂閱嚴重程度。值班電郵使用「電郵」欄，值班短訊（當值班團隊啟用時）則使用「短訊」欄，並配合短訊通知事件開關。</value>
+  </data>
+  <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches, and on-call phone calls (when enabled on the on-call team) use the Phone Call column together with the phone call notification event switches." xml:space="preserve">
+    <value>呢個係全球通知上限。應用程式亦必須有已啟用嘅通道並訂閱相關嚴重程度。值班電郵使用「電郵」欄，值班短訊（如已喺值班團隊啟用）使用「短訊」欄同埋短訊通知事件開關，而值班電話（如已喺值班團隊啟用）則使用「電話」欄同埋電話通知事件開關。</value>
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column." xml:space="preserve">
     <value>這是全域通知上限。應用程式亦必須啟用通知渠道，並訂閱相關嚴重程度。值班電郵通知會使用「電郵」欄。</value>

@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>Geçerli bir bağlı telefon numarası olmayan mevcut OCE; nöbet SMS&apos;i gönderilmedi.</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>Geçerli bir bağlı telefon numarası olmayan mevcut OCE; nöbetçi telefon araması yapılmadı.</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>Mevcut OCE için sistemde kayıtlı geçerli bir e-posta adresi yok; nöbet e-postası gönderilmedi.</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>Orijinal olay OCE SMS anlık görüntüsü kullanılamıyor; SMS mevcut OCE&apos;ye gönderilmedi.</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>Orijinal olay OCE telefon görüşmesi anlık görüntüsü kullanılamıyor; telefon görüşmesi mevcut OCE&apos;ye yapılmadı.</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>Orijinal olay OCE anlık görüntüsü kullanılamıyor; e-posta mevcut OCE&apos;ye gönderilmedi.</value>

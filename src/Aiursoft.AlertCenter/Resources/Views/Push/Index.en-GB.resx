@@ -87,6 +87,9 @@
   <data name="Manage notification delivery channels to deliver incidents to responsible parties and external systems accurately based on severity levels." xml:space="preserve">
     <value>Manage notification delivery channels to ensure incidents are accurately routed to the appropriate people and external systems according to their severity.</value>
   </data>
+  <data name="No custom dialer service online" xml:space="preserve">
+    <value>No custom dialer service online</value>
+  </data>
   <data name="No push channels configured yet" xml:space="preserve">
     <value>No push channels configured yet</value>
   </data>
@@ -129,8 +132,14 @@
   <data name="View all delivery records" xml:space="preserve">
     <value>View all delivery records</value>
   </data>
+  <data name="Waiting for a custom dialer service to connect to /ws/voice-dialer." xml:space="preserve">
+    <value>Waiting for a custom dialer service to connect to /ws/voice-dialer.</value>
+  </data>
   <data name="channels" xml:space="preserve">
     <value>channels</value>
+  </data>
+  <data name="{0} dialer service client(s) online" xml:space="preserve">
+    <value>{0} dialer service client(s) online</value>
   </data>
 
 </root>

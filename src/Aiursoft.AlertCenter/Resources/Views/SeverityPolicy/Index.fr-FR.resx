@@ -27,6 +27,9 @@
   <data name="Choose which incident lifecycle events trigger SMS notifications. SMS is sent only when both the incident severity level (SMS column above) and the event type below are enabled." xml:space="preserve">
     <value>Choisissez les événements du cycle de vie des incidents qui déclenchent les notifications SMS. Le SMS est envoyé uniquement lorsque le niveau de gravité de l&apos;incident (colonne SMS ci-dessus) et le type d&apos;événement ci-dessous sont activés.</value>
   </data>
+  <data name="Choose which incident lifecycle events trigger phone call alerts. Calls are placed only when both the incident severity level (Phone Call column above) and the event type below are enabled. Mitigated and resolved events never place phone calls." xml:space="preserve">
+    <value>Choisissez les événements du cycle de vie de l&apos;incident qui déclenchent des alertes par appel téléphonique. Les appels ne sont passés que si le niveau de gravité de l&apos;incident (colonne « Appel téléphonique » ci-dessus) et le type d&apos;événement ci-dessous sont activés. Les événements atténués et résolus ne déclenchent jamais d&apos;appels téléphoniques.</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>E-mail</value>
   </data>
@@ -53,6 +56,18 @@
   </data>
   <data name="New incident" xml:space="preserve">
     <value>Nouvel incident</value>
+  </data>
+  <data name="Phone Call" xml:space="preserve">
+    <value>Appel téléphonique</value>
+  </data>
+  <data name="Phone Call for {0}" xml:space="preserve">
+    <value>Appel téléphonique pour {0}</value>
+  </data>
+  <data name="Phone call notification events" xml:space="preserve">
+    <value>Événements de notification par appel téléphonique</value>
+  </data>
+  <data name="Phone call policy can be saved, but no phone call delivery channel is installed. Selecting Phone Call does not place voice calls." xml:space="preserve">
+    <value>La politique d&apos;appels téléphoniques peut être enregistrée, mais aucun canal de livraison d&apos;appels téléphoniques n&apos;est installé. La sélection d&apos;Appel téléphonique n&apos;effectue pas d&apos;appels vocaux.</value>
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
@@ -92,6 +107,9 @@
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Ceci est le plafond global des notifications. Une application doit également disposer d&apos;un canal activé et s&apos;abonner à la sévérité. L&apos;e-mail de permanence utilise la colonne E-mail, et le SMS de permanence (lorsqu&apos;il est activé sur l&apos;équipe de permanence) utilise la colonne SMS en conjonction avec les commutateurs d&apos;événements de notification SMS.</value>
+  </data>
+  <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches, and on-call phone calls (when enabled on the on-call team) use the Phone Call column together with the phone call notification event switches." xml:space="preserve">
+    <value>Il s&apos;agit du plafond global de notification. Une application doit également disposer d&apos;un canal activé et s&apos;abonner à la gravité. Les e-mails de garde utilisent la colonne E-mail, les SMS de garde (lorsqu&apos;ils sont activés sur l&apos;équipe de garde) utilisent la colonne SMS ainsi que les interrupteurs d&apos;événements de notification SMS, et les appels téléphoniques de garde (lorsqu&apos;ils sont activés sur l&apos;équipe de garde) utilisent la colonne Appel téléphonique ainsi que les interrupteurs d&apos;événements de notification d&apos;appel téléphonique.</value>
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column." xml:space="preserve">
     <value>Il s’agit du plafond global des notifications. Une application doit également disposer d’un canal activé et être abonnée à ce niveau de gravité. Les e-mails d’astreinte utilisent la colonne « E-mail ».</value>

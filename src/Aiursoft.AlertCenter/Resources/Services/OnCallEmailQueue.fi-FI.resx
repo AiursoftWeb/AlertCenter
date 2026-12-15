@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>Nykyisellä OCE:llä ei ole kelvollista sidottua puhelinnumeroa; vuoronpidon SMS-lähetys epäonnistui.</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>Nykyisellä OCE:llä ei ole voimassa olevaa sidottua puhelinnumeroa; vuorokautinen puhelinkutsu ei tehty.</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>Nykyiseltä OCE:ltä puuttuu kelvollinen järjestelmään rekisteröity sähköpostiosoite; päivystysviestiä ei lähetetty.</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>Alkuperäinen incidentin OCE-SMS-välikuva ei ole käytettävissä; SMS-viestiä ei lähetetty nykyiseen OCE:hen.</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>Alkuperäinen incidentin OCE-puhelun snapshot ei ole käytettävissä; puhelua ei ole tehty nykyiseen OCEen.</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>Alkuperäinen on-call-tilanteen OCE-välitilaus ei ole käytettävissä; sähköpostia ei lähetetty nykyiselle OCE:lle.</value>

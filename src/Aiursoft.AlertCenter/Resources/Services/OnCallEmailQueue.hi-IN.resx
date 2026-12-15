@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>वर्तमान OCE में मान्य बाउंड फ़ोन नंबर उपलब्ध नहीं है; ऑन-कॉल SMS भेजा नहीं गया।</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>वर्तमान OCE में मान्य बाउंड फ़ोन नंबर उपलब्ध नहीं है; ऑन-कॉल फ़ोन कॉल नहीं की गई।</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>वर्तमान OCE के पास सिस्टम में पंजीकृत कोई मान्य ईमेल पता नहीं है; ऑन-कॉल ईमेल नहीं भेजा गया।</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>मूल घटना OCE SMS स्नैपशॉट उपलब्ध नहीं है; वर्तमान OCE को SMS भेजा नहीं गया।</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>मूल घटना OCE फोन कॉल स्नैपशॉट उपलब्ध नहीं है; वर्तमान OCE को फोन कॉल नहीं किया गया था।</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>मूल इन्सिडेंट OCE स्नैपशॉट उपलब्ध नहीं है; वर्तमान OCE को ईमेल नहीं भेजा गया।</value>

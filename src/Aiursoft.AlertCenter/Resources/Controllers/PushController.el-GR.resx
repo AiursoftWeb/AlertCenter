@@ -39,6 +39,9 @@
   <data name="Only on-call emails with valid OCE snapshots or failed records with custom channels enabled can be retried. You cannot reselect recipients to resend old alerts if OCE or email is missing." xml:space="preserve">
     <value>Μπορείτε να επαναλάβετε μόνο τα email εφημερίας με έγκυρα στιγμιότυπα OCE ή τις αποτυχημένες εγγραφές για τις οποίες είναι ενεργοποιημένα προσαρμοσμένα κανάλια. Δεν μπορείτε να επιλέξετε ξανά παραλήπτες για να ξαναστείλετε παλιές ειδοποιήσεις αν λείπει το OCE ή το email.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Μόνο οι τηλεφωνικές κλήσεις που απορρίφθηκαν ρητά από τον πάροχο μπορούν να επαναληφθούν.</value>
+  </data>
   <data name="Please enable the channel first." xml:space="preserve">
     <value>Ενεργοποιήστε πρώτα το κανάλι.</value>
   </data>

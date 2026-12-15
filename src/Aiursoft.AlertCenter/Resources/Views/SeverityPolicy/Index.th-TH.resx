@@ -27,6 +27,9 @@
   <data name="Choose which incident lifecycle events trigger SMS notifications. SMS is sent only when both the incident severity level (SMS column above) and the event type below are enabled." xml:space="preserve">
     <value>เลือกเหตุการณ์วงจรชีวิตของเหตุการณ์ (incident) ที่จะส่งการแจ้งเตือนผ่าน SMS ระบบจะส่ง SMS ก็ต่อเมื่อระดับความรุนแรงของเหตุการณ์ (คอลัมน์ SMS ด้านบน) และประเภทเหตุการณ์ด้านล่างถูกเปิดใช้งานทั้งคู่</value>
   </data>
+  <data name="Choose which incident lifecycle events trigger phone call alerts. Calls are placed only when both the incident severity level (Phone Call column above) and the event type below are enabled. Mitigated and resolved events never place phone calls." xml:space="preserve">
+    <value>เลือกเหตุการณ์ในวงจรชีวิตของเหตุการณ์ (incident) ที่จะกระตุ้นการแจ้งเตือนผ่านโทรศัพท์ การโทรจะเกิดขึ้นเฉพาะเมื่อระดับความรุนแรงของเหตุการณ์ (คอลัมน์โทรศัพท์ด้านบน) และประเภทเหตุการณ์ด้านล่างถูกเปิดใช้งานเท่านั้น เหตุการณ์ที่ถูกบรรเทาและแก้ไขแล้วจะไม่มีการโทรแจ้งเตือน</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>อีเมล</value>
   </data>
@@ -53,6 +56,18 @@
   </data>
   <data name="New incident" xml:space="preserve">
     <value>เหตุการณ์ใหม่</value>
+  </data>
+  <data name="Phone Call" xml:space="preserve">
+    <value>โทรศัพท์</value>
+  </data>
+  <data name="Phone Call for {0}" xml:space="preserve">
+    <value>โทรศัพท์สำหรับ {0}</value>
+  </data>
+  <data name="Phone call notification events" xml:space="preserve">
+    <value>เหตุการณ์การแจ้งเตือนทางโทรศัพท์</value>
+  </data>
+  <data name="Phone call policy can be saved, but no phone call delivery channel is installed. Selecting Phone Call does not place voice calls." xml:space="preserve">
+    <value>สามารถบันทึกนโยบายการโทรได้ แต่ไม่ได้ติดตั้งช่องทางจัดส่งการโทร การเลือกการโทรจะไม่ทำการโทรเสียง</value>
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
@@ -92,6 +107,9 @@
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>นี่คือเพดานการแจ้งเตือนระดับทั่วโลก แอปพลิเคชันต้องมีช่องทางการแจ้งเตือนที่เปิดใช้งานอยู่และสมัครรับความรุนแรงระดับนั้นด้วย อีเมลสำหรับทีมเวรจะใช้คอลัมน์ Email และ SMS สำหรับทีมเวร (เมื่อเปิดใช้งานในทีมเวร) จะใช้คอลัมน์ SMS ร่วมกับสวิตช์เหตุการณ์การแจ้งเตือน SMS</value>
+  </data>
+  <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches, and on-call phone calls (when enabled on the on-call team) use the Phone Call column together with the phone call notification event switches." xml:space="preserve">
+    <value>นี่คือเพดานการแจ้งเตือนระดับสากล แอปพลิเคชันจะต้องมีช่องทางที่เปิดใช้งานอยู่และสมัครรับความรุนแรงด้วย อีเมลของ On-call ใช้คอลัมน์ Email, SMS ของ On-call (เมื่อเปิดใช้งานในทีม On-call) ใช้คอลัมน์ SMS ร่วมกับสวิตช์เหตุการณ์แจ้งเตือน SMS และโทรศัพท์ของ On-call (เมื่อเปิดใช้งานในทีม On-call) ใช้คอลัมน์ Phone Call ร่วมกับสวิตช์เหตุการณ์แจ้งเตือนโทรศัพท์</value>
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column." xml:space="preserve">
     <value>นี่คือขีดจำกัดสูงสุดของการแจ้งเตือนโดยรวม แอปพลิเคชันต้องเปิดใช้งานช่องทางอย่างน้อยหนึ่งช่องทาง และสมัครรับระดับความรุนแรงนั้นด้วย อีเมลแจ้งเตือนเวรใช้คอลัมน์ Email</value>

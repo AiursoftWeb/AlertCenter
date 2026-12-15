@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Bind phone number" xml:space="preserve">
+      <data name="Alert Phone Number" xml:space="preserve">
+    <value>Número de telefone de alerta</value>
+  </data>
+  <data name="Bind phone number" xml:space="preserve">
     <value>Vincular número de telefone</value>
   </data>
   <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS alert notifications when you or your user group are configured as recipients of an SMS push channel." xml:space="preserve">
     <value>Vincule seu número de telefone no formato E.164 (incluindo o código do país, por exemplo, +8613800138000) para receber notificações de alerta por SMS quando você ou seu grupo de usuários estiverem configurados como destinatários de um canal de push de SMS.</value>
+  </data>
+  <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS and phone call alert notifications when you are on call or configured as a recipient of an SMS or phone call push channel." xml:space="preserve">
+    <value>Vincule seu número de telefone no formato E.164 (incluindo o código do país, por exemplo, +8613800138000) para receber notificações de alerta por SMS e chamada telefônica quando estiver em serviço ou configurado como destinatário de um canal de push de SMS ou chamada telefônica.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>

@@ -18,8 +18,14 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
+      <data name="(configure" xml:space="preserve">
+    <value>(cấu hình</value>
+  </data>
+  <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
     <value>, và các quy tắc mức độ nghiêm trọng SMS toàn cầu có thể được cấu hình trong</value>
+  </data>
+  <data name=", and global phone call severity rules can be configured in" xml:space="preserve">
+    <value>, và các quy tắc mức độ nghiêm trọng cuộc gọi điện thoại toàn cục có thể được cấu hình trong</value>
   </data>
   <data name=", can be used on the receiving end with" xml:space="preserve">
     <value>, có thể được sử dụng ở phía bên nhận cùng với</value>
@@ -29,6 +35,12 @@
   </data>
   <data name=": Messages are sent to the bound phone numbers of the selected users and user group members via global Tencent Cloud SMS configuration (provide" xml:space="preserve">
     <value>: Tin nhắn được gửi đến các số điện thoại đã liên kết của người dùng được chọn và các thành viên nhóm người dùng thông qua cấu hình SMS Tencent Cloud toàn cục (cung cấp</value>
+  </data>
+  <data name=": Phone calls are dispatched to the bound phone numbers of the selected users and user group members via a custom dialer service connected over the standardized WebSocket endpoint" xml:space="preserve">
+    <value>: Các cuộc gọi thoại được gửi đến các số điện thoại đã liên kết của người dùng được chọn và thành viên nhóm người dùng thông qua dịch vụ quay số tùy chỉnh được kết nối qua điểm cuối WebSocket chuẩn hóa</value>
+  </data>
+  <data name=": Phone calls are placed to the bound phone numbers of the selected users and user group members via global Tencent Cloud VMS configuration (provide" xml:space="preserve">
+    <value>: Các cuộc gọi điện thoại được thực hiện đến các số điện thoại đã liên kết của người dùng được chọn và thành viên nhóm người dùng thông qua cấu hình VMS của Tencent Cloud toàn cục (cung cấp</value>
   </data>
   <data name=": Supports binding multiple users and user groups (roles) simultaneously. The system automatically deduplicates, ensuring each member receives only one unread notification." xml:space="preserve">
     <value>: Hỗ trợ chỉ định đồng thời nhiều người dùng và nhóm người dùng (vai trò). Hệ thống tự động loại bỏ các mục trùng lặp, đảm bảo mỗi thành viên chỉ nhận được một thông báo chưa đọc.</value>
@@ -57,6 +69,9 @@
   <data name="Advanced Custom Request (Custom headers and templates)" xml:space="preserve">
     <value>Yêu cầu tùy chỉnh nâng cao (tiêu đề và mẫu tùy chỉnh)</value>
   </data>
+  <data name="Any custom dialer service implementing this protocol can connect to AlertCenter as a voice call provider." xml:space="preserve">
+    <value>Bất kỳ dịch vụ quay số tùy chỉnh nào triển khai giao thức này đều có thể kết nối với AlertCenter với tư cách là nhà cung cấp cuộc gọi thoại.</value>
+  </data>
   <data name="Application Binding Authorization" xml:space="preserve">
     <value>Ủy quyền liên kết ứng dụng</value>
   </data>
@@ -65,6 +80,12 @@
   </data>
   <data name="Aside from push channel administrators, no users can currently bind this channel." xml:space="preserve">
     <value>Ngoại trừ quản trị viên kênh đẩy, hiện không người dùng nào có thể liên kết với kênh này.</value>
+  </data>
+  <data name="Audio Clips" xml:space="preserve">
+    <value>Clip âm thanh</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Xác thực</value>
   </data>
   <data name="Authorization Type" xml:space="preserve">
     <value>Loại ủy quyền</value>
@@ -84,6 +105,9 @@
   <data name="Cannot overwrite." xml:space="preserve">
     <value>Không thể ghi đè.</value>
   </data>
+  <data name="Capabilities" xml:space="preserve">
+    <value>Khả năng</value>
+  </data>
   <data name="Channel name" xml:space="preserve">
     <value>Tên kênh</value>
   </data>
@@ -93,8 +117,17 @@
   <data name="Click to insert placeholder:" xml:space="preserve">
     <value>Nhấp để chèn chỗ giữ chỗ:</value>
   </data>
+  <data name="Client ID" xml:space="preserve">
+    <value>ID máy khách</value>
+  </data>
   <data name="Configuration details" xml:space="preserve">
     <value>Chi tiết cấu hình</value>
+  </data>
+  <data name="Connected custom dialer service clients" xml:space="preserve">
+    <value>Các khách hàng dịch vụ quay số tùy chỉnh đã kết nối</value>
+  </data>
+  <data name="Custom dialer service" xml:space="preserve">
+    <value>Dịch vụ quay số tùy chỉnh</value>
   </data>
   <data name="Default request format description" xml:space="preserve">
     <value>Mô tả định dạng yêu cầu mặc định</value>
@@ -110,6 +143,9 @@
   </data>
   <data name="Enable this push channel now" xml:space="preserve">
     <value>Bật kênh đẩy này ngay</value>
+  </data>
+  <data name="Endpoint" xml:space="preserve">
+    <value>Endpoint</value>
   </data>
   <data name="Environment variables provide authentication credentials." xml:space="preserve">
     <value>Các biến môi trường cung cấp thông tin xác thực.</value>
@@ -135,11 +171,17 @@
   <data name="In-app notification scope" xml:space="preserve">
     <value>Phạm vi thông báo trong ứng dụng</value>
   </data>
+  <data name="Last Heartbeat" xml:space="preserve">
+    <value>Nhịp tim cuối cùng</value>
+  </data>
   <data name="Modifying delivery parameters for channel &quot;{0}&quot;." xml:space="preserve">
     <value>Đang chỉnh sửa các thông số gửi cho kênh &quot;{0}&quot;.</value>
   </data>
   <data name="No CC recipients added yet." xml:space="preserve">
     <value>Chưa có người nhận CC nào được thêm.</value>
+  </data>
+  <data name="No custom dialer service client is currently online. Calls will be rejected until a client connects to /ws/voice-dialer." xml:space="preserve">
+    <value>Hiện không có máy khách dịch vụ quay số tùy chỉnh nào đang trực tuyến. Các cuộc gọi sẽ bị từ chối cho đến khi một máy khách kết nối tới /ws/voice-dialer.</value>
   </data>
   <data name="No recipients added yet. Please select role groups or specify users above." xml:space="preserve">
     <value>Chưa có người nhận nào được thêm. Vui lòng chọn nhóm vai trò hoặc chỉ định người dùng ở trên.</value>
@@ -219,8 +261,14 @@
   <data name="Specify User (User)" xml:space="preserve">
     <value>Chỉ định người dùng (Người dùng)</value>
   </data>
+  <data name="Standardized WebSocket Dialer Interface Specification" xml:space="preserve">
+    <value>Quy cách chuẩn hóa giao diện Dialer WebSocket</value>
+  </data>
   <data name="Tencent Cloud SMS service" xml:space="preserve">
     <value>Dịch vụ SMS Tencent Cloud</value>
+  </data>
+  <data name="Tencent Cloud Voice service" xml:space="preserve">
+    <value>Dịch vụ Âm thanh Tencent Cloud</value>
   </data>
   <data name="The receiver must support HTTP POST JSON. A 2xx response is considered a successful delivery. The system request timeout is 10 seconds, and cross-origin redirects are not followed." xml:space="preserve">
     <value>Bên nhận phải hỗ trợ HTTP POST với JSON. Phản hồi có mã trạng thái 2xx được xem là gửi thành công. Thời gian chờ yêu cầu của hệ thống là 10 giây và không theo chuyển hướng khác nguồn gốc.</value>
@@ -239,6 +287,9 @@
   </data>
   <data name="User Group · Members dynamically inherit bound permissions" xml:space="preserve">
     <value>Nhóm người dùng · Thành viên tự động kế thừa quyền liên kết</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Phiên bản</value>
   </data>
   <data name="Webhook Receiver URL" xml:space="preserve">
     <value>URL nhận webhook</value>

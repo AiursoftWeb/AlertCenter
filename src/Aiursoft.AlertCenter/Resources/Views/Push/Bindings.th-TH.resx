@@ -36,6 +36,9 @@
   <data name="Built-in On-call Email" xml:space="preserve">
     <value>อีเมลแจ้งเตือนเวรที่มีมาให้ในตัว</value>
   </data>
+  <data name="Built-in On-call Phone Call" xml:space="preserve">
+    <value>โทรศัพท์สายด่วนที่ติดตั้งไว้ล่วงหน้า</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>SMS สำหรับเวรภายในระบบ</value>
   </data>
@@ -74,6 +77,9 @@
   </data>
   <data name="On-call group:" xml:space="preserve">
     <value>กลุ่มเวร:</value>
+  </data>
+  <data name="Places phone calls to on-duty OCEs&apos; bound phone numbers according to the global phone call severity policy." xml:space="preserve">
+    <value>โทรหาหมายเลขโทรศัพท์ที่ผูกไว้กับวิศวกร OCE ที่กำลังเวรตามนโยบายความรุนแรงของการโทรศัพท์ระดับสากล</value>
   </data>
   <data name="Please contact the push channel administrator to grant channel binding permissions." xml:space="preserve">
     <value>โปรดติดต่อผู้ดูแลระบบช่องทางการแจ้งเตือนเพื่อขอสิทธิ์ผูกช่องทาง</value>

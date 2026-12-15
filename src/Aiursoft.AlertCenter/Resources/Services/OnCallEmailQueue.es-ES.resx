@@ -21,6 +21,9 @@
       <data name="Current OCE lacks a valid bound phone number; on-call SMS not sent." xml:space="preserve">
     <value>El OCE actual carece de un número de teléfono válido vinculado; no se envió el SMS de guardia.</value>
   </data>
+  <data name="Current OCE lacks a valid bound phone number; on-call phone call not placed." xml:space="preserve">
+    <value>El OCE actual no tiene un número de teléfono válido vinculado; no se realizó la llamada telefónica de guardia.</value>
+  </data>
   <data name="Current OCE lacks a valid system registered email; on-call email not sent." xml:space="preserve">
     <value>El OCE actual no tiene un correo electrónico válido registrado en el sistema; no se ha enviado el correo de guardia.</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="The original incident OCE SMS snapshot is unavailable; SMS was not sent to the current OCE." xml:space="preserve">
     <value>La instantánea original de SMS del OCE del incidente no está disponible; no se envió ningún SMS al OCE actual.</value>
+  </data>
+  <data name="The original incident OCE phone call snapshot is unavailable; phone call was not placed to the current OCE." xml:space="preserve">
+    <value>La instantánea original de la llamada telefónica del incidente OCE no está disponible; no se realizó la llamada al OCE actual.</value>
   </data>
   <data name="The original incident OCE snapshot is unavailable; email was not sent to the current OCE." xml:space="preserve">
     <value>La instantánea OCE original del incidente no está disponible; no se ha enviado el correo electrónico a la OCE actual.</value>

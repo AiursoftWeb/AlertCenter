@@ -87,6 +87,9 @@
   <data name="Manage notification delivery channels to deliver incidents to responsible parties and external systems accurately based on severity levels." xml:space="preserve">
     <value>จัดการช่องทางการส่งการแจ้งเตือน เพื่อส่งต่อเหตุการณ์ไปยังผู้รับผิดชอบและระบบภายนอกได้อย่างถูกต้องตามระดับความรุนแรง</value>
   </data>
+  <data name="No custom dialer service online" xml:space="preserve">
+    <value>ไม่มีบริการดีอาเลอร์แบบกำหนดเองออนไลน์</value>
+  </data>
   <data name="No push channels configured yet" xml:space="preserve">
     <value>ยังไม่ได้กำหนดค่าช่องทางการส่งข้อมูล</value>
   </data>
@@ -129,8 +132,14 @@
   <data name="View all delivery records" xml:space="preserve">
     <value>ดูบันทึกการส่งทั้งหมด</value>
   </data>
+  <data name="Waiting for a custom dialer service to connect to /ws/voice-dialer." xml:space="preserve">
+    <value>กำลังรอการเชื่อมต่อจากบริการ dialer แบบกำหนดเองที่ /ws/voice-dialer</value>
+  </data>
   <data name="channels" xml:space="preserve">
     <value>ช่องทาง</value>
+  </data>
+  <data name="{0} dialer service client(s) online" xml:space="preserve">
+    <value>{0} ไคลเอนต์บริการดีเลอร์ออนไลน์</value>
   </data>
 
 </root>

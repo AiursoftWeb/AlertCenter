@@ -36,6 +36,9 @@
   <data name="Built-in On-call Email" xml:space="preserve">
     <value>E-mail intégré de garde</value>
   </data>
+  <data name="Built-in On-call Phone Call" xml:space="preserve">
+    <value>Appel téléphonique de garde intégré</value>
+  </data>
   <data name="Built-in On-call SMS" xml:space="preserve">
     <value>SMS de garde intégrée</value>
   </data>
@@ -74,6 +77,9 @@
   </data>
   <data name="On-call group:" xml:space="preserve">
     <value>Groupe d’astreinte :</value>
+  </data>
+  <data name="Places phone calls to on-duty OCEs&apos; bound phone numbers according to the global phone call severity policy." xml:space="preserve">
+    <value>Effectue des appels téléphoniques aux numéros de téléphone liés des OCE de garde conformément à la politique globale de gravité des appels téléphoniques.</value>
   </data>
   <data name="Please contact the push channel administrator to grant channel binding permissions." xml:space="preserve">
     <value>Veuillez contacter l’administrateur des canaux de notification afin qu’il vous accorde les droits de liaison des canaux.</value>

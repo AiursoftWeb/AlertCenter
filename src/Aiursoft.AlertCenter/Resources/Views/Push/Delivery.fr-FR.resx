@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>E-mail d’astreinte intégré · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>Appel téléphonique intégré de garde · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>SMS d&apos;appel intégrée · {0}</value>
   </data>
@@ -153,14 +156,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>Notification supprimée</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>Numéros éligibles à la nouvelle tentative</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Les nouvelles tentatives de SMS de garde utilisent toujours l&apos;instantané du numéro de téléphone OCE au moment où le message a été mis en file d&apos;attente et ne redirigent pas vers le personnel de garde actuel. Les nouvelles tentatives ne sont pas disponibles si aucun instantané valide n&apos;existe.</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Les nouvelles tentatives d’envoi des e-mails d’astreinte utilisent toujours les instantanés OCE et CC enregistrés lors de la mise en file d’attente du message et ne sont pas redirigées vers les personnes actuellement d’astreinte. Aucune nouvelle tentative n’est possible si aucun instantané valide n’existe.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Seules les appels téléphoniques explicitement rejetés par le fournisseur peuvent être réessayés.</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>En attente d&apos;expédition</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Téléphone</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Veuillez d’abord activer le canal cible.</value>

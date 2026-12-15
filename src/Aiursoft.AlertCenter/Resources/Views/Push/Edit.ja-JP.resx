@@ -18,8 +18,14 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
+      <data name="(configure" xml:space="preserve">
+    <value>(設定</value>
+  </data>
+  <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
     <value>、またグローバルSMS重大度ルールは</value>
+  </data>
+  <data name=", and global phone call severity rules can be configured in" xml:space="preserve">
+    <value>、グローバルな電話の重大度ルールは</value>
   </data>
   <data name=", can be used on the receiving end with" xml:space="preserve">
     <value>、受信側で〜と組み合わせて使用できます</value>
@@ -29,6 +35,12 @@
   </data>
   <data name=": Messages are sent to the bound phone numbers of the selected users and user group members via global Tencent Cloud SMS configuration (provide" xml:space="preserve">
     <value>：グローバルなTencent Cloud SMS設定を通じて、選択したユーザーおよびユーザーグループメンバーのバインド済み電話番号にメッセージが送信されます（</value>
+  </data>
+  <data name=": Phone calls are dispatched to the bound phone numbers of the selected users and user group members via a custom dialer service connected over the standardized WebSocket endpoint" xml:space="preserve">
+    <value>：選択されたユーザーおよびユーザーグループのメンバーに紐付けられた電話番号に、標準化されたWebSocketエンドポイント経由で接続されたカスタムダイヤラーサービスを通じて通話が発信されます</value>
+  </data>
+  <data name=": Phone calls are placed to the bound phone numbers of the selected users and user group members via global Tencent Cloud VMS configuration (provide" xml:space="preserve">
+    <value>：選択されたユーザーおよびユーザーグループメンバーの紐付け済み電話番号に、グローバルなTencent Cloud VMS設定（</value>
   </data>
   <data name=": Supports binding multiple users and user groups (roles) simultaneously. The system automatically deduplicates, ensuring each member receives only one unread notification." xml:space="preserve">
     <value>: 複数のユーザーとユーザーグループ（ロール）を同時に指定できます。システムが自動的に重複を排除するため、各メンバーに未読通知が届くのは1件のみです。</value>
@@ -57,6 +69,9 @@
   <data name="Advanced Custom Request (Custom headers and templates)" xml:space="preserve">
     <value>高度なカスタムリクエスト（カスタムヘッダーとテンプレート）</value>
   </data>
+  <data name="Any custom dialer service implementing this protocol can connect to AlertCenter as a voice call provider." xml:space="preserve">
+    <value>このプロトコルを実装するカスタムダイヤラーサービスは、音声通話プロバイダーとしてAlertCenterに接続できます。</value>
+  </data>
   <data name="Application Binding Authorization" xml:space="preserve">
     <value>アプリケーションの紐付け権限</value>
   </data>
@@ -65,6 +80,12 @@
   </data>
   <data name="Aside from push channel administrators, no users can currently bind this channel." xml:space="preserve">
     <value>プッシュチャンネルの管理者を除き、現在このチャンネルをアプリケーションに紐付けられるユーザーはいません。</value>
+  </data>
+  <data name="Audio Clips" xml:space="preserve">
+    <value>オーディオクリップ</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>認証</value>
   </data>
   <data name="Authorization Type" xml:space="preserve">
     <value>認証方式</value>
@@ -84,6 +105,9 @@
   <data name="Cannot overwrite." xml:space="preserve">
     <value>上書きできません。</value>
   </data>
+  <data name="Capabilities" xml:space="preserve">
+    <value>機能</value>
+  </data>
   <data name="Channel name" xml:space="preserve">
     <value>チャンネル名</value>
   </data>
@@ -93,8 +117,17 @@
   <data name="Click to insert placeholder:" xml:space="preserve">
     <value>クリックしてプレースホルダーを挿入：</value>
   </data>
+  <data name="Client ID" xml:space="preserve">
+    <value>クライアントID</value>
+  </data>
   <data name="Configuration details" xml:space="preserve">
     <value>設定の詳細</value>
+  </data>
+  <data name="Connected custom dialer service clients" xml:space="preserve">
+    <value>接続中のカスタムダイヤラーサービスクライアント</value>
+  </data>
+  <data name="Custom dialer service" xml:space="preserve">
+    <value>カスタムダイヤラーサービス</value>
   </data>
   <data name="Default request format description" xml:space="preserve">
     <value>デフォルトのリクエスト形式の説明</value>
@@ -110,6 +143,9 @@
   </data>
   <data name="Enable this push channel now" xml:space="preserve">
     <value>このプッシュチャンネルを今すぐ有効にする</value>
+  </data>
+  <data name="Endpoint" xml:space="preserve">
+    <value>エンドポイント</value>
   </data>
   <data name="Environment variables provide authentication credentials." xml:space="preserve">
     <value>認証情報は環境変数で設定してください。</value>
@@ -135,11 +171,17 @@
   <data name="In-app notification scope" xml:space="preserve">
     <value>アプリ内通知の対象範囲</value>
   </data>
+  <data name="Last Heartbeat" xml:space="preserve">
+    <value>最終ハートビート</value>
+  </data>
   <data name="Modifying delivery parameters for channel &quot;{0}&quot;." xml:space="preserve">
     <value>チャンネル「{0}」の配信設定を変更しています。</value>
   </data>
   <data name="No CC recipients added yet." xml:space="preserve">
     <value>CCの宛先はまだ追加されていません。</value>
+  </data>
+  <data name="No custom dialer service client is currently online. Calls will be rejected until a client connects to /ws/voice-dialer." xml:space="preserve">
+    <value>カスタムダイアルサービスクライアントが現在オンラインではありません。クライアントが /ws/voice-dialer に接続するまで、通話は拒否されます。</value>
   </data>
   <data name="No recipients added yet. Please select role groups or specify users above." xml:space="preserve">
     <value>受信者はまだ追加されていません。上で役割グループを選択するか、ユーザーを指定してください。</value>
@@ -219,8 +261,14 @@
   <data name="Specify User (User)" xml:space="preserve">
     <value>ユーザーを指定（ユーザー）</value>
   </data>
+  <data name="Standardized WebSocket Dialer Interface Specification" xml:space="preserve">
+    <value>標準化されたWebSocketダイアラーインターフェース仕様</value>
+  </data>
   <data name="Tencent Cloud SMS service" xml:space="preserve">
     <value>Tencent Cloud SMSサービス</value>
+  </data>
+  <data name="Tencent Cloud Voice service" xml:space="preserve">
+    <value>Tencent Cloud Voiceサービス</value>
   </data>
   <data name="The receiver must support HTTP POST JSON. A 2xx response is considered a successful delivery. The system request timeout is 10 seconds, and cross-origin redirects are not followed." xml:space="preserve">
     <value>受信側はHTTP POSTによるJSON形式に対応している必要があります。2xxレスポンスは配信成功とみなされます。システムのリクエストタイムアウトは10秒で、クロスオリジンリダイレクトには追従しません。</value>
@@ -239,6 +287,9 @@
   </data>
   <data name="User Group · Members dynamically inherit bound permissions" xml:space="preserve">
     <value>ユーザーグループ · メンバーはバインドされた権限を動的に継承します</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>バージョン</value>
   </data>
   <data name="Webhook Receiver URL" xml:space="preserve">
     <value>Webhook受信URL</value>
