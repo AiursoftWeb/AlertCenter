@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>Inbyggd On-call E-post · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>Inbyggd on-call-telefonsamtal · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>Inbyggd SMS vid vaktskift · {0}</value>
   </data>
@@ -153,14 +156,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>Aviseringen undertryckt</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>Nummer som kan återförsökas</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Återleveranseringar av SMS till den person som är på jour använder alltid OCE:s telefonnummersnapshot från det att meddelandet lades i kön och omdirigeras inte till den aktuella jourpersonalen. Återleveranseringar är inte tillgängliga om ingen giltig snapshot finns.</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Återupprepningar av e-post till den aktiva personalen använder alltid OCE- och CC-snapshoterna från när meddelandet lades i kön och omdirigerar inte till den aktuella personalen. Återupprepningar är inte tillgängliga om ingen giltig snapshot finns.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Endast samtal som uttryckligen avvisats av leverantören kan återupprättas.</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>Väntar på utskick</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Telefon</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Aktivera målkanalen först.</value>

@@ -18,8 +18,14 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
+      <data name="(configure" xml:space="preserve">
+    <value>(postavite</value>
+  </data>
+  <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
     <value>, a pravila globalne SMS težine se mogu konfigurirati u</value>
+  </data>
+  <data name=", and global phone call severity rules can be configured in" xml:space="preserve">
+    <value>, a pravila globalne ozbiljnosti telefonskih poziva mogu se konfigurirati u</value>
   </data>
   <data name=", can be used on the receiving end with" xml:space="preserve">
     <value>, može se koristiti na primateljskoj strani s</value>
@@ -29,6 +35,12 @@
   </data>
   <data name=": Messages are sent to the bound phone numbers of the selected users and user group members via global Tencent Cloud SMS configuration (provide" xml:space="preserve">
     <value>: Poruke se šalju na vezane brojeve telefona odabranih korisnika i članova korisničkih grupa putem globalne konfiguracije Tencent Cloud SMS-a (pružite</value>
+  </data>
+  <data name=": Phone calls are dispatched to the bound phone numbers of the selected users and user group members via a custom dialer service connected over the standardized WebSocket endpoint" xml:space="preserve">
+    <value>: Pozivi se usmjeravaju na vezane brojeve telefona odabranih korisnika i članova skupina korisnika putem prilagođene usluge za pozivanje povezane putem standardizirane WebSocket točke spajanja</value>
+  </data>
+  <data name=": Phone calls are placed to the bound phone numbers of the selected users and user group members via global Tencent Cloud VMS configuration (provide" xml:space="preserve">
+    <value>: Pozivi se obavljaju na vezane brojeve telefona odabranih korisnika i članova korisničkih grupa putem globalne konfiguracije Tencent Cloud VMS-a (pružite</value>
   </data>
   <data name=": Supports binding multiple users and user groups (roles) simultaneously. The system automatically deduplicates, ensuring each member receives only one unread notification." xml:space="preserve">
     <value>: Podržava istovremeno povezivanje više korisnika i korisničkih grupa (uloga). Sustav automatski uklanja duplikate, osiguravajući da svaki član primi samo jednu nepročitavnu obavijest.</value>
@@ -57,6 +69,9 @@
   <data name="Advanced Custom Request (Custom headers and templates)" xml:space="preserve">
     <value>Napredna prilagodba zahtjeva (prilagođene zaglavlja i predlošci)</value>
   </data>
+  <data name="Any custom dialer service implementing this protocol can connect to AlertCenter as a voice call provider." xml:space="preserve">
+    <value>Bilo koja prilagođena usluga dijala koja implementira ovaj protokol može se povezati s AlertCenterom kao pružatelj glasovnih poziva.</value>
+  </data>
   <data name="Application Binding Authorization" xml:space="preserve">
     <value>Ovlaštenje za vezu aplikacije</value>
   </data>
@@ -65,6 +80,12 @@
   </data>
   <data name="Aside from push channel administrators, no users can currently bind this channel." xml:space="preserve">
     <value>Osim administratora push kanala, trenutno nema korisnika koji mogu vezati ovaj kanal.</value>
+  </data>
+  <data name="Audio Clips" xml:space="preserve">
+    <value>Zvučni isječci</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Autentifikacija</value>
   </data>
   <data name="Authorization Type" xml:space="preserve">
     <value>Vrsta autorizacije</value>
@@ -84,6 +105,9 @@
   <data name="Cannot overwrite." xml:space="preserve">
     <value>Ne može se prepisati.</value>
   </data>
+  <data name="Capabilities" xml:space="preserve">
+    <value>Mogućnosti</value>
+  </data>
   <data name="Channel name" xml:space="preserve">
     <value>Naziv kanala</value>
   </data>
@@ -93,8 +117,17 @@
   <data name="Click to insert placeholder:" xml:space="preserve">
     <value>Kliknite za umetanje zamjenskog znaka:</value>
   </data>
+  <data name="Client ID" xml:space="preserve">
+    <value>ID klijenta</value>
+  </data>
   <data name="Configuration details" xml:space="preserve">
     <value>Detalji konfiguracije</value>
+  </data>
+  <data name="Connected custom dialer service clients" xml:space="preserve">
+    <value>Povezani klijenti prilagođene usluge dijlera</value>
+  </data>
+  <data name="Custom dialer service" xml:space="preserve">
+    <value>Usluga prilagođenog pozivnog sustava</value>
   </data>
   <data name="Default request format description" xml:space="preserve">
     <value>Opis zadanog formata zahtjeva</value>
@@ -110,6 +143,9 @@
   </data>
   <data name="Enable this push channel now" xml:space="preserve">
     <value>Odmah omogućite ovaj push kanal</value>
+  </data>
+  <data name="Endpoint" xml:space="preserve">
+    <value>Endpoint</value>
   </data>
   <data name="Environment variables provide authentication credentials." xml:space="preserve">
     <value>Promjenjive okolišne varijable pružaju vjerodajnice za provjeru autentičnosti.</value>
@@ -135,11 +171,17 @@
   <data name="In-app notification scope" xml:space="preserve">
     <value>Opseg obavijesti u aplikaciji</value>
   </data>
+  <data name="Last Heartbeat" xml:space="preserve">
+    <value>Posljednji heartbeat</value>
+  </data>
   <data name="Modifying delivery parameters for channel &quot;{0}&quot;." xml:space="preserve">
     <value>Mijenjanje parametara isporuke za kanal &quot;{0}&quot;.</value>
   </data>
   <data name="No CC recipients added yet." xml:space="preserve">
     <value>Još nema dodanih primatelja u kopiji (CC).</value>
+  </data>
+  <data name="No custom dialer service client is currently online. Calls will be rejected until a client connects to /ws/voice-dialer." xml:space="preserve">
+    <value>Trenutno nijedan klijent prilagođene usluge za pozivanje nije online. Pozivi će biti odbijeni dok se klijent ne poveže na /ws/voice-dialer.</value>
   </data>
   <data name="No recipients added yet. Please select role groups or specify users above." xml:space="preserve">
     <value>Još nema dodanih primatelja. Odaberite skupine uloga ili navedite korisnike gore.</value>
@@ -219,8 +261,14 @@
   <data name="Specify User (User)" xml:space="preserve">
     <value>Odredi korisnika (Korisnik)</value>
   </data>
+  <data name="Standardized WebSocket Dialer Interface Specification" xml:space="preserve">
+    <value>Standardizirana specifikacija sučelja WebSocket dijlera</value>
+  </data>
   <data name="Tencent Cloud SMS service" xml:space="preserve">
     <value>Usluga SMS-a Tencent Clouda</value>
+  </data>
+  <data name="Tencent Cloud Voice service" xml:space="preserve">
+    <value>Tencent Cloud Voice usluga</value>
   </data>
   <data name="The receiver must support HTTP POST JSON. A 2xx response is considered a successful delivery. The system request timeout is 10 seconds, and cross-origin redirects are not followed." xml:space="preserve">
     <value>Primalac mora podržavati HTTP POST JSON. Odgovor 2xx smatra se uspješnom dostavom. Vremensko ograničenje zahtjeva sustava je 10 sekundi, a preusmjeravanja izvan podrijetla se ne prate.</value>
@@ -239,6 +287,9 @@
   </data>
   <data name="User Group · Members dynamically inherit bound permissions" xml:space="preserve">
     <value>Skupina korisnika · Članovi dinamički nasljeđuju vezana dopuštenja</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Verzija</value>
   </data>
   <data name="Webhook Receiver URL" xml:space="preserve">
     <value>URL primoprimatelja web kuke</value>

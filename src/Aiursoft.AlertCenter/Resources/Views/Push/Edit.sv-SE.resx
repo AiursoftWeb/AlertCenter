@@ -18,8 +18,14 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
+      <data name="(configure" xml:space="preserve">
+    <value>(konfigurera</value>
+  </data>
+  <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
     <value>, och globala SMS-allvarlighetsregler kan konfigureras i</value>
+  </data>
+  <data name=", and global phone call severity rules can be configured in" xml:space="preserve">
+    <value>, och globala allvarlighetsgradsregler för telefonsamtal kan konfigureras i</value>
   </data>
   <data name=", can be used on the receiving end with" xml:space="preserve">
     <value>, kan användas på mottagarsidan tillsammans med</value>
@@ -29,6 +35,12 @@
   </data>
   <data name=": Messages are sent to the bound phone numbers of the selected users and user group members via global Tencent Cloud SMS configuration (provide" xml:space="preserve">
     <value>: Meddelanden skickas till de bundna telefonnumren för de valda användarna och användargruppledmedena via den globala Tencent Cloud SMS-konfigurationen (ange</value>
+  </data>
+  <data name=": Phone calls are dispatched to the bound phone numbers of the selected users and user group members via a custom dialer service connected over the standardized WebSocket endpoint" xml:space="preserve">
+    <value>: Samtal skickas till de telefonnummer som är kopplade till de valda användarna och användargruppmedlemmarna via en anpassad valjtjänst ansluten över den standardiserade WebSocket-slutpunkten</value>
+  </data>
+  <data name=": Phone calls are placed to the bound phone numbers of the selected users and user group members via global Tencent Cloud VMS configuration (provide" xml:space="preserve">
+    <value>: Samtal riktas till de bundna telefonnumren för de valda användarna och användargruppmedlemmarna via den globala Tencent Cloud VMS-konfigurationen (ange</value>
   </data>
   <data name=": Supports binding multiple users and user groups (roles) simultaneously. The system automatically deduplicates, ensuring each member receives only one unread notification." xml:space="preserve">
     <value>: Stödjer bindning av flera användare och användargrupper (roller) samtidigt. Systemet deduplicerar automatiskt och säkerställer att varje medlem endast får ett oläst meddelande.</value>
@@ -57,6 +69,9 @@
   <data name="Advanced Custom Request (Custom headers and templates)" xml:space="preserve">
     <value>Avancerad anpassad begäran (anpassade headers och mallar)</value>
   </data>
+  <data name="Any custom dialer service implementing this protocol can connect to AlertCenter as a voice call provider." xml:space="preserve">
+    <value>Alla anpassade valjserviser som implementerar detta protokoll kan ansluta till AlertCenter som en rösttjänsteleverantör.</value>
+  </data>
   <data name="Application Binding Authorization" xml:space="preserve">
     <value>Behörighet för programbindning</value>
   </data>
@@ -65,6 +80,12 @@
   </data>
   <data name="Aside from push channel administrators, no users can currently bind this channel." xml:space="preserve">
     <value>Förutom administratörerna för pushkanalen kan inga användare för närvarande koppla appar till den här kanalen.</value>
+  </data>
+  <data name="Audio Clips" xml:space="preserve">
+    <value>Ljudklipp</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Autentisering</value>
   </data>
   <data name="Authorization Type" xml:space="preserve">
     <value>Autoriseringstyp</value>
@@ -84,6 +105,9 @@
   <data name="Cannot overwrite." xml:space="preserve">
     <value>Kan inte skriva över.</value>
   </data>
+  <data name="Capabilities" xml:space="preserve">
+    <value>Funktionaliteter</value>
+  </data>
   <data name="Channel name" xml:space="preserve">
     <value>Kanalnamn</value>
   </data>
@@ -93,8 +117,17 @@
   <data name="Click to insert placeholder:" xml:space="preserve">
     <value>Klicka för att infoga platshållare:</value>
   </data>
+  <data name="Client ID" xml:space="preserve">
+    <value>Klient-ID</value>
+  </data>
   <data name="Configuration details" xml:space="preserve">
     <value>Konfigurationsdetaljer</value>
+  </data>
+  <data name="Connected custom dialer service clients" xml:space="preserve">
+    <value>Anslutna klienter till anpassad valse service</value>
+  </data>
+  <data name="Custom dialer service" xml:space="preserve">
+    <value>Anpassad vilotjänst</value>
   </data>
   <data name="Default request format description" xml:space="preserve">
     <value>Beskrivning av standardformat för begäran</value>
@@ -110,6 +143,9 @@
   </data>
   <data name="Enable this push channel now" xml:space="preserve">
     <value>Aktivera den här pushkanalen nu</value>
+  </data>
+  <data name="Endpoint" xml:space="preserve">
+    <value>Endpoint</value>
   </data>
   <data name="Environment variables provide authentication credentials." xml:space="preserve">
     <value>Miljövariabler tillhandahåller autentiseringsuppgifter.</value>
@@ -135,11 +171,17 @@
   <data name="In-app notification scope" xml:space="preserve">
     <value>Omfattning för aviseringar i appen</value>
   </data>
+  <data name="Last Heartbeat" xml:space="preserve">
+    <value>Senaste heartbeat</value>
+  </data>
   <data name="Modifying delivery parameters for channel &quot;{0}&quot;." xml:space="preserve">
     <value>Ändrar leveransinställningarna för kanalen &quot;{0}&quot;.</value>
   </data>
   <data name="No CC recipients added yet." xml:space="preserve">
     <value>Inga CC-mottagare har lagts till ännu.</value>
+  </data>
+  <data name="No custom dialer service client is currently online. Calls will be rejected until a client connects to /ws/voice-dialer." xml:space="preserve">
+    <value>Ingen anpassad väljar tjänsteklient är för närvarande online. Samtal kommer att avvisas tills en klient ansluter till /ws/voice-dialer.</value>
   </data>
   <data name="No recipients added yet. Please select role groups or specify users above." xml:space="preserve">
     <value>Inga mottagare har lagts till ännu. Välj rollgrupper eller ange användare ovan.</value>
@@ -219,8 +261,14 @@
   <data name="Specify User (User)" xml:space="preserve">
     <value>Ange användare (Användare)</value>
   </data>
+  <data name="Standardized WebSocket Dialer Interface Specification" xml:space="preserve">
+    <value>Standardiserad gränssnittsspecifikation för WebSocket-uppringare</value>
+  </data>
   <data name="Tencent Cloud SMS service" xml:space="preserve">
     <value>Tencent Cloud SMS-tjänst</value>
+  </data>
+  <data name="Tencent Cloud Voice service" xml:space="preserve">
+    <value>Tencent Cloud Voice service</value>
   </data>
   <data name="The receiver must support HTTP POST JSON. A 2xx response is considered a successful delivery. The system request timeout is 10 seconds, and cross-origin redirects are not followed." xml:space="preserve">
     <value>Mottagaren måste ha stöd för HTTP POST med JSON. Ett svar med statuskod 2xx räknas som en lyckad leverans. Systemets tidsgräns för begäran är 10 sekunder, och omdirigeringar till en annan ursprungskälla följs inte.</value>
@@ -239,6 +287,9 @@
   </data>
   <data name="User Group · Members dynamically inherit bound permissions" xml:space="preserve">
     <value>Användargrupp · Medlemmar ärver automatiskt tilldelade behörigheter</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Version</value>
   </data>
   <data name="Webhook Receiver URL" xml:space="preserve">
     <value>URL för webhook-mottagare</value>

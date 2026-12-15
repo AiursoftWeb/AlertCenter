@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Bind phone number" xml:space="preserve">
+      <data name="Alert Phone Number" xml:space="preserve">
+    <value>Larmtelefonnummer</value>
+  </data>
+  <data name="Bind phone number" xml:space="preserve">
     <value>Koppla telefonnummer</value>
   </data>
   <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS alert notifications when you or your user group are configured as recipients of an SMS push channel." xml:space="preserve">
     <value>Koppla ditt telefonnummer i E.164-format (inklusive landskod, t.ex. +8613800138000) för att ta emot SMS-alertmeddelanden när du eller din användargrupp är konfigurerade som mottagare av en SMS-pushkanal.</value>
+  </data>
+  <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS and phone call alert notifications when you are on call or configured as a recipient of an SMS or phone call push channel." xml:space="preserve">
+    <value>Ange ditt telefonnummer i E.164-format (inklusive ländeskod, t.ex. +8613800138000) för att ta emot SMS- och telefonsamtalsaviseringar när du är i tjänst eller har konfigurerats som mottagare i en SMS- eller telefonsamtalspushkanal.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Avbryt</value>

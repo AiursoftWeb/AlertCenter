@@ -87,6 +87,9 @@
   <data name="Manage notification delivery channels to deliver incidents to responsible parties and external systems accurately based on severity levels." xml:space="preserve">
     <value>Upravljajte kanalima za isporuku obavijesti kako biste incidenti točno dostavili odgovornim osobama i vanjskim sustavima na temelju razina ozbiljnosti.</value>
   </data>
+  <data name="No custom dialer service online" xml:space="preserve">
+    <value>Nema prilagođene usluge za pozivanje online</value>
+  </data>
   <data name="No push channels configured yet" xml:space="preserve">
     <value>Još nema konfiguriranih push kanala</value>
   </data>
@@ -129,8 +132,14 @@
   <data name="View all delivery records" xml:space="preserve">
     <value>Prikaži sve zapise isporuke</value>
   </data>
+  <data name="Waiting for a custom dialer service to connect to /ws/voice-dialer." xml:space="preserve">
+    <value>Čekanje da se prilagođena usluga pozivnog servisa poveže na /ws/voice-dialer.</value>
+  </data>
   <data name="channels" xml:space="preserve">
     <value>kanali</value>
+  </data>
+  <data name="{0} dialer service client(s) online" xml:space="preserve">
+    <value>{0} klijenata usluge dialera online</value>
   </data>
 
 </root>

@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>अंतर्निहित ऑन-कॉल ईमेल · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>निर्मित ऑन-कॉल फ़ोन कॉल · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>निर्मित-इन ऑन-कॉल SMS · {0}</value>
   </data>
@@ -153,14 +156,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>सूचना दबा दी गई</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>पुनः प्रयास के लिए पात्र नंबर</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>ऑन-कॉल SMS पुनः प्रयास हमेशा उस समय के OCE फ़ोन नंबर स्नैपशॉट का उपयोग करते हैं जब संदेश को कतार में जोड़ा गया था, और वर्तमान ऑन-कॉल कर्मचारियों के लिए पुनः निर्देशित नहीं करते हैं। यदि कोई मान्य स्नैपशॉट मौजूद नहीं है, तो पुनः प्रयास उपलब्ध नहीं हैं।</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>ऑन-कॉल ईमेल के पुनः प्रयासों में हमेशा संदेश कतार में डाले जाने के समय के OCE और CC स्नैपशॉट का ही उपयोग होता है; इन्हें मौजूदा ऑन-कॉल कर्मियों की ओर पुनर्निर्देशित नहीं किया जाता। कोई मान्य स्नैपशॉट उपलब्ध न होने पर पुनः प्रयास नहीं किए जा सकते।</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>केवल वे फ़ोन कॉल ही पुनः प्रयास (retry) किए जा सकते हैं जिन्हें प्रदाता ने स्पष्ट रूप से अस्वीकार किया हो।</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>डिस्पैच लंबित</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>फ़ोन</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>कृपया पहले लक्ष्य चैनल सक्षम करें।</value>

@@ -27,6 +27,9 @@
   <data name="Choose which incident lifecycle events trigger SMS notifications. SMS is sent only when both the incident severity level (SMS column above) and the event type below are enabled." xml:space="preserve">
     <value>चुनें कि कौन से इन्सिडेंट लाइफ़साइकिल इवेंट SMS नोटिफ़िकेशन ट्रिगर करते हैं। SMS तभी भेजा जाता है जब इन्सिडेंट की गंभीरता स्तर (ऊपर दिया गया SMS कॉलम) और नीचे दिया गया इवेंट प्रकार दोनों सक्षम हों।</value>
   </data>
+  <data name="Choose which incident lifecycle events trigger phone call alerts. Calls are placed only when both the incident severity level (Phone Call column above) and the event type below are enabled. Mitigated and resolved events never place phone calls." xml:space="preserve">
+    <value>यह चुनें कि कौन से इन्सिडेंट लाइफ़साइकिल इवेंट फ़ोन कॉल अलर्ट ट्रिगर करते हैं। कॉल तभी की जाती हैं जब इन्सिडेंट गंभीरता स्तर (ऊपर दिए गए फ़ोन कॉल कॉलम) और नीचे दिया गया इवेंट प्रकार दोनों सक्षम हों। मिटिगेटेड और रिज़ॉल्व्ड इवेंट कभी फ़ोन कॉल नहीं करते।</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>ईमेल</value>
   </data>
@@ -53,6 +56,18 @@
   </data>
   <data name="New incident" xml:space="preserve">
     <value>नया घटना</value>
+  </data>
+  <data name="Phone Call" xml:space="preserve">
+    <value>फ़ोन कॉल</value>
+  </data>
+  <data name="Phone Call for {0}" xml:space="preserve">
+    <value>{0} के लिए फ़ोन कॉल</value>
+  </data>
+  <data name="Phone call notification events" xml:space="preserve">
+    <value>फ़ोन कॉल सूचना घटनाएँ</value>
+  </data>
+  <data name="Phone call policy can be saved, but no phone call delivery channel is installed. Selecting Phone Call does not place voice calls." xml:space="preserve">
+    <value>फ़ोन कॉल नीति सहेजी जा सकती है, लेकिन कोई फ़ोन कॉल डिलीवरी चैनल इंस्टॉल नहीं है। फ़ोन कॉल का चयन करने से वॉयस कॉल नहीं की जाती हैं।</value>
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
@@ -92,6 +107,9 @@
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>यह वैश्विक सूचना सीमा (notification ceiling) है। किसी एप्लिकेशन को भी एक सक्षम चैनल होना चाहिए और गंभीरता (severity) के लिए सब्सक्राइब करना चाहिए। ऑन-कॉल ईमेल &apos;ईमेल&apos; कॉलम का उपयोग करता है, और ऑन-कॉल एसएमएस (जब ऑन-कॉल टीम पर सक्षम होता है) &apos;एसएमएस&apos; कॉलम का उपयोग करता है, साथ ही एसएमएस सूचना इवेंट स्विचों के साथ।</value>
+  </data>
+  <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches, and on-call phone calls (when enabled on the on-call team) use the Phone Call column together with the phone call notification event switches." xml:space="preserve">
+    <value>यह वैश्विक सूचना सीमा (notification ceiling) है। किसी एप्लिकेशन को भी एक सक्षम चैनल (enabled channel) होना चाहिए और गंभीरता (severity) की सदस्यता लेनी चाहिए। ऑन-कॉल ईमेल Email कॉलम का उपयोग करता है, ऑन-कॉल SMS (जब ऑन-कॉल टीम पर सक्षम हो) SMS कॉलम के साथ-साथ SMS सूचना घटना स्विच (event switches) का उपयोग करता है, और ऑन-कॉल फोन कॉल (जब ऑन-कॉल टीम पर सक्षम हो) Phone Call कॉलम के साथ-साथ फोन कॉल सूचना घटना स्विच (event switches) का उपयोग करते हैं।</value>
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column." xml:space="preserve">
     <value>यह वैश्विक सूचना की अधिकतम सीमा है। किसी एप्लिकेशन में संबंधित चैनल सक्षम होना और गंभीरता स्तर के लिए सदस्यता लेना भी आवश्यक है। ऑन-कॉल ईमेल के लिए Email कॉलम का उपयोग होता है।</value>

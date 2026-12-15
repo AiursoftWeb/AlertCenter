@@ -27,6 +27,9 @@
   <data name="Choose which incident lifecycle events trigger SMS notifications. SMS is sent only when both the incident severity level (SMS column above) and the event type below are enabled." xml:space="preserve">
     <value>Valitse, mitkä incident-elinkaaren tapahtumat laittavat SMS-ilmoitukset liikkeelle. SMS lähetetään vain, jos sekä incidentin vakavuustaso (SMS-sarake yllä) että alla oleva tapahtumatyyppi ovat käytössä.</value>
   </data>
+  <data name="Choose which incident lifecycle events trigger phone call alerts. Calls are placed only when both the incident severity level (Phone Call column above) and the event type below are enabled. Mitigated and resolved events never place phone calls." xml:space="preserve">
+    <value>Valitse, mitkä ongelman elinkaaren tapahtumat laukaisevat puhelinkutsuhälytykset. Kutsuja tehdään vain, kun sekä ongelman vakavuustaso (Puhelinkutsu-sarake yllä) että alla oleva tapahtumatyppi ovat käytössä. Mitigoidut ja ratkaistut tapahtumat eivät koskaan tee puhelinkutsuja.</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>Sähköposti</value>
   </data>
@@ -53,6 +56,18 @@
   </data>
   <data name="New incident" xml:space="preserve">
     <value>Uusi tapahtuma</value>
+  </data>
+  <data name="Phone Call" xml:space="preserve">
+    <value>Puhelu</value>
+  </data>
+  <data name="Phone Call for {0}" xml:space="preserve">
+    <value>Puheluyhteys {0}:lle</value>
+  </data>
+  <data name="Phone call notification events" xml:space="preserve">
+    <value>Puhelimitarvitusilmoitustapahtumat</value>
+  </data>
+  <data name="Phone call policy can be saved, but no phone call delivery channel is installed. Selecting Phone Call does not place voice calls." xml:space="preserve">
+    <value>Puhelimen soittopolitiikka voidaan tallentaa, mutta puhelinsoiton toimituskanavaa ei ole asennettu. Puhelinvaihtoehtoa valitsemalla ei suoriteta äänipuheluita.</value>
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
@@ -92,6 +107,9 @@
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Tämä on globaali ilmoitusraja. Sovelluksen on lisäksi oltava käytössä kanava ja tilattava vakavuusaste. Vastuuvuoron sähköposti käyttää Sähköposti-sarotetta, ja vastuuvuoron tekstiviesti (kun se on käytössä vastuuvuororyhmässä) käyttää SMS-sarotetta yhdessä SMS-ilmoitustapahtumien kytkimien kanssa.</value>
+  </data>
+  <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches, and on-call phone calls (when enabled on the on-call team) use the Phone Call column together with the phone call notification event switches." xml:space="preserve">
+    <value>Tämä on globaali ilmoitusraja. Sovelluksen on myös oltava käytössä kanava ja tilattava vakavuustaso. Vakiotyöskentelyn sähköpostit käyttävät Sähköposti-sarotetta, vakiotyöskentelyn SMS-viestit (kun ne on otettu käyttöön vakiotyöskentelytiimissä) käyttävät SMS-sarotetta yhdessä SMS-ilmoitustapahtumakytkimien kanssa, ja vakiotyöskentelyn puhelut (kun ne on otettu käyttöön vakiotyöskentelytiimissä) käyttävät Puhelu-sarotetta yhdessä puheluilmoitustapahtumakytkimien kanssa.</value>
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column." xml:space="preserve">
     <value>Tämä on ilmoitusten yleinen enimmäistaso. Sovelluksella on lisäksi oltava käytössä oleva kanava, ja sen on tilattava kyseinen vakavuustaso. Päivystysilmoitukset sähköpostitse käyttävät Sähköposti-saraketta.</value>

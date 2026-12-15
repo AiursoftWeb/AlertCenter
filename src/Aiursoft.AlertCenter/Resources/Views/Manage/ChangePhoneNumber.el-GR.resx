@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Bind phone number" xml:space="preserve">
+      <data name="Alert Phone Number" xml:space="preserve">
+    <value>Τηλέφωνο Ειδοποίησης</value>
+  </data>
+  <data name="Bind phone number" xml:space="preserve">
     <value>Σύνδεση αριθμού τηλεφώνου</value>
   </data>
   <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS alert notifications when you or your user group are configured as recipients of an SMS push channel." xml:space="preserve">
     <value>Δέστε τον αριθμό τηλεφώνου σας σε μορφή E.164 (συμπεριλαμβανομένου του κωδικού χώρας, π.χ. +8613800138000) για να λαμβάνετε ειδοποιήσεις SMS όταν εσείς ή η ομάδα χρηστών σας ορίζονται ως παραλήπτες ενός καναλιού SMS push.</value>
+  </data>
+  <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS and phone call alert notifications when you are on call or configured as a recipient of an SMS or phone call push channel." xml:space="preserve">
+    <value>Συζευξτε τον αριθμό τηλεφώνου σας σε μορφή E.164 (συμπεριλαμβανομένου του κωδικού χώρας, π.χ. +8613800138000) για να λαμβάνετε ειδοποιήσεις μέσω SMS και τηλεφωνικών κλήσεων όταν βρίσκεστε σε κλήση ή όταν είστε ρυθμισμένοι ως παραλήπτης σε έναν κανάλι push SMS ή τηλεφωνικής κλήσης.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Ακύρωση</value>

@@ -27,6 +27,9 @@
   <data name="Choose which incident lifecycle events trigger SMS notifications. SMS is sent only when both the incident severity level (SMS column above) and the event type below are enabled." xml:space="preserve">
     <value>Alegeți evenimentele din ciclul de viață al incidentului care declanșează notificările SMS. SMS-ul este trimis doar atunci când atât nivelul de severitate al incidentului (coloana SMS de mai sus), cât și tipul de eveniment de mai jos sunt activate.</value>
   </data>
+  <data name="Choose which incident lifecycle events trigger phone call alerts. Calls are placed only when both the incident severity level (Phone Call column above) and the event type below are enabled. Mitigated and resolved events never place phone calls." xml:space="preserve">
+    <value>Alegeți evenimentele din ciclul de viață al incidentului care declanșează alertele prin apel telefonic. Apelurile se efectuează doar atunci când atât nivelul de severitate al incidentului (coloana „Apel telefonic” de mai sus), cât și tipul evenimentului de mai jos sunt activate. Evenimentele atenuate și rezolvate nu efectuează niciodată apeluri telefonice.</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>E-mail</value>
   </data>
@@ -53,6 +56,18 @@
   </data>
   <data name="New incident" xml:space="preserve">
     <value>Incident nou</value>
+  </data>
+  <data name="Phone Call" xml:space="preserve">
+    <value>Apel telefonic</value>
+  </data>
+  <data name="Phone Call for {0}" xml:space="preserve">
+    <value>Apel telefonic pentru {0}</value>
+  </data>
+  <data name="Phone call notification events" xml:space="preserve">
+    <value>Evenimente de notificare prin apel telefonic</value>
+  </data>
+  <data name="Phone call policy can be saved, but no phone call delivery channel is installed. Selecting Phone Call does not place voice calls." xml:space="preserve">
+    <value>Politica pentru apeluri telefonice poate fi salvată, dar nu este instalat niciun canal de livrare pentru apeluri telefonice. Selectarea opțiunii Apel telefonic nu efectuează apeluri vocale.</value>
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
@@ -92,6 +107,9 @@
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Aceasta este plafonul global de notificări. O aplicație trebuie să aibă, de asemenea, un canal activat și să se aboneze la severitate. E-mailul on-call utilizează coloana Email, iar SMS-ul on-call (când este activat pe echipa on-call) utilizează coloana SMS împreună cu comutatoarele evenimentelor de notificare SMS.</value>
+  </data>
+  <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches, and on-call phone calls (when enabled on the on-call team) use the Phone Call column together with the phone call notification event switches." xml:space="preserve">
+    <value>Aceasta este plafonul global de notificări. O aplicație trebuie, de asemenea, să aibă un canal activat și să se aboneze la severitate. E-mailul de gardă utilizează coloana E-mail, SMS-ul de gardă (când este activat pe echipa de gardă) utilizează coloana SMS împreună cu comutatoarele evenimentelor de notificare SMS, iar apelurile telefonice de gardă (când sunt activate pe echipa de gardă) utilizează coloana Apel telefonic împreună cu comutatoarele evenimentelor de notificare apel telefonic.</value>
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column." xml:space="preserve">
     <value>Acesta este plafonul global pentru notificări. O aplicație trebuie să aibă și un canal activat și să se aboneze la nivelul de severitate respectiv. Pentru notificările de gardă se folosește coloana E-mail.</value>

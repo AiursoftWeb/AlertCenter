@@ -27,6 +27,9 @@
   <data name="Choose which incident lifecycle events trigger SMS notifications. SMS is sent only when both the incident severity level (SMS column above) and the event type below are enabled." xml:space="preserve">
     <value>Kies welke incidentlifecycle-events SMS-meldingen activeren. SMS wordt alleen verzonden wanneer zowel het ernstniveau van het incident (SMS-kolom hierboven) als het type event hieronder zijn ingeschakeld.</value>
   </data>
+  <data name="Choose which incident lifecycle events trigger phone call alerts. Calls are placed only when both the incident severity level (Phone Call column above) and the event type below are enabled. Mitigated and resolved events never place phone calls." xml:space="preserve">
+    <value>Kies welke incidentlifecycle-gebeurtenissen telefoongebruiksalerten activeren. Er wordt alleen gebeld wanneer zowel het ernstniveau van het incident (kolom &apos;Telefoon&apos; hierboven) als het type gebeurtenis hieronder zijn ingeschakeld. Gedeeld en opgeloste gebeurtenissen plaatsen nooit een telefoongesprek.</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>E-mail</value>
   </data>
@@ -53,6 +56,18 @@
   </data>
   <data name="New incident" xml:space="preserve">
     <value>Nieuw incident</value>
+  </data>
+  <data name="Phone Call" xml:space="preserve">
+    <value>Telefoongesprek</value>
+  </data>
+  <data name="Phone Call for {0}" xml:space="preserve">
+    <value>Telefoongesprek voor {0}</value>
+  </data>
+  <data name="Phone call notification events" xml:space="preserve">
+    <value>Telefoongebruiksgebeurtenissen</value>
+  </data>
+  <data name="Phone call policy can be saved, but no phone call delivery channel is installed. Selecting Phone Call does not place voice calls." xml:space="preserve">
+    <value>Het belpolicy kan worden opgeslagen, maar er is geen leveringskanaal voor telefoongesprekken geïnstalleerd. Als u Telefoongesprek selecteert, worden er geen stemoproepen gedaan.</value>
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
@@ -92,6 +107,9 @@
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>Dit is het globale meldingsplafond. Een toepassing moet ook een ingeschakeld kanaal hebben en zich abonneren op de ernst. On-call e-mail gebruikt de kolom E-mail, en on-call SMS (wanneer ingeschakeld op het on-call team) gebruikt de kolom SMS samen met de SMS-meldingsgebeurtenisschakelaars.</value>
+  </data>
+  <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches, and on-call phone calls (when enabled on the on-call team) use the Phone Call column together with the phone call notification event switches." xml:space="preserve">
+    <value>Dit is het globale notificatieplafond. Een toepassing moet ook een ingeschakeld kanaal hebben en zich abonneren op de ernst. On-call e-mail gebruikt de kolom E-mail, on-call SMS (wanneer ingeschakeld op het on-call team) gebruikt de kolom SMS samen met de SMS-notificatiegebeurtenisschakelaars, en on-call telefoongesprekken (wanneer ingeschakeld op het on-call team) gebruiken de kolom Telefoongesprek samen met de telefoongespreknotificatiegebeurtenisschakelaars.</value>
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column." xml:space="preserve">
     <value>Dit is de globale bovengrens voor meldingen. Een applicatie moet ook een ingeschakeld kanaal hebben en zich abonneren op het betreffende ernstniveau. Voor e-mail aan de dienstdoende medewerker wordt de kolom E-mail gebruikt.</value>

@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Bind phone number" xml:space="preserve">
+      <data name="Alert Phone Number" xml:space="preserve">
+    <value>Broj telefona za upozorenja</value>
+  </data>
+  <data name="Bind phone number" xml:space="preserve">
     <value>Poveži broj telefona</value>
   </data>
   <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS alert notifications when you or your user group are configured as recipients of an SMS push channel." xml:space="preserve">
     <value>Povežite svoj broj telefona u E.164 formatu (uključujući pozivni broj države, npr. +8613800138000) kako biste primali SMS obavijesti o upozorenjima kada ste vi ili vaša korisnička grupa postavljeni kao primatelji SMS kanala za guranje.</value>
+  </data>
+  <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS and phone call alert notifications when you are on call or configured as a recipient of an SMS or phone call push channel." xml:space="preserve">
+    <value>Povežite svoj broj telefona u E.164 formatu (uključujući pozivni broj države, npr. +8613800138000) kako biste primali SMS i pozive kao obavijesti o upozorenjima kada ste na smjeni ili kada ste postavljeni kao primatelj SMS kanala ili kanala za pozive.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Odustani</value>
