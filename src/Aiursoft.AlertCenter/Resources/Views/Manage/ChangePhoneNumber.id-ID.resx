@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Bind phone number" xml:space="preserve">
+      <data name="Alert Phone Number" xml:space="preserve">
+    <value>Nomor Telepon Alert</value>
+  </data>
+  <data name="Bind phone number" xml:space="preserve">
     <value>Ikat nomor telepon</value>
   </data>
   <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS alert notifications when you or your user group are configured as recipients of an SMS push channel." xml:space="preserve">
     <value>Ikatkan nomor telepon Anda dalam format E.164 (termasuk kode negara, mis. +8613800138000) untuk menerima notifikasi peringatan SMS ketika Anda atau grup pengguna Anda dikonfigurasi sebagai penerima kanal push SMS.</value>
+  </data>
+  <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS and phone call alert notifications when you are on call or configured as a recipient of an SMS or phone call push channel." xml:space="preserve">
+    <value>Ikatkan nomor telepon Anda dalam format E.164 (termasuk kode negara, misalnya +8613800138000) untuk menerima notifikasi peringatan SMS dan panggilan telepon saat Anda sedang bertugas atau dikonfigurasi sebagai penerima saluran dorong SMS atau panggilan telepon.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Batal</value>

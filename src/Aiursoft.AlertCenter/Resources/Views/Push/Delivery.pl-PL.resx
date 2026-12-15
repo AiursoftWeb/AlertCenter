@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>Wbudowana poczta on-call · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>Wbudowany telefon dyżurny · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>Wbudowane SMS dyżurów · {0}</value>
   </data>
@@ -153,14 +156,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>Powiadomienie zostało wstrzymane</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>Numery kwalifikujące się do ponowienia</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Powtórzenia SMS dla osób dyżurnych zawsze używają migawki numeru telefonu OCE z momentu, gdy wiadomość została dodana do kolejki, i nie przekierowują do aktualnego personelu dyżurnego. Powtórzenia nie są dostępne, jeśli nie istnieje prawidłowa migawka.</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Ponowne próby wysłania wiadomości e-mail do osób pełniących dyżur zawsze korzystają z migawki OCE i CC z chwili umieszczenia wiadomości w kolejce i nie przekierowują jej do aktualnie dyżurujących osób. Ponowna próba nie jest możliwa, jeśli nie ma prawidłowej migawki.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Wtórna dostawa jest możliwa wyłącznie dla połączeń telefonicznych wprost odrzuconych przez dostawcę.</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>Oczekiwanie na wysyłkę</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Telefon</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Najpierw włącz kanał docelowy.</value>

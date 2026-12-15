@@ -87,6 +87,9 @@
   <data name="Manage notification delivery channels to deliver incidents to responsible parties and external systems accurately based on severity levels." xml:space="preserve">
     <value>إدارة قنوات تسليم الإشعارات لتوصيل الحوادث إلى الأطراف المسؤولة والأنظمة الخارجية بدقة بناءً على مستويات الخطورة.</value>
   </data>
+  <data name="No custom dialer service online" xml:space="preserve">
+    <value>لا يوجد خدمة مُحوِّل مخصص متصل</value>
+  </data>
   <data name="No push channels configured yet" xml:space="preserve">
     <value>لم يتم تكوين أي قنوات دفع بعد</value>
   </data>
@@ -129,8 +132,14 @@
   <data name="View all delivery records" xml:space="preserve">
     <value>عرض جميع سجلات التسليم</value>
   </data>
+  <data name="Waiting for a custom dialer service to connect to /ws/voice-dialer." xml:space="preserve">
+    <value>بانتظار اتصال خدمة المبرمِج المخصص على /ws/voice-dialer.</value>
+  </data>
   <data name="channels" xml:space="preserve">
     <value>القنوات</value>
+  </data>
+  <data name="{0} dialer service client(s) online" xml:space="preserve">
+    <value>{0} عميل/عملاء خدمة المخابرة متصل</value>
   </data>
 
 </root>

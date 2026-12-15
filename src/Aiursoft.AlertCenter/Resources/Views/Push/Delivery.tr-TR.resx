@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>Yerleşik Nöbet E-postası · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>Yerleşik Vardiya Telefon Araması · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>Yerleşik Vardiya SMS · {0}</value>
   </data>
@@ -153,14 +156,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>Bildirim bastırıldı</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>Yeniden denemeye uygun numaralar</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Vardiya SMS yeniden denemeleri, her zaman mesajın kuyruğa alındığı andaki OCE telefon numarası anlık görüntüsünü kullanır ve güncel vardiya personeline yönlendirmez. Geçerli bir anlık görüntü yoksa yeniden denemeler kullanılabilir değildir.</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Nöbetçi e-posta yeniden denemeleri her zaman, mesajın kuyruğa alındığı andaki OCE ve CC anlık görüntülerini kullanır ve güncel nöbetçi personele yeniden yönlendirmez. Geçerli bir anlık görüntü yoksa yeniden denemeler kullanılabilir değildir.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Yalnızca sağlayıcı tarafından açıkça reddedilen telefon aramaları yeniden denenebilir.</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>Sevk bekleniyor</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Telefon</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Lütfen önce hedef kanalı etkinleştirin.</value>

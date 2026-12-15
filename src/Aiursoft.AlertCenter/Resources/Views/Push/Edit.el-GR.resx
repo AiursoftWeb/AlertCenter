@@ -18,8 +18,14 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
+      <data name="(configure" xml:space="preserve">
+    <value>(ρυθμίστε</value>
+  </data>
+  <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
     <value>, και οι παγκόσμιες κανόνες βαρύτητας SMS μπορούν να ρυθμιστούν στο</value>
+  </data>
+  <data name=", and global phone call severity rules can be configured in" xml:space="preserve">
+    <value>, και οι παγκόσμιες κανόνες βαρύτητας τηλεφωνικών κλήσεων μπορούν να ρυθμιστούν στο</value>
   </data>
   <data name=", can be used on the receiving end with" xml:space="preserve">
     <value>, μπορεί να χρησιμοποιηθεί στην πλευρά του παραλήπτη με</value>
@@ -29,6 +35,12 @@
   </data>
   <data name=": Messages are sent to the bound phone numbers of the selected users and user group members via global Tencent Cloud SMS configuration (provide" xml:space="preserve">
     <value>: Τα μηνύματα αποστέλλονται στους συνδεδεμένους αριθμούς τηλεφώνου των επιλεγμένων χρηστών και των μελών ομάδων χρηστών μέσω της παγκόσμιας ρύθμισης SMS της Tencent Cloud (παρέχετε</value>
+  </data>
+  <data name=": Phone calls are dispatched to the bound phone numbers of the selected users and user group members via a custom dialer service connected over the standardized WebSocket endpoint" xml:space="preserve">
+    <value>: Οι κλήσεις αποστέλλονται στους συνδεδεμένους αριθμούς τηλεφώνου των επιλεγμένων χρηστών και των μελών ομάδων χρηστών μέσω μιας προσαρμοσμένης υπηρεσίας διακίνησης κλήσεων που συνδέεται μέσω του τυποποιημένου τελικού σημείου WebSocket</value>
+  </data>
+  <data name=": Phone calls are placed to the bound phone numbers of the selected users and user group members via global Tencent Cloud VMS configuration (provide" xml:space="preserve">
+    <value>: Οι κλήσεις πραγματοποιούνται προς τους δεσμευμένους αριθμούς τηλεφώνου των επιλεγμένων χρηστών και μελών ομάδων χρηστών μέσω της παγκόσμιας ρύθμισης VMS του Tencent Cloud (παρέχονται</value>
   </data>
   <data name=": Supports binding multiple users and user groups (roles) simultaneously. The system automatically deduplicates, ensuring each member receives only one unread notification." xml:space="preserve">
     <value>: Υποστηρίζει την ταυτόχρονη σύνδεση πολλών χρηστών και ομάδων χρηστών (ρόλων). Το σύστημα αφαιρεί αυτόματα τις διπλοεγγραφές, διασφαλίζοντας ότι κάθε μέλος λαμβάνει μόνο μία μη αναγνωσμένη ειδοποίηση.</value>
@@ -57,6 +69,9 @@
   <data name="Advanced Custom Request (Custom headers and templates)" xml:space="preserve">
     <value>Προσαρμοσμένο αίτημα για προχωρημένους (Προσαρμοσμένες κεφαλίδες και πρότυπα)</value>
   </data>
+  <data name="Any custom dialer service implementing this protocol can connect to AlertCenter as a voice call provider." xml:space="preserve">
+    <value>Οποιοδήποτε προσαρμοσμένο service τηλεφωνικής κλήσης που υλοποιεί αυτό το πρωτόκολλο μπορεί να συνδεθεί στο AlertCenter ως πάροχος φωνητικών κλήσεων.</value>
+  </data>
   <data name="Application Binding Authorization" xml:space="preserve">
     <value>Εξουσιοδότηση σύνδεσης εφαρμογής</value>
   </data>
@@ -65,6 +80,12 @@
   </data>
   <data name="Aside from push channel administrators, no users can currently bind this channel." xml:space="preserve">
     <value>Εκτός από τους διαχειριστές του καναλιού ειδοποιήσεων push, κανένας χρήστης δεν μπορεί προς το παρόν να συνδέσει αυτό το κανάλι.</value>
+  </data>
+  <data name="Audio Clips" xml:space="preserve">
+    <value>Αudio Clips</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Πιστοποίηση</value>
   </data>
   <data name="Authorization Type" xml:space="preserve">
     <value>Τύπος εξουσιοδότησης</value>
@@ -84,6 +105,9 @@
   <data name="Cannot overwrite." xml:space="preserve">
     <value>Δεν είναι δυνατή η αντικατάσταση.</value>
   </data>
+  <data name="Capabilities" xml:space="preserve">
+    <value>Δυνατότητες</value>
+  </data>
   <data name="Channel name" xml:space="preserve">
     <value>Όνομα καναλιού</value>
   </data>
@@ -93,8 +117,17 @@
   <data name="Click to insert placeholder:" xml:space="preserve">
     <value>Κάντε κλικ για εισαγωγή placeholder:</value>
   </data>
+  <data name="Client ID" xml:space="preserve">
+    <value>Αναγνωριστικό πελάτη</value>
+  </data>
   <data name="Configuration details" xml:space="preserve">
     <value>Λεπτομέρειες διαμόρφωσης</value>
+  </data>
+  <data name="Connected custom dialer service clients" xml:space="preserve">
+    <value>Συνδεδεμένοι πελάτες προσαρμοσμένης υπηρεσίας κλήσης</value>
+  </data>
+  <data name="Custom dialer service" xml:space="preserve">
+    <value>Υπηρεσία προσαρμοσμένου διακομιστή κλήσεων</value>
   </data>
   <data name="Default request format description" xml:space="preserve">
     <value>Περιγραφή προεπιλεγμένης μορφής αιτήματος</value>
@@ -110,6 +143,9 @@
   </data>
   <data name="Enable this push channel now" xml:space="preserve">
     <value>Ενεργοποίηση αυτού του καναλιού push τώρα</value>
+  </data>
+  <data name="Endpoint" xml:space="preserve">
+    <value>Endpoint</value>
   </data>
   <data name="Environment variables provide authentication credentials." xml:space="preserve">
     <value>Οι μεταβλητές περιβάλλοντος παρέχουν διαπιστευτήρια ελέγχου ταυτότητας.</value>
@@ -135,11 +171,17 @@
   <data name="In-app notification scope" xml:space="preserve">
     <value>Πεδίο εφαρμογής ειδοποιήσεων εντός εφαρμογής</value>
   </data>
+  <data name="Last Heartbeat" xml:space="preserve">
+    <value>Τελευταίο σήμα ζωής</value>
+  </data>
   <data name="Modifying delivery parameters for channel &quot;{0}&quot;." xml:space="preserve">
     <value>Τροποποίηση των παραμέτρων παράδοσης για το κανάλι «{0}».</value>
   </data>
   <data name="No CC recipients added yet." xml:space="preserve">
     <value>Δεν έχουν προστεθεί ακόμη παραλήπτες σε κοινοποίηση.</value>
+  </data>
+  <data name="No custom dialer service client is currently online. Calls will be rejected until a client connects to /ws/voice-dialer." xml:space="preserve">
+    <value>Δεν υπάρχει τρέχουσα σύνδεση με πελάτη προσαρμοσμένης υπηρεσίας διακομιστή κλήσεων. Οι κλήσεις θα απορρίπτονται έως ότου ένας πελάτης συνδεθεί στο /ws/voice-dialer.</value>
   </data>
   <data name="No recipients added yet. Please select role groups or specify users above." xml:space="preserve">
     <value>Δεν έχουν προστεθεί ακόμη παραλήπτες. Επιλέξτε ομάδες ρόλων ή ορίστε χρήστες παραπάνω.</value>
@@ -219,8 +261,14 @@
   <data name="Specify User (User)" xml:space="preserve">
     <value>Καθορισμός χρήστη (χρήστης)</value>
   </data>
+  <data name="Standardized WebSocket Dialer Interface Specification" xml:space="preserve">
+    <value>Προδιαγραφή Τυποποιημένης Διεπαφής Διακόπτη WebSocket</value>
+  </data>
   <data name="Tencent Cloud SMS service" xml:space="preserve">
     <value>Υπηρεσία SMS Tencent Cloud</value>
+  </data>
+  <data name="Tencent Cloud Voice service" xml:space="preserve">
+    <value>Υπηρεσία φωνής Tencent Cloud</value>
   </data>
   <data name="The receiver must support HTTP POST JSON. A 2xx response is considered a successful delivery. The system request timeout is 10 seconds, and cross-origin redirects are not followed." xml:space="preserve">
     <value>Ο παραλήπτης πρέπει να υποστηρίζει HTTP POST με JSON. Μια απόκριση 2xx θεωρείται επιτυχής παράδοση. Το χρονικό όριο αναμονής του συστήματος για το αίτημα είναι 10 δευτερόλεπτα και δεν ακολουθούνται ανακατευθύνσεις μεταξύ διαφορετικών origin.</value>
@@ -239,6 +287,9 @@
   </data>
   <data name="User Group · Members dynamically inherit bound permissions" xml:space="preserve">
     <value>Ομάδα χρηστών · Τα μέλη αποκτούν δυναμικά τα δικαιώματα σύνδεσης</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Έκδοση</value>
   </data>
   <data name="Webhook Receiver URL" xml:space="preserve">
     <value>URL λήψης Webhook</value>

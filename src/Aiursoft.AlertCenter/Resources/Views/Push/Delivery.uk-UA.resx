@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>Вбудована email-пошта чергового · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>Вбудований дзвінок чергових · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>Вбудований SMS для чергових · {0}</value>
   </data>
@@ -153,14 +156,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>Сповіщення придушено</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>Номери, придатні для повторної спроби</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Повторні SMS-повідомлення черговому завжди використовують знімок номера телефону OCE, зроблений на момент додавання повідомлення в чергу, і не перенаправляють на поточний черговий персонал. Повторна відправка недоступна, якщо немає чинного знімка.</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Повторні надсилання електронних листів чергової зміни завжди використовують знімки OCE та CC на момент додавання повідомлення до черги та не перенаправляють їх до поточного персоналу чергової зміни. Повторні надсилання недоступні, якщо не існує дійсного знімка.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Повторна спроба можлива лише для дзвінків, які були явно відхилені провайдером.</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>Очікується доставка</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Телефон</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Спочатку ввімкніть цільовий канал.</value>

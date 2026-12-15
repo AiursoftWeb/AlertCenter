@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Bind phone number" xml:space="preserve">
+      <data name="Alert Phone Number" xml:space="preserve">
+    <value>Hälytyspuhelinnumero</value>
+  </data>
+  <data name="Bind phone number" xml:space="preserve">
     <value>Liitä puhelinnumero</value>
   </data>
   <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS alert notifications when you or your user group are configured as recipients of an SMS push channel." xml:space="preserve">
     <value>Liitä puhelinnumerosi E.164-muodossa (sisältäen maa-koodin, esim. +8613800138000), jotta saat SMS-hälytysilmoitukset, kun sinut tai käyttäjäryhmäsi on asetettu SMS-push-kanavan vastaanottajaksi.</value>
+  </data>
+  <data name="Bind your phone number in E.164 format (including country code, e.g. +8613800138000) to receive SMS and phone call alert notifications when you are on call or configured as a recipient of an SMS or phone call push channel." xml:space="preserve">
+    <value>Liitä puhelinnumerosi E.164-muodossa (mukaan lukien maakoodi, esim. +8613800138000), jotta saat SMS- ja puhelimitoimenpiteiden hälytysilmoitukset, kun olet vuorossa tai sinut on määritetty SMS- tai puhelimitoimenpiteiden push-kanavan vastaanottajaksi.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Peruuta</value>

@@ -18,8 +18,14 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
+      <data name="(configure" xml:space="preserve">
+    <value>(configureer</value>
+  </data>
+  <data name=", and global SMS severity rules can be configured in" xml:space="preserve">
     <value>, en globale SMS-zwaarte-regels kunnen worden geconfigureerd in</value>
+  </data>
+  <data name=", and global phone call severity rules can be configured in" xml:space="preserve">
+    <value>, en de globale ernstregels voor telefoongesprekken kunnen worden geconfigureerd in</value>
   </data>
   <data name=", can be used on the receiving end with" xml:space="preserve">
     <value>, kan aan de ontvangkant worden gebruikt met</value>
@@ -29,6 +35,12 @@
   </data>
   <data name=": Messages are sent to the bound phone numbers of the selected users and user group members via global Tencent Cloud SMS configuration (provide" xml:space="preserve">
     <value>: Berichten worden verzonden naar de gekoppelde telefoonnummers van de geselecteerde gebruikers en leden van gebruikersgroepen via de globale Tencent Cloud SMS-configuratie (verstrek</value>
+  </data>
+  <data name=": Phone calls are dispatched to the bound phone numbers of the selected users and user group members via a custom dialer service connected over the standardized WebSocket endpoint" xml:space="preserve">
+    <value>: Telefoongesprekken worden verstuurd naar de gekoppelde telefoonnummers van de geselecteerde gebruikers en leden van gebruikersgroepen via een aangepaste dialerservice die is verbonden via de gestandaardiseerde WebSocket-eindpunt</value>
+  </data>
+  <data name=": Phone calls are placed to the bound phone numbers of the selected users and user group members via global Tencent Cloud VMS configuration (provide" xml:space="preserve">
+    <value>: Telefoongesprekken worden geplaatst naar de gekoppelde telefoonnummers van de geselecteerde gebruikers en leden van gebruikersgroepen via de globale Tencent Cloud VMS-configuratie (verstrek</value>
   </data>
   <data name=": Supports binding multiple users and user groups (roles) simultaneously. The system automatically deduplicates, ensuring each member receives only one unread notification." xml:space="preserve">
     <value>: Ondersteunt het gelijktijdig linken van meerdere gebruikers en gebruikersgroepen (rollen). Het systeem dedupliceert automatisch, zodat elk lid slechts één ongelezen melding ontvangt.</value>
@@ -57,6 +69,9 @@
   <data name="Advanced Custom Request (Custom headers and templates)" xml:space="preserve">
     <value>Geavanceerd aangepast verzoek (aangepaste headers en sjablonen)</value>
   </data>
+  <data name="Any custom dialer service implementing this protocol can connect to AlertCenter as a voice call provider." xml:space="preserve">
+    <value>Elke aangepaste dialerservice die dit protocol implementeert, kan zich verbinden met AlertCenter als provider voor spraakoproepen.</value>
+  </data>
   <data name="Application Binding Authorization" xml:space="preserve">
     <value>Autorisatie voor applicatiekoppeling</value>
   </data>
@@ -65,6 +80,12 @@
   </data>
   <data name="Aside from push channel administrators, no users can currently bind this channel." xml:space="preserve">
     <value>Behalve beheerders van het pushkanaal kunnen momenteel geen gebruikers dit kanaal koppelen.</value>
+  </data>
+  <data name="Audio Clips" xml:space="preserve">
+    <value>Audiofragmenten</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Authenticatie</value>
   </data>
   <data name="Authorization Type" xml:space="preserve">
     <value>Autorisatietype</value>
@@ -84,6 +105,9 @@
   <data name="Cannot overwrite." xml:space="preserve">
     <value>Kan niet worden overschreven.</value>
   </data>
+  <data name="Capabilities" xml:space="preserve">
+    <value>Mogelijkheden</value>
+  </data>
   <data name="Channel name" xml:space="preserve">
     <value>Kanaalnaam</value>
   </data>
@@ -93,8 +117,17 @@
   <data name="Click to insert placeholder:" xml:space="preserve">
     <value>Klik om een plaatsaanduiding in te voegen:</value>
   </data>
+  <data name="Client ID" xml:space="preserve">
+    <value>Client-ID</value>
+  </data>
   <data name="Configuration details" xml:space="preserve">
     <value>Configuratiedetails</value>
+  </data>
+  <data name="Connected custom dialer service clients" xml:space="preserve">
+    <value>Verbonden clients van de aangepaste dialerservice</value>
+  </data>
+  <data name="Custom dialer service" xml:space="preserve">
+    <value>Aangepaste dialerservice</value>
   </data>
   <data name="Default request format description" xml:space="preserve">
     <value>Beschrijving van de standaardaanvraagindeling</value>
@@ -110,6 +143,9 @@
   </data>
   <data name="Enable this push channel now" xml:space="preserve">
     <value>Dit pushkanaal nu inschakelen</value>
+  </data>
+  <data name="Endpoint" xml:space="preserve">
+    <value>Endpoint</value>
   </data>
   <data name="Environment variables provide authentication credentials." xml:space="preserve">
     <value>Omgevingsvariabelen bevatten de verificatiegegevens.</value>
@@ -135,11 +171,17 @@
   <data name="In-app notification scope" xml:space="preserve">
     <value>Bereik van in-appmeldingen</value>
   </data>
+  <data name="Last Heartbeat" xml:space="preserve">
+    <value>Laatste heartbeat</value>
+  </data>
   <data name="Modifying delivery parameters for channel &quot;{0}&quot;." xml:space="preserve">
     <value>Leveringsparameters voor kanaal &quot;{0}&quot; worden gewijzigd.</value>
   </data>
   <data name="No CC recipients added yet." xml:space="preserve">
     <value>Nog geen CC-ontvangers toegevoegd.</value>
+  </data>
+  <data name="No custom dialer service client is currently online. Calls will be rejected until a client connects to /ws/voice-dialer." xml:space="preserve">
+    <value>Er is op dit moment geen aangepaste dialer service client online. Oproepen worden geweigerd totdat een client verbinding maakt met /ws/voice-dialer.</value>
   </data>
   <data name="No recipients added yet. Please select role groups or specify users above." xml:space="preserve">
     <value>Nog geen ontvangers toegevoegd. Selecteer bovenstaande rolgroepen of geef gebruikers op.</value>
@@ -219,8 +261,14 @@
   <data name="Specify User (User)" xml:space="preserve">
     <value>Gebruiker opgeven (gebruiker)</value>
   </data>
+  <data name="Standardized WebSocket Dialer Interface Specification" xml:space="preserve">
+    <value>Gespecificeerde WebSocket Dialer Interface Specificatie</value>
+  </data>
   <data name="Tencent Cloud SMS service" xml:space="preserve">
     <value>Tencent Cloud SMS-service</value>
+  </data>
+  <data name="Tencent Cloud Voice service" xml:space="preserve">
+    <value>Tencent Cloud Voice service</value>
   </data>
   <data name="The receiver must support HTTP POST JSON. A 2xx response is considered a successful delivery. The system request timeout is 10 seconds, and cross-origin redirects are not followed." xml:space="preserve">
     <value>De ontvanger moet HTTP POST JSON ondersteunen. Een 2xx-respons wordt beschouwd als een succesvolle levering. De systeemverzoekstime-out is 10 seconden, en cross-origin redirects worden niet gevolgd.</value>
@@ -239,6 +287,9 @@
   </data>
   <data name="User Group · Members dynamically inherit bound permissions" xml:space="preserve">
     <value>Gebruikersgroep · Leden erfen dynamisch gekoppelde machtigingen</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Versie</value>
   </data>
   <data name="Webhook Receiver URL" xml:space="preserve">
     <value>URL van de webhookontvanger</value>

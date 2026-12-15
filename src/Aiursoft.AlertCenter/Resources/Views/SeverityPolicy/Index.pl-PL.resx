@@ -27,6 +27,9 @@
   <data name="Choose which incident lifecycle events trigger SMS notifications. SMS is sent only when both the incident severity level (SMS column above) and the event type below are enabled." xml:space="preserve">
     <value>Wybierz, które zdarzenia cyklu życia incydentu wywołują powiadomienia SMS. SMS jest wysyłany tylko wtedy, gdy zarówno poziom poważności incydentu (kolumna SMS powyżej), jak i typ zdarzenia poniżej są włączone.</value>
   </data>
+  <data name="Choose which incident lifecycle events trigger phone call alerts. Calls are placed only when both the incident severity level (Phone Call column above) and the event type below are enabled. Mitigated and resolved events never place phone calls." xml:space="preserve">
+    <value>Wybierz zdarzenia cyklu życia incydentu, które wywołują alerty telefoniczne. Dzwonki są wykonywane tylko wtedy, gdy zarówno poziom poważności incydentu (kolumna „Dzwonek” powyżej), jak i typ zdarzenia poniżej są włączone. Zdarzenia „Wymitigowany” i „Rozwiązany” nigdy nie powodują dzwonków.</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>E-mail</value>
   </data>
@@ -53,6 +56,18 @@
   </data>
   <data name="New incident" xml:space="preserve">
     <value>Nowy incydent</value>
+  </data>
+  <data name="Phone Call" xml:space="preserve">
+    <value>Rozmowa telefoniczna</value>
+  </data>
+  <data name="Phone Call for {0}" xml:space="preserve">
+    <value>Rozmowa telefoniczna dla {0}</value>
+  </data>
+  <data name="Phone call notification events" xml:space="preserve">
+    <value>Zdarzenia powiadomień telefonicznych</value>
+  </data>
+  <data name="Phone call policy can be saved, but no phone call delivery channel is installed. Selecting Phone Call does not place voice calls." xml:space="preserve">
+    <value>Politykę połączeń telefonicznych można zapisać, ale nie zainstalowano żadnego kanału dostarczania połączeń telefonicznych. Wybór opcji „Połączenie telefoniczne” nie wykonuje połączeń głosowych.</value>
   </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
@@ -92,6 +107,9 @@
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, and on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches." xml:space="preserve">
     <value>To jest globalny limit powiadomień. Aplikacja musi również mieć włączony kanał i subskrybować odpowiednią wagę zdarzenia. E-mail dyżurujący używa kolumny E-mail, a SMS dyżurujący (gdy jest włączony w zespole dyżurującym) używa kolumny SMS wraz z przełącznikami zdarzeń powiadomień SMS.</value>
+  </data>
+  <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column, on-call SMS (when enabled on the on-call team) uses the SMS column together with the SMS notification event switches, and on-call phone calls (when enabled on the on-call team) use the Phone Call column together with the phone call notification event switches." xml:space="preserve">
+    <value>To jest globalny limit powiadomień. Aplikacja musi również mieć włączony kanał i subskrybować poziom poważności. E-mail dyżurny używa kolumny E-mail, SMS dyżurny (gdy jest włączony w zespole dyżurnym) używa kolumny SMS wraz z przełącznikami zdarzeń powiadomień SMS, a połączenia głosowe dyżurne (gdy są włączone w zespole dyżurnym) używają kolumny Połączenie głosowe wraz z przełącznikami zdarzeń powiadomień połączeń głosowych.</value>
   </data>
   <data name="This is the global notification ceiling. An application must also have an enabled channel and subscribe to the severity. On-call email uses the Email column." xml:space="preserve">
     <value>To globalny limit powiadomień. Aplikacja musi mieć również włączony kanał i subskrybować dany poziom ważności. Wiadomości e-mail dla dyżurujących korzystają z kolumny „E-mail”.</value>

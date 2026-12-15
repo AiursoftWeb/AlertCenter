@@ -30,6 +30,9 @@
   <data name="Built-in On-call Email · {0}" xml:space="preserve">
     <value>Email Piket Bawaan · {0}</value>
   </data>
+  <data name="Built-in On-call Phone Call · {0}" xml:space="preserve">
+    <value>Panggilan Telepon On-call Bawaan · {0}</value>
+  </data>
   <data name="Built-in On-call SMS · {0}" xml:space="preserve">
     <value>SMS On-call Bawaan · {0}</value>
   </data>
@@ -153,14 +156,23 @@
   <data name="Notification suppressed" xml:space="preserve">
     <value>Notifikasi dibisukan</value>
   </data>
+  <data name="Numbers eligible for retry" xml:space="preserve">
+    <value>Nomor yang memenuhi syarat untuk diulang</value>
+  </data>
   <data name="On-call SMS retries always use the OCE phone number snapshot from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Pengulangan SMS on-call selalu menggunakan snapshot nomor telepon OCE dari saat pesan masuk ke antrean dan tidak mengalihkan ke personel on-call saat ini. Pengulangan tidak tersedia jika tidak ada snapshot yang valid.</value>
   </data>
   <data name="On-call email retries always use the OCE and CC snapshots from when the message was enqueued and do not redirect to the current on-call personnel. Retries are not available if no valid snapshot exists." xml:space="preserve">
     <value>Pengiriman ulang email piket selalu menggunakan snapshot OCE dan CC dari saat pesan dimasukkan ke antrean, dan tidak dialihkan ke petugas piket saat ini. Pengiriman ulang tidak tersedia jika tidak ada snapshot valid.</value>
   </data>
+  <data name="Only phone calls explicitly rejected by the provider can be retried." xml:space="preserve">
+    <value>Hanya panggilan telepon yang secara eksplisit ditolak oleh penyedia yang dapat dicoba lagi.</value>
+  </data>
   <data name="Pending dispatch" xml:space="preserve">
     <value>Menunggu pengiriman</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Telepon</value>
   </data>
   <data name="Please enable the target channel first." xml:space="preserve">
     <value>Harap aktifkan saluran target terlebih dahulu.</value>

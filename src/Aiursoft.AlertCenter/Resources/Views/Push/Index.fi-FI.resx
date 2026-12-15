@@ -87,6 +87,9 @@
   <data name="Manage notification delivery channels to deliver incidents to responsible parties and external systems accurately based on severity levels." xml:space="preserve">
     <value>Hallinnoi ilmoitusten toimituskanavia, jotta häiriöt välitetään vakavuustason mukaisesti täsmällisesti vastuuhenkilöille ja ulkoisiin järjestelmiin.</value>
   </data>
+  <data name="No custom dialer service online" xml:space="preserve">
+    <value>Ei mukautettua soittopalvelua verkossa</value>
+  </data>
   <data name="No push channels configured yet" xml:space="preserve">
     <value>Push-kanavia ei ole vielä määritetty</value>
   </data>
@@ -129,8 +132,14 @@
   <data name="View all delivery records" xml:space="preserve">
     <value>Näytä kaikki toimitusmerkinnät</value>
   </data>
+  <data name="Waiting for a custom dialer service to connect to /ws/voice-dialer." xml:space="preserve">
+    <value>Odottaa, että mukautettu dialer-palvelu yhdistyy osoitteeseen /ws/voice-dialer.</value>
+  </data>
   <data name="channels" xml:space="preserve">
     <value>kanavat</value>
+  </data>
+  <data name="{0} dialer service client(s) online" xml:space="preserve">
+    <value>{0} lankapalvelun asiakas(t) verkossa</value>
   </data>
 
 </root>
