@@ -301,7 +301,9 @@ public class OnCallController(TemplateDbContext db, IOnCallScheduleGenerator gen
             var result = await schedules.ResetAsync(id, regenerate, includeManual, preview, version, planId, cancellationToken, previewStartUtc);
             if (result == null) return NotFound(new { errors = new[] { localizer["On-call team does not exist."].Value } });
             if (!preview)
-                TempData["OnCallGroupSuccess"] = localizer[regenerate ? "Schedule regenerated." : "Future shifts cleared."].Value;
+                TempData["OnCallGroupSuccess"] = (regenerate
+                    ? localizer["Schedule regenerated."]
+                    : localizer["Future shifts cleared."]).Value;
             return Ok(new { deletedCount = result.DeletedCount, generatedCount = result.GeneratedCount,
                 startUtc = result.StartUtc, endUtc = result.EndUtc, autoExtend = result.AutoExtend,
                 version = result.Version, planId = result.PlanId });
