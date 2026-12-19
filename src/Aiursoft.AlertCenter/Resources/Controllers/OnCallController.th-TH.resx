@@ -42,6 +42,9 @@
   <data name="Fixed three shifts per day, 8 hours each." xml:space="preserve">
     <value>กำหนดให้มี 3 กะต่อวัน กะละ 8 ชั่วโมง</value>
   </data>
+  <data name="Future shifts cleared." xml:space="preserve">
+    <value>ล้างกะในอนาคตแล้ว</value>
+  </data>
   <data name="Invalid team local time." xml:space="preserve">
     <value>เวลาท้องถิ่นของทีมไม่ถูกต้อง</value>
   </data>
@@ -83,6 +86,9 @@
   </data>
   <data name="Please select an existing scheduling template." xml:space="preserve">
     <value>โปรดเลือกเทมเพลตการจัดเวรที่มีอยู่</value>
+  </data>
+  <data name="Schedule regenerated." xml:space="preserve">
+    <value>ตารางเวลาดำเนินการใหม่แล้ว</value>
   </data>
   <data name="Scheduling template created successfully." xml:space="preserve">
     <value>สร้างเทมเพลตการจัดเวรสำเร็จ</value>
