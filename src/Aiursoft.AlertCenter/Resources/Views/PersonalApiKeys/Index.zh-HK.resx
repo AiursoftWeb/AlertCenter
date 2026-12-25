@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key's scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
     <value>個人 API 金鑰的權限不會超過您帳戶所擁有的權限。請使用 Authorization: Bearer 傳送。您可以調整任何金鑰的範圍或有效期（最長 100 年），而毋須更改金鑰。</value>
   </data>
   <data name="API key revoked." xml:space="preserve">
@@ -37,7 +36,7 @@
     <value>啟用</value>
   </data>
   <data name="Active Keys" xml:space="preserve">
-    <value>啟用金鑰</value>
+    <value>有效金鑰</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>全部</value>
@@ -61,7 +60,7 @@
     <value>建立新金鑰</value>
   </data>
   <data name="Create Your First Key" xml:space="preserve">
-    <value>建立你嘅第一把金鑰</value>
+    <value>建立您的第一把金鑰</value>
   </data>
   <data name="Create a personal API key to access incidents via the AlertCenter CLI or HTTP API using your current permissions." xml:space="preserve">
     <value>建立個人 API 金鑰，以使用現有權限透過 AlertCenter CLI 或 HTTP API 存取事件。</value>
@@ -100,7 +99,7 @@
     <value>最後使用</value>
   </data>
   <data name="Manage personal credentials for the AlertCenter CLI and HTTP API using your account permissions." xml:space="preserve">
-    <value>使用您嘅帳戶權限，管理 AlertCenter CLI 同 HTTP API 嘅個人憑證。</value>
+    <value>使用您的帳戶權限，管理 AlertCenter CLI 及 HTTP API 的個人憑證。</value>
   </data>
   <data name="Most Calls" xml:space="preserve">
     <value>最多呼叫</value>

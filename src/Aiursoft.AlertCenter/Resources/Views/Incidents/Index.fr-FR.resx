@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -25,7 +24,7 @@
     <value>Reconnu le</value>
   </data>
   <data name="Acknowledged time (newest first)" xml:space="preserve">
-    <value>Heure d&apos;acquittement (plus récent d&apos;abord)</value>
+    <value>Heure d'acquittement (plus récent d'abord)</value>
   </data>
   <data name="Acknowledgement" xml:space="preserve">
     <value>Prise en compte</value>
@@ -34,7 +33,7 @@
     <value>Ajustez les conditions de filtre ou réinitialisez pour afficher tous les enregistrements.</value>
   </data>
   <data name="All acknowledgements" xml:space="preserve">
-    <value>Toutes les accusés de réception</value>
+    <value>Tous les accusés de réception</value>
   </data>
   <data name="All applications" xml:space="preserve">
     <value>Toutes les applications</value>
@@ -79,10 +78,10 @@
     <value>Liste des incidents</value>
   </data>
   <data name="Incident pages" xml:space="preserve">
-    <value>Pages d&apos;incidents</value>
+    <value>Pages d'incidents</value>
   </data>
   <data name="Incident severity" xml:space="preserve">
-    <value>Gravité de l&apos;incident</value>
+    <value>Gravité de l'incident</value>
   </data>
   <data name="Incident status" xml:space="preserve">
     <value>Statut de l’incident</value>
@@ -106,7 +105,7 @@
     <value>Page suivante</value>
   </data>
   <data name="No incident records yet" xml:space="preserve">
-    <value>Aucun enregistrement d&apos;incident pour le moment</value>
+    <value>Aucun enregistrement d'incident pour le moment</value>
   </data>
   <data name="No matching incidents" xml:space="preserve">
     <value>Aucun incident correspondant</value>
@@ -133,7 +132,7 @@
     <value>Survenu le</value>
   </data>
   <data name="Occurred time (newest first)" xml:space="preserve">
-    <value>Heure d&apos;occurrence (plus récent en premier)</value>
+    <value>Heure d'occurrence (plus récent en premier)</value>
   </data>
   <data name="Original on-call OCE" xml:space="preserve">
     <value>OCE d’astreinte initial</value>
@@ -163,7 +162,7 @@
     <value>Reçu jusqu’au (UTC, inclus)</value>
   </data>
   <data name="Received time (newest first)" xml:space="preserve">
-    <value>Heure de réception (plus récent d&apos;abord)</value>
+    <value>Heure de réception (plus récent d'abord)</value>
   </data>
   <data name="Reset Filters" xml:space="preserve">
     <value>Réinitialiser les filtres</value>
@@ -178,13 +177,13 @@
     <value>Résolu le</value>
   </data>
   <data name="Resolved time (newest first)" xml:space="preserve">
-    <value>Heure de résolution (plus récent d&apos;abord)</value>
+    <value>Heure de résolution (plus récent d'abord)</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Rechercher</value>
   </data>
   <data name="Search incident titles, content, or applications..." xml:space="preserve">
-    <value>Rechercher des titres d&apos;incidents, du contenu ou des applications...</value>
+    <value>Rechercher des titres d'incidents, du contenu ou des applications...</value>
   </data>
   <data name="Severity (highest first)" xml:space="preserve">
     <value>Gravité (la plus élevée en premier)</value>
@@ -205,7 +204,7 @@
     <value>Ces incidents vous appartiennent car vous avez été la dernière personne à les reconnaître. Seules les applications auxquelles vous avez accès sont incluses.</value>
   </data>
   <data name="Unmitigated" xml:space="preserve">
-    <value>Non pris en charge</value>
+    <value>Non atténué</value>
   </data>
   <data name="Unresolved first (newest first)" xml:space="preserve">
     <value>Non résolus en premier (plus récents en premier)</value>

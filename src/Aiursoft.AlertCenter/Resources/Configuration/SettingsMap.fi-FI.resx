@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>Linkki brändin kotisivulle.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -63,8 +62,8 @@
   <data name="ICP Number" xml:space="preserve">
     <value>ICP-numero</value>
   </data>
-  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>Pääkytkin semanttiseen (vektoripohjaiseen) tapausetsintään. Kun on käytössä ja kaikki riippuvuudet on määritetty, haku tulokset näyttävät vihreän \&quot;Haku perustuu tekoälyyn (vektoritietokanta)\&quot; -merkin ja käyttävät kosiinimääritelmän sijoittelua upotusmallin kautta. Kun on poissa käytöstä tai riippuvuuksia puuttuu, haku siirtyy hiljaisesti avainsanahaun ilman merkkiä. Vaatii upotus Ollama-instanssin ja upotusmallin.</value>
+  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
+    <value>Pääkytkin semanttiseen (vektoripohjaiseen) tapausetsintään. Kun on käytössä ja kaikki riippuvuudet on määritetty, haku tulokset näyttävät vihreän \"Haku perustuu tekoälyyn (vektoritietokanta)\" -merkin ja käyttävät kosiinimääritelmän sijoittelua upotusmallin kautta. Kun on poissa käytöstä tai riippuvuuksia puuttuu, haku siirtyy hiljaisesti avainsanahaun ilman merkkiä. Vaatii upotus Ollama-instanssin ja upotusmallin.</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
     <value>Tämä on enimmäismäärä tallennetuista kyselyupotuksista tietokannassa. Kun raja ylittyy, vähiten käytetyt merkinnät poistetaan (LRU). Oletusarvo on 2000. Säädä arvoa tietokantasi kapasiteetin ja odotettujen kyselyjen monipuolisuuden mukaan.</value>

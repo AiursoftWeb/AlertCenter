@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -150,7 +149,7 @@
   <data name="On-call group (optional)" xml:space="preserve">
     <value>กลุ่มเวร (ไม่บังคับ)</value>
   </data>
-  <data name="On-call group is optional; if bound, the on-duty engineer is automatically notified by email, and the on-call group configuration address is CC&apos;d. Custom push channels can still be configured independently." xml:space="preserve">
+  <data name="On-call group is optional; if bound, the on-duty engineer is automatically notified by email, and the on-call group configuration address is CC'd. Custom push channels can still be configured independently." xml:space="preserve">
     <value>กลุ่ม On-call เป็นตัวเลือก หากผูกไว้ วิศวกรที่เข้าเวรจะถูกแจ้งเตือนทางอีเมลโดยอัตโนมัติ และที่อยู่อีเมลที่กำหนดไว้ในกลุ่ม On-call จะถูกใส่ในช่อง CC ช่องทางการแจ้งเตือนแบบกำหนดเองยังคงสามารถตั้งค่าแยกกันได้</value>
   </data>
   <data name="On-call settings" xml:space="preserve">
@@ -178,7 +177,7 @@
     <value>ชื่อต้องตรงกันพอดี (แยกตัวพิมพ์เล็กและใหญ่)</value>
   </data>
   <data name="This action is irreversible! All historical incidents, associated delivery records, and in-site notifications for this application will be deleted, and all API keys will be immediately invalidated." xml:space="preserve">
-    <value>การดำเนินการนี้ไม่สามารถย้อนกลับได้! เหตุการณ์ทางประวัติศาสตร์ทั้งหมด บันทึกการจัดส่งที่เกี่ยวข้อง และการแจ้งเตือนภายในเว็บไซต์สำหรับแอปพลิเคชันนี้将被ลบ และคีย์ API ทั้งหมดจะถูกทำให้เป็นโมฆะทันที</value>
+    <value>การดำเนินการนี้ไม่สามารถย้อนกลับได้! เหตุการณ์ทางประวัติศาสตร์ทั้งหมด บันทึกการจัดส่งที่เกี่ยวข้อง และการแจ้งเตือนภายในเว็บไซต์สำหรับแอปพลิเคชันนี้จะถูกลบ และคีย์ API ทั้งหมดจะถูกทำให้เป็นโมฆะทันที</value>
   </data>
   <data name="Unbound" xml:space="preserve">
     <value>ไม่ได้ผูกไว้</value>

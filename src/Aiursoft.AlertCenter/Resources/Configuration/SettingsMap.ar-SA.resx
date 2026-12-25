@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>الرابط إلى صفحة العلامة الرئيسية.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -63,8 +62,8 @@
   <data name="ICP Number" xml:space="preserve">
     <value>رقم ICP</value>
   </data>
-  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>المفتاح الرئيسي للبحث الدلالي (المبني على المتجهات) في الحوادث. عند التفعيل وإعداد جميع الاعتماديات، تُظهر نتائج البحث شارة خضراء تحمل نص &quot;بحث بناءً على الذكاء الاصطناعي (قاعدة بيانات متجهات)&quot; وتستخدم الترتيب حسب تشابه جيب التمام (Cosine Similarity) عبر نموذج التضمين. عند التعطيل، أو عند غياب الاعتماديات، يعود البحث بصمت إلى المطابقة بالكلمات المفتاحية دون عرض الشارة. يتطلب هذا الإعداد وجود &quot;نموذج التضمين&quot; و&quot;نسخة Ollama للتضمين&quot;.</value>
+  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
+    <value>المفتاح الرئيسي للبحث الدلالي (المبني على المتجهات) في الحوادث. عند التفعيل وإعداد جميع الاعتماديات، تُظهر نتائج البحث شارة خضراء تحمل نص "بحث بناءً على الذكاء الاصطناعي (قاعدة بيانات متجهات)" وتستخدم الترتيب حسب تشابه جيب التمام (Cosine Similarity) عبر نموذج التضمين. عند التعطيل، أو عند غياب الاعتماديات، يعود البحث بصمت إلى المطابقة بالكلمات المفتاحية دون عرض الشارة. يتطلب هذا الإعداد وجود "نموذج التضمين" و"نسخة Ollama للتضمين".</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
     <value>الحد الأقصى لعدد تضمينات الاستعلامات المخزنة مؤقتًا في قاعدة البيانات. عند تجاوز هذا الحد، يتم استبعاد الأقل وصولًا مؤخرًا (LRU). القيمة الافتراضية 2000. اضبطها بناءً على سعة قاعدة البيانات وتنوع الاستعلامات المتوقع.</value>
@@ -91,7 +90,7 @@
     <value>اسم نموذج التضمين، مثل bge-m3:latest. يجب أن يكون متاحًا في مثيل Ollama الخاص بالتضمين. يُستخدم فقط للبحث المتجهي.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>الشعار الخاص بالمشروع يتم عرضه في شريط التنقل والقدم. يدعم jpg، png، svg.</value>
+    <value>شعار المشروع المعروض في شريط التنقل والتذييل. يدعم jpg وpng وsvg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>اسم المشروع المُعرض في الواجهة الأمامية.</value>

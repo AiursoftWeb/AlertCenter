@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,8 +17,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
-    <value>Le lien vers la page d&apos;accueil de la marque.</value>
+      <data name=" The link to the brand's home page." xml:space="preserve">
+    <value>Le lien vers la page d'accueil de la marque.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
     <value>Un choix factice à des fins de test.</value>
@@ -28,13 +27,13 @@
     <value>Un nombre fictif à des fins de test.</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Autoriser l&apos;utilisateur à modifier son surnom</value>
+    <value>Autoriser l'utilisateur à modifier son surnom</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Autoriser les utilisateurs à modifier leur surnom sur la page de gestion du profil.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>URL de la page d&apos;accueil de la marque</value>
+    <value>URL de la page d'accueil de la marque</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Nom de marque</value>
@@ -46,28 +45,28 @@
     <value>Numéro fictif</value>
   </data>
   <data name="Embedding API Token" xml:space="preserve">
-    <value>Jeton API d&apos;intégration</value>
+    <value>Jeton API d'intégration</value>
   </data>
   <data name="Embedding Model" xml:space="preserve">
-    <value>Modèle d&apos;intégration</value>
+    <value>Modèle d'intégration</value>
   </data>
   <data name="Embedding Ollama Instance" xml:space="preserve">
-    <value>Instance Ollama d&apos;intégration</value>
+    <value>Instance Ollama d'intégration</value>
   </data>
   <data name="Embedding Query Cache Limit" xml:space="preserve">
-    <value>Limite du cache de requêtes d&apos;intégration</value>
+    <value>Limite du cache de requêtes d'intégration</value>
   </data>
   <data name="Enable Embedding-Based Search" xml:space="preserve">
-    <value>Activer la recherche basée sur l&apos;intégration</value>
+    <value>Activer la recherche basée sur l'intégration</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Numéro ICP</value>
   </data>
-  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>Interrupteur principal pour la recherche sémantique (basée sur les vecteurs) d&apos;incidents. Lorsqu&apos;il est activé et que toutes les dépendances sont configurées, les résultats de recherche affichent un badge vert « Recherche basée sur l&apos;IA (Base de données vectorielle) » et utilisent le classement par similarité cosinus via le modèle d&apos;intégration. Lorsqu&apos;il est désactivé, ou que des dépendances sont manquantes, la recherche bascule silencieusement sur l&apos;appariement de mots-clés sans le badge. Nécessite l&apos;instance Ollama d&apos;intégration et le modèle d&apos;intégration.</value>
+  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
+    <value>Interrupteur principal pour la recherche sémantique (basée sur les vecteurs) d'incidents. Lorsqu'il est activé et que toutes les dépendances sont configurées, les résultats de recherche affichent un badge vert « Recherche basée sur l'IA (Base de données vectorielle) » et utilisent le classement par similarité cosinus via le modèle d'intégration. Lorsqu'il est désactivé, ou que des dépendances sont manquantes, la recherche bascule silencieusement sur l'appariement de mots-clés sans le badge. Nécessite l'instance Ollama d'intégration et le modèle d'intégration.</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
-    <value>Nombre maximal d&apos;incorporations de requêtes mises en cache dans la base de données. Lorsque cette limite est dépassée, les entrées les moins récemment accédées sont évacuées (LRU). Valeur par défaut : 2000. Ajustez selon la capacité de votre base de données et la diversité des requêtes attendue.</value>
+    <value>Nombre maximal d'incorporations de requêtes mises en cache dans la base de données. Lorsque cette limite est dépassée, les entrées les moins récemment accédées sont évacuées (LRU). Valeur par défaut : 2000. Ajustez selon la capacité de votre base de données et la diversité des requêtes attendue.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo du projet</value>
@@ -79,22 +78,22 @@
     <value>Le numéro de licence ICP pour les utilisateurs du continent chinois. Laissez vide pour masquer.</value>
   </data>
   <data name="The Ollama API base URL used specifically for generating incident and query embeddings (vector search). Only the host is used — /api/embed is appended automatically. E.g. https://ollama.example.com" xml:space="preserve">
-    <value>L&apos;URL de base de l&apos;API Ollama utilisée spécifiquement pour générer les embeddings d&apos;incidents et de requêtes (recherche vectorielle). Seul l&apos;hôte est utilisé — /api/embed est ajouté automatiquement. Ex. https://ollama.example.com</value>
+    <value>L'URL de base de l'API Ollama utilisée spécifiquement pour générer les embeddings d'incidents et de requêtes (recherche vectorielle). Seul l'hôte est utilisé — /api/embed est ajouté automatiquement. Ex. https://ollama.example.com</value>
   </data>
   <data name="The bearer token for authenticating with the Embedding Ollama Instance, e.g. 5a0fbdefa19f...." xml:space="preserve">
-    <value>Le jeton porteur pour l&apos;authentification avec l&apos;instance Ollama d&apos;intégration, par ex. 5a0fbdefa19f....</value>
+    <value>Le jeton porteur pour l'authentification avec l'instance Ollama d'intégration, par ex. 5a0fbdefa19f....</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
     <value>Le nom de la marque affiché dans le pied de page.</value>
   </data>
   <data name="The embedding model name, e.g. bge-m3:latest. Must be available at the Embedding Ollama Instance. Only used for vector search." xml:space="preserve">
-    <value>Nom du modèle d&apos;intégration, par ex. bge-m3:latest. Doit être disponible sur l&apos;instance Ollama d&apos;intégration. Utilisé uniquement pour la recherche vectorielle.</value>
+    <value>Nom du modèle d'intégration, par ex. bge-m3:latest. Doit être disponible sur l'instance Ollama d'intégration. Utilisé uniquement pour la recherche vectorielle.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Le logo du projet affiché dans la barre de navigation et le pied de page. Prise en charge des formats jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Le nom du projet affiché dans l&apos;interface utilisateur.</value>
+    <value>Le nom du projet affiché dans l'interface utilisateur.</value>
   </data>
 
 </root>

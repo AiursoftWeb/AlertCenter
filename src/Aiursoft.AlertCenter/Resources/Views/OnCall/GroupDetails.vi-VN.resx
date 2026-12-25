@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -169,7 +168,7 @@
     <value>Người đầu hàng đợi sẽ trực trước. Các ca hiện có không được sắp xếp lại.</value>
   </data>
   <data name="The member list says who can be scheduled. The saved schedule says who is on duty and receives incident emails. CC recipients receive a copy independently of group membership." xml:space="preserve">
-    <value>Danh sách thành viên cho biết ai có thể được xếp lịch. Lịch đã lưu cho biết ai đang trực và nhận email thông báo sự cố. Người nhận CC sẽ nhận được bản sao, независимо với tư cách thành viên nhóm.</value>
+    <value>Danh sách thành viên cho biết ai có thể được xếp lịch. Lịch đã lưu cho biết ai đang trực và nhận email thông báo sự cố. Người nhận CC sẽ nhận được bản sao độc lập với tư cách thành viên nhóm.</value>
   </data>
   <data name="The team name does not match." xml:space="preserve">
     <value>Tên nhóm không khớp.</value>
@@ -177,7 +176,7 @@
   <data name="This team has saved shifts and cannot be deleted to preserve scheduling history." xml:space="preserve">
     <value>Nhóm này đã có các ca trực được lưu nên không thể xóa để bảo toàn lịch sử phân ca.</value>
   </data>
-  <data name="This team is bound to an integrated app. Please reassign or unbind the app&apos;s on-call group before deleting the team." xml:space="preserve">
+  <data name="This team is bound to an integrated app. Please reassign or unbind the app's on-call group before deleting the team." xml:space="preserve">
     <value>Nhóm này được liên kết với một ứng dụng tích hợp. Vui lòng chuyển nhóm trực ca của ứng dụng sang nhóm khác hoặc hủy liên kết trước khi xóa nhóm này.</value>
   </data>
   <data name="Time zone: " xml:space="preserve">

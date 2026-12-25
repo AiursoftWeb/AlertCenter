@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key's scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
     <value>Μια προσωπική κλειδιά API δεν χορηγεί ποτέ περισσότερη πρόσβαση από αυτή που διαθέτει ο λογαριασμός σας. Στείλτε τη χρησιμοποιώντας Authorization: Bearer. Μπορείτε να ρυθμίσετε το πεδίο δράσης ή τη διάρκεια ισχύος οποιασδήποτε κλειδιά (έως 100 χρόνια) χωρίς να αλλάξετε το μυστικό.</value>
   </data>
   <data name="API key revoked." xml:space="preserve">
@@ -79,7 +78,7 @@
     <value>Λήξη</value>
   </data>
   <data name="Expired Keys" xml:space="preserve">
-    <value>Ληγμένες Κλειδιά</value>
+    <value>Ληγμένα Κλειδιά</value>
   </data>
   <data name="Expires" xml:space="preserve">
     <value>Λήξη</value>
@@ -166,13 +165,13 @@
     <value>Χρήση</value>
   </data>
   <data name="Use a personal key with the AlertCenter CLI to access incidents in your applications. The key never grants more access than your account has." xml:space="preserve">
-    <value>Χρησιμοποιήστε έναν προσωπικό κλειδί με το CLI του AlertCenter για να accedείτε σε συμβάντα στις εφαρμογές σας. Το κλειδί δεν παρέχει ποτέ περισσότερη πρόσβαση από ό,τι έχει ο λογαριασμός σας.</value>
+    <value>Χρησιμοποιήστε ένα προσωπικό κλειδί με το CLI του AlertCenter για να αποκτήσετε πρόσβαση σε συμβάντα στις εφαρμογές σας. Το κλειδί δεν παρέχει ποτέ περισσότερη πρόσβαση από αυτήν που έχει ο λογαριασμός σας.</value>
   </data>
   <data name="Valid for (days)" xml:space="preserve">
     <value>Ισχύει για (ημέρες)</value>
   </data>
   <data name="Your Personal API Keys" xml:space="preserve">
-    <value>Οι Προσωπικοί Κλειδιά API σας</value>
+    <value>Τα Προσωπικά σας Κλειδιά API</value>
   </data>
 
 </root>

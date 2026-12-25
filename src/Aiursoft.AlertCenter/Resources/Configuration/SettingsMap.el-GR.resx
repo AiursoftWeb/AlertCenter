@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>Ο σύνδεσμος προς την αρχική σελίδα της εταιρείας.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -28,7 +27,7 @@
     <value>Ένας εικονικός αριθμός για δοκιμές.</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Επιτρέψτε στον Χρήστη να Τροποποιήσει το Παρασκήνιο Όνομα</value>
+    <value>Να επιτρέπεται στον χρήστη η αλλαγή ψευδωνύμου</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Επιτρέψτε στους χρήστες να τροποποιήσουν το ψευδώνυμό τους στη σελίδα διαχείρισης προφίλ.</value>
@@ -52,19 +51,19 @@
     <value>Μοντέλο Ενσωμάτωσης</value>
   </data>
   <data name="Embedding Ollama Instance" xml:space="preserve">
-    <value>Παράδειγμα Ollama για Embeddings</value>
+    <value>Υπηρεσία Ollama για Embeddings</value>
   </data>
   <data name="Embedding Query Cache Limit" xml:space="preserve">
-    <value>Όριο Μνημονεύματος Ερωτήσεων Embedding</value>
+    <value>Όριο προσωρινής μνήμης ερωτημάτων Embedding</value>
   </data>
   <data name="Enable Embedding-Based Search" xml:space="preserve">
-    <value>Ενεργοποίηση Αναζήτησης με Βάση Εμβάσεων</value>
+    <value>Ενεργοποίηση αναζήτησης βάσει ενσωματώσεων (embeddings)</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Αριθμός ΕΙΠ</value>
   </data>
-  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>Κεντρικός διακόπτης για τη σημασιολογική (βασισμένη σε διανύσματα) αναζήτηση περιστατικών. Όταν είναι ενεργοποιημένο και όλα τα εξαρτώμενα στοιχεία είναι διαμορφωμένα, τα αποτελέσματα της αναζήτησης εμφανίζουν ένα πράσινο σήμα &quot;Αναζήτηση βασισμένη σε Τεχνητή Νοημοσύνη (Βάση Δεδομένων Διανυσμάτων)&quot; και χρησιμοποιούν κατάταξη με βάση την ομοιότητα συνημιτόνου μέσω του μοντέλου ενσωμάτωσης. Όταν είναι απενεργοποιημένο, ή όταν λείπουν εξαρτώμενα στοιχεία, η αναζήτηση επιστρέφει σιωπηρά στην ταιριασμός λέξεων-κλειδιά χωρίς το σήμα. Απαιτείται Embedding Ollama Instance και Embedding Model.</value>
+  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
+    <value>Κεντρικός διακόπτης για τη σημασιολογική (βασισμένη σε διανύσματα) αναζήτηση περιστατικών. Όταν είναι ενεργοποιημένο και όλα τα εξαρτώμενα στοιχεία είναι διαμορφωμένα, τα αποτελέσματα της αναζήτησης εμφανίζουν ένα πράσινο σήμα "Αναζήτηση βασισμένη σε Τεχνητή Νοημοσύνη (Βάση Δεδομένων Διανυσμάτων)" και χρησιμοποιούν κατάταξη με βάση την ομοιότητα συνημιτόνου μέσω του μοντέλου ενσωμάτωσης. Όταν είναι απενεργοποιημένο, ή όταν λείπουν εξαρτώμενα στοιχεία, η αναζήτηση επιστρέφει σιωπηρά στην ταιριασμός λέξεων-κλειδιά χωρίς το σήμα. Απαιτείται Embedding Ollama Instance και Embedding Model.</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
     <value>Μέγιστος αριθμός μετρήσεων ερωτήσεων που έχουν αποθηκευτεί σε προσωρινή μνήμη στη βάση δεδομένων. Όταν ξεπεραστεί, απορρίπτονται οι εγγραφές που πρόσφατα δεν έχουν χρησιμοποιηθεί (LRU). Προεπιλογή 2000. Ρυθμίστε το βάσει της χωρητικότητας της βάσης δεδομένων και της αναμενόμενης ποικιλότητας των ερωτήσεων.</value>
@@ -91,7 +90,7 @@
     <value>Το όνομα του μοντέλου ενσωμάτωσης, π.χ. bge-m3:latest. Πρέπει να είναι διαθέσιμο στην Επιφάνεια Ollama Ενσωμάτωσης. Χρησιμοποιείται μόνο για αναζήτηση διανυσμάτων.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Το λογότυπο του έργου που εμφανίζεται στην ναβιγατόρια και τον ποδοσκαλο. Υποστήριξη jpg, png, svg.</value>
+    <value>Το λογότυπο του έργου που εμφανίζεται στη γραμμή πλοήγησης και στο υποσέλιδο. Υποστηρίζει jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Το όνομα του έργου που εμφανίζεται στον προβολέα</value>

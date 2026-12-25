@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name=" · Departed" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=" · Departed" xml:space="preserve">
     <value>· जा चुके</value>
   </data>
   <data name=" · Insufficient rest" xml:space="preserve">
@@ -36,7 +35,7 @@
   <data name="Action not completed" xml:space="preserve">
     <value>कार्रवाई पूरी नहीं हुई</value>
   </data>
-  <data name="Add mode: Click the empty space in the engineer&apos;s row to add an 8-hour shift; multiple people can share a shift." xml:space="preserve">
+  <data name="Add mode: Click the empty space in the engineer's row to add an 8-hour shift; multiple people can share a shift." xml:space="preserve">
     <value>जोड़ने का मोड: 8 घंटे की शिफ़्ट जोड़ने के लिए इंजीनियर की पंक्ति में खाली जगह पर क्लिक करें; एक ही शिफ़्ट कई लोग साझा कर सकते हैं।</value>
   </data>
   <data name="Add on-call members to preview the rotation." xml:space="preserve">
@@ -96,7 +95,7 @@
   <data name="Currently in Move/Swap mode. Switch the mode above before adding or removing shifts." xml:space="preserve">
     <value>अभी मूव/स्वैप मोड चालू है। शिफ्ट जोड़ने या हटाने से पहले ऊपर मोड बदलें।</value>
   </data>
-  <data name="Delete mode: Click a color block to remove this engineer&apos;s current shift. This action can be undone and takes effect after saving all changes." xml:space="preserve">
+  <data name="Delete mode: Click a color block to remove this engineer's current shift. This action can be undone and takes effect after saving all changes." xml:space="preserve">
     <value>हटाने का मोड: इस इंजीनियर की मौजूदा शिफ़्ट हटाने के लिए रंगीन ब्लॉक पर क्लिक करें। इस कार्रवाई को पूर्ववत किया जा सकता है और सभी बदलाव सहेजने के बाद यह प्रभावी होगी।</value>
   </data>
   <data name="Discard input and refresh" xml:space="preserve">
@@ -193,7 +192,7 @@
     <value>पेज रीफ़्रेश करें</value>
   </data>
   <data name="Refreshing will discard unsaved input. Select &quot;Cancel refresh&quot; to return to error details and retain current input." xml:space="preserve">
-    <value>रीफ़्रेश करने पर सहेजा नहीं गया इनपुट हट जाएगा। त्रुटि के विवरण पर लौटने और मौजूदा इनपुट को बनाए रखने के लिए &quot;रीफ़्रेश रद्द करें&quot; चुनें।</value>
+    <value>रीफ़्रेश करने पर सहेजा नहीं गया इनपुट हट जाएगा। त्रुटि के विवरण पर लौटने और मौजूदा इनपुट को बनाए रखने के लिए "रीफ़्रेश रद्द करें" चुनें।</value>
   </data>
   <data name="Reloading page..." xml:space="preserve">
     <value>पेज फिर से लोड हो रहा है...</value>
@@ -258,7 +257,7 @@
   <data name="Selected {0} · {1}. Drag to or click a color block to swap, Space to move; Esc to cancel." xml:space="preserve">
     <value>चुना गया {0} · {1}। अदला-बदली करने के लिए किसी रंगीन ब्लॉक पर खींचें या क्लिक करें, स्थानांतरित करने के लिए Space दबाएँ; रद्द करने के लिए Esc दबाएँ।</value>
   </data>
-  <data name="Selected {0}&apos;s full-week schedule. Drag to or click another engineer." xml:space="preserve">
+  <data name="Selected {0}'s full-week schedule. Drag to or click another engineer." xml:space="preserve">
     <value>{0} का पूरे सप्ताह का शेड्यूल चुना गया। खींचकर ले जाएँ या किसी अन्य इंजीनियर पर क्लिक करें।</value>
   </data>
   <data name="Selection cancelled." xml:space="preserve">
@@ -306,20 +305,20 @@
   <data name="This engineer is already assigned to this shift. No need to add them again." xml:space="preserve">
     <value>यह इंजीनियर पहले से ही इस शिफ्ट में नियुक्त है। उन्हें दोबारा जोड़ने की ज़रूरत नहीं है।</value>
   </data>
-  <data name="This week includes members who have left. Please replace them in this week&apos;s draft before copying to the next week." xml:space="preserve">
+  <data name="This week includes members who have left. Please replace them in this week's draft before copying to the next week." xml:space="preserve">
     <value>इस सप्ताह में वे सदस्य भी शामिल हैं जो जा चुके हैं। अगले सप्ताह में कॉपी करने से पहले, कृपया इस सप्ताह के ड्राफ़्ट में उनकी जगह किसी और को शामिल करें।</value>
   </data>
   <data name="Two locations already have the same arrangement; no need to swap." xml:space="preserve">
     <value>दोनों स्थानों की व्यवस्था पहले से समान है; अदला-बदली की आवश्यकता नहीं है।</value>
   </data>
-  <data name="Unable to display replacement confirmation. Please refresh the page and try again. The next week&apos;s draft remains unchanged." xml:space="preserve">
+  <data name="Unable to display replacement confirmation. Please refresh the page and try again. The next week's draft remains unchanged." xml:space="preserve">
     <value>प्रतिस्थापन की पुष्टि दिखाई नहीं जा सकी। कृपया पेज रीफ़्रेश करके फिर से कोशिश करें। अगले सप्ताह का ड्राफ़्ट अपरिवर्तित रहेगा।</value>
   </data>
   <data name="Unable to query employee." xml:space="preserve">
     <value>कर्मचारी की जानकारी प्राप्त नहीं की जा सकी।</value>
   </data>
   <data name="Unable to swap directly: one person is already in the target shift. Please adjust members of the same shift using &quot;Add/Remove members by shift&quot; first." xml:space="preserve">
-    <value>सीधे अदला-बदली नहीं की जा सकती: एक व्यक्ति पहले से ही लक्षित शिफ्ट में है। कृपया पहले &quot;शिफ्ट के अनुसार सदस्य जोड़ें/हटाएँ&quot; का उपयोग करके उसी शिफ्ट के सदस्यों को समायोजित करें।</value>
+    <value>सीधे अदला-बदली नहीं की जा सकती: एक व्यक्ति पहले से ही लक्षित शिफ्ट में है। कृपया पहले "शिफ्ट के अनुसार सदस्य जोड़ें/हटाएँ" का उपयोग करके उसी शिफ्ट के सदस्यों को समायोजित करें।</value>
   </data>
   <data name="Unable to update the preview. Please try again." xml:space="preserve">
     <value>पूर्वावलोकन अपडेट नहीं हो सका। फिर से प्रयास करें।</value>
@@ -381,5 +380,28 @@
   <data name="{0}{1}{2} · 8 hours · {3}{4}" xml:space="preserve">
     <value>{0}{1}{2} · 8 घंटे · {3}{4}</value>
   </data>
-
+  <data name="hours" xml:space="preserve">
+    <value>घंटे</value>
+  </data>
+  <data name="Departed" xml:space="preserve">
+    <value>प्रस्थानित</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>प्रारंभ</value>
+  </data>
+  <data name="Delete shift" xml:space="preserve">
+    <value>शिफ्ट हटाएँ</value>
+  </data>
+  <data name="Unable to save schedule. Refresh and try again." xml:space="preserve">
+    <value>शेड्यूल सहेजा नहीं जा सका। कृपया रीफ़्रेश करें और पुनः प्रयास करें।</value>
+  </data>
+  <data name="Save or reset the draft before generating a range." xml:space="preserve">
+    <value>रेंज जनरेट करने से पहले ड्राफ़्ट को सहेजें या रीसेट करें।</value>
+  </data>
+  <data name="End must be after start." xml:space="preserve">
+    <value>समाप्ति समय प्रारंभ समय के बाद होना चाहिए।</value>
+  </data>
+  <data name="Cannot copy assignments for departed team members." xml:space="preserve">
+    <value>प्रस्थानित टीम सदस्यों के असाइनमेंट कॉपी नहीं किए जा सकते।</value>
+  </data>
 </root>

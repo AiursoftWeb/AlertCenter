@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name=" · Departed" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=" · Departed" xml:space="preserve">
     <value>· 퇴사함</value>
   </data>
   <data name=" · Insufficient rest" xml:space="preserve">
@@ -36,7 +35,7 @@
   <data name="Action not completed" xml:space="preserve">
     <value>작업이 완료되지 않았습니다.</value>
   </data>
-  <data name="Add mode: Click the empty space in the engineer&apos;s row to add an 8-hour shift; multiple people can share a shift." xml:space="preserve">
+  <data name="Add mode: Click the empty space in the engineer's row to add an 8-hour shift; multiple people can share a shift." xml:space="preserve">
     <value>추가 모드: 엔지니어 행의 빈 공간을 클릭하면 8시간 근무를 추가할 수 있습니다. 여러 사람이 같은 근무를 함께할 수 있습니다.</value>
   </data>
   <data name="Add on-call members to preview the rotation." xml:space="preserve">
@@ -96,7 +95,7 @@
   <data name="Currently in Move/Swap mode. Switch the mode above before adding or removing shifts." xml:space="preserve">
     <value>현재 이동/교환 모드입니다. 근무조를 추가하거나 제거하려면 먼저 위에서 모드를 전환하세요.</value>
   </data>
-  <data name="Delete mode: Click a color block to remove this engineer&apos;s current shift. This action can be undone and takes effect after saving all changes." xml:space="preserve">
+  <data name="Delete mode: Click a color block to remove this engineer's current shift. This action can be undone and takes effect after saving all changes." xml:space="preserve">
     <value>삭제 모드: 색상 블록을 클릭하면 이 엔지니어의 현재 근무 일정이 삭제됩니다. 이 작업은 취소할 수 있으며, 변경 사항을 모두 저장한 후 적용됩니다.</value>
   </data>
   <data name="Discard input and refresh" xml:space="preserve">
@@ -193,7 +192,7 @@
     <value>페이지 새로고침</value>
   </data>
   <data name="Refreshing will discard unsaved input. Select &quot;Cancel refresh&quot; to return to error details and retain current input." xml:space="preserve">
-    <value>새로고침하면 저장하지 않은 입력 내용이 삭제됩니다. 오류 세부 정보로 돌아가 현재 입력 내용을 유지하려면 &quot;새로고침 취소&quot;를 선택하세요.</value>
+    <value>새로고침하면 저장하지 않은 입력 내용이 삭제됩니다. 오류 세부 정보로 돌아가 현재 입력 내용을 유지하려면 "새로고침 취소"를 선택하세요.</value>
   </data>
   <data name="Reloading page..." xml:space="preserve">
     <value>페이지를 다시 불러오는 중...</value>
@@ -258,7 +257,7 @@
   <data name="Selected {0} · {1}. Drag to or click a color block to swap, Space to move; Esc to cancel." xml:space="preserve">
     <value>{0} · {1} 선택됨. 색상 블록으로 드래그하거나 클릭해 서로 바꾸고, 스페이스바를 눌러 이동하세요. 취소하려면 Esc를 누르세요.</value>
   </data>
-  <data name="Selected {0}&apos;s full-week schedule. Drag to or click another engineer." xml:space="preserve">
+  <data name="Selected {0}'s full-week schedule. Drag to or click another engineer." xml:space="preserve">
     <value>{0}의 주간 전체 일정을 선택했습니다. 다른 엔지니어에게 드래그하거나 클릭하세요.</value>
   </data>
   <data name="Selection cancelled." xml:space="preserve">
@@ -306,20 +305,20 @@
   <data name="This engineer is already assigned to this shift. No need to add them again." xml:space="preserve">
     <value>이 엔지니어는 이미 이 근무조에 배정되어 있습니다. 다시 추가할 필요가 없습니다.</value>
   </data>
-  <data name="This week includes members who have left. Please replace them in this week&apos;s draft before copying to the next week." xml:space="preserve">
+  <data name="This week includes members who have left. Please replace them in this week's draft before copying to the next week." xml:space="preserve">
     <value>이번 주 일정에 퇴사한 직원이 포함되어 있습니다. 다음 주로 복사하기 전에 이번 주 초안에서 해당 직원을 교체해 주세요.</value>
   </data>
   <data name="Two locations already have the same arrangement; no need to swap." xml:space="preserve">
     <value>두 위치의 배치가 이미 같으므로 교환할 필요가 없습니다.</value>
   </data>
-  <data name="Unable to display replacement confirmation. Please refresh the page and try again. The next week&apos;s draft remains unchanged." xml:space="preserve">
+  <data name="Unable to display replacement confirmation. Please refresh the page and try again. The next week's draft remains unchanged." xml:space="preserve">
     <value>대체 확인을 표시할 수 없습니다. 페이지를 새로고침한 후 다시 시도해 주세요. 다음 주 초안은 변경되지 않습니다.</value>
   </data>
   <data name="Unable to query employee." xml:space="preserve">
     <value>직원을 조회할 수 없습니다.</value>
   </data>
   <data name="Unable to swap directly: one person is already in the target shift. Please adjust members of the same shift using &quot;Add/Remove members by shift&quot; first." xml:space="preserve">
-    <value>직접 교대할 수 없습니다. 대상 교대에 이미 한 사람이 배정되어 있습니다. 먼저 &quot;교대별 구성원 추가/제거&quot;를 사용해 해당 교대의 구성원을 조정해 주세요.</value>
+    <value>직접 교대할 수 없습니다. 대상 교대에 이미 한 사람이 배정되어 있습니다. 먼저 "교대별 구성원 추가/제거"를 사용해 해당 교대의 구성원을 조정해 주세요.</value>
   </data>
   <data name="Unable to update the preview. Please try again." xml:space="preserve">
     <value>미리 보기를 업데이트할 수 없습니다. 다시 시도하세요.</value>
@@ -381,5 +380,28 @@
   <data name="{0}{1}{2} · 8 hours · {3}{4}" xml:space="preserve">
     <value>{0}{1}{2} · 8시간 · {3}{4}</value>
   </data>
-
+  <data name="hours" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="Departed" xml:space="preserve">
+    <value>이탈됨</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="Delete shift" xml:space="preserve">
+    <value>근무 삭제</value>
+  </data>
+  <data name="Unable to save schedule. Refresh and try again." xml:space="preserve">
+    <value>일정을 저장할 수 없습니다. 새로 고침 후 다시 시도하세요.</value>
+  </data>
+  <data name="Save or reset the draft before generating a range." xml:space="preserve">
+    <value>범위를 생성하기 전에 초안을 저장하거나 초기화하세요.</value>
+  </data>
+  <data name="End must be after start." xml:space="preserve">
+    <value>종료 시간은 시작 시간 이후여야 합니다.</value>
+  </data>
+  <data name="Cannot copy assignments for departed team members." xml:space="preserve">
+    <value>이탈한 팀원의 배정은 복사할 수 없습니다.</value>
+  </data>
 </root>

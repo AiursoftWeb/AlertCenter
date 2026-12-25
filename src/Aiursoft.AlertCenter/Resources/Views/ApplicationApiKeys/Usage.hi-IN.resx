@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -97,7 +96,7 @@
     <value>समाधान करें</value>
   </data>
   <data name="Send the application API key in the Authorization: Bearer header for incident ingestion or query endpoints." xml:space="preserve">
-    <value>इнциडेंट इंगेस्टेशन या क्वेरी एंडपॉइंट्स के लिए Authorization: Bearer हेडर में एप्लिकेशन API कुंजी भेजें।</value>
+    <value>इंसिडेंट इंजेशन या क्वेरी एंडपॉइंट्स के लिए Authorization: Bearer हेडर में एप्लिकेशन API कुंजी भेजें।</value>
   </data>
   <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
     <value>की को सोर्स कंट्रोल में कमीट करने के बजाय एक मास्क्ड CI सीक्रेट के रूप में स्टोर करें।</value>

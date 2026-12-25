@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>ลิงก์ไปยังหน้าหลักของแบรนด์</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -55,16 +54,16 @@
     <value>อินสแตนซ์ Ollama สำหรับ Embedding</value>
   </data>
   <data name="Embedding Query Cache Limit" xml:space="preserve">
-    <value>ขีดจำกัดแคชการเอนเบดดิ้ง</value>
+    <value>ขีดจำกัดแคชคำค้นหา Embedding</value>
   </data>
   <data name="Enable Embedding-Based Search" xml:space="preserve">
-    <value>เปิดใช้งานการค้นหาระบบฝังตัว (Embedding-Based Search)</value>
+    <value>เปิดใช้งานการค้นหาแบบ Embedding (Embedding-Based Search)</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
     <value>เลขที่ ICP</value>
   </data>
-  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>สวิตช์หลักสำหรับการค้นหาเหตุการณ์แบบความหมาย (เวกเตอร์เบส) เมื่อเปิดใช้งานและกำหนดค่าการพึ่งพาทั้งหมดแล้ว ผลการค้นหาจะแสดงป้าย &quot;ค้นหาด้วย AI (ฐานข้อมูลเวกเตอร์)&quot; สีเขียว และใช้การจัดอันดับด้วยค่าความคล้ายคลึงแบบโคไซน์ผ่านโมเดลฝัง เมื่อปิดใช้งานหรือขาดการพึ่งพา การค้นหาจะเปลี่ยนไปใช้การจับคู่คำหลักโดยอัตโนมัติโดยไม่แสดงป้าย ต้องใช้ตัวอย่าง Ollama สำหรับ Embedding และโมเดล Embedding</value>
+  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
+    <value>สวิตช์หลักสำหรับการค้นหาเหตุการณ์แบบความหมาย (เวกเตอร์เบส) เมื่อเปิดใช้งานและกำหนดค่าการพึ่งพาทั้งหมดแล้ว ผลการค้นหาจะแสดงป้าย "ค้นหาด้วย AI (ฐานข้อมูลเวกเตอร์)" สีเขียว และใช้การจัดอันดับด้วยค่าความคล้ายคลึงแบบโคไซน์ผ่านโมเดลฝัง เมื่อปิดใช้งานหรือขาดการพึ่งพา การค้นหาจะเปลี่ยนไปใช้การจับคู่คำหลักโดยอัตโนมัติโดยไม่แสดงป้าย ต้องใช้ตัวอย่าง Ollama สำหรับ Embedding และโมเดล Embedding</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
     <value>จำนวนสูงสุดของ query embeddings ที่ถูกแคชไว้ในฐานข้อมูล เมื่อเกินจำนวนนี้ รายการที่ถูกเข้าถึงนานที่สุดจะถูกนำออก (LRU) ค่าเริ่มต้นคือ 2000 ปรับค่าตามความจุของฐานข้อมูลและความหลากหลายของ query ที่คาดหวัง</value>

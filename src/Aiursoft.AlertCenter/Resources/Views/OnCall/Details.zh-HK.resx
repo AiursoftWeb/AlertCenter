@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -31,7 +30,7 @@
     <value>盡量平均分配早班、中班和晚班</value>
   </data>
   <data name="Choose a week, generate a preview or assign members manually, then save the schedule. Unsaved previews do not change who receives notifications. Saved shifts determine the on-call engineers (OCEs)." xml:space="preserve">
-    <value>揀一星期，產生預覽或手動分配成員，然後儲存排班。未儲存嘅預覽唔會改變接收通知嘅人。已儲存嘅班次決定當值工程師（OCEs）。</value>
+    <value>選擇一週，產生預覽或手動分配成員，然後儲存排班。未儲存的預覽不會改變接收通知的人員。已儲存的班次決定當值工程師（OCEs）。</value>
   </data>
   <data name="Close, prioritize fixed time slots" xml:space="preserve">
     <value>接近時段，優先安排固定時段</value>
@@ -72,7 +71,7 @@
   <data name="No team members. Please edit the team to add members before manually filling empty shifts." xml:space="preserve">
     <value>沒有團隊成員。請先編輯團隊以新增成員，然後再手動填補空缺的班次。</value>
   </data>
-  <data name="No valid scheduling weeks. Please check the team&apos;s scheduling start point." xml:space="preserve">
+  <data name="No valid scheduling weeks. Please check the team's scheduling start point." xml:space="preserve">
     <value>沒有有效的排班週期。請檢查團隊的排班起始日期。</value>
   </data>
   <data name="On-call schedule" xml:space="preserve">
@@ -138,7 +137,7 @@
   <data name="This shift ends at " xml:space="preserve">
     <value>此更次結束時間為</value>
   </data>
-  <data name="This week&apos;s schedule" xml:space="preserve">
+  <data name="This week's schedule" xml:space="preserve">
     <value>本週時間表</value>
   </data>
   <data name="Three shifts per day, supporting multiple members per shift. Actual shifts are stored under the team." xml:space="preserve">

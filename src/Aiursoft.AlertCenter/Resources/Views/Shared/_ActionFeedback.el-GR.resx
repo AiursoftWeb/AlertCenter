@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name=" · Departed" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=" · Departed" xml:space="preserve">
     <value>· Αποχώρησε</value>
   </data>
   <data name=" · Insufficient rest" xml:space="preserve">
@@ -36,7 +35,7 @@
   <data name="Action not completed" xml:space="preserve">
     <value>Η ενέργεια δεν ολοκληρώθηκε</value>
   </data>
-  <data name="Add mode: Click the empty space in the engineer&apos;s row to add an 8-hour shift; multiple people can share a shift." xml:space="preserve">
+  <data name="Add mode: Click the empty space in the engineer's row to add an 8-hour shift; multiple people can share a shift." xml:space="preserve">
     <value>Λειτουργία προσθήκης: Κάντε κλικ στο κενό σημείο στη γραμμή του μηχανικού για να προσθέσετε μια βάρδια 8 ωρών· την ίδια βάρδια μπορούν να μοιραστούν πολλά άτομα.</value>
   </data>
   <data name="Add on-call members to preview the rotation." xml:space="preserve">
@@ -96,7 +95,7 @@
   <data name="Currently in Move/Swap mode. Switch the mode above before adding or removing shifts." xml:space="preserve">
     <value>Βρίσκεστε αυτήν τη στιγμή στη λειτουργία Μετακίνησης/Ανταλλαγής. Αλλάξτε την παραπάνω λειτουργία πριν προσθέσετε ή αφαιρέσετε βάρδιες.</value>
   </data>
-  <data name="Delete mode: Click a color block to remove this engineer&apos;s current shift. This action can be undone and takes effect after saving all changes." xml:space="preserve">
+  <data name="Delete mode: Click a color block to remove this engineer's current shift. This action can be undone and takes effect after saving all changes." xml:space="preserve">
     <value>Λειτουργία διαγραφής: Κάντε κλικ σε ένα έγχρωμο πλαίσιο για να αφαιρέσετε την τρέχουσα βάρδια αυτού του εργαζομένου. Αυτή η ενέργεια μπορεί να αναιρεθεί και τίθεται σε ισχύ μετά την αποθήκευση όλων των αλλαγών.</value>
   </data>
   <data name="Discard input and refresh" xml:space="preserve">
@@ -258,7 +257,7 @@
   <data name="Selected {0} · {1}. Drag to or click a color block to swap, Space to move; Esc to cancel." xml:space="preserve">
     <value>Επιλέχθηκε {0} · {1}. Σύρετε σε ένα χρωματιστό πλακίδιο ή κάντε κλικ σε αυτό για εναλλαγή, πατήστε Space για μετακίνηση· Esc για ακύρωση.</value>
   </data>
-  <data name="Selected {0}&apos;s full-week schedule. Drag to or click another engineer." xml:space="preserve">
+  <data name="Selected {0}'s full-week schedule. Drag to or click another engineer." xml:space="preserve">
     <value>Επιλέχθηκε το πρόγραμμα ολόκληρης της εβδομάδας του/της {0}. Σύρετε ή κάντε κλικ σε άλλον μηχανικό.</value>
   </data>
   <data name="Selection cancelled." xml:space="preserve">
@@ -306,13 +305,13 @@
   <data name="This engineer is already assigned to this shift. No need to add them again." xml:space="preserve">
     <value>Αυτός ο μηχανικός έχει ήδη ανατεθεί σε αυτή τη βάρδια. Δεν χρειάζεται να τον προσθέσετε ξανά.</value>
   </data>
-  <data name="This week includes members who have left. Please replace them in this week&apos;s draft before copying to the next week." xml:space="preserve">
+  <data name="This week includes members who have left. Please replace them in this week's draft before copying to the next week." xml:space="preserve">
     <value>Αυτή η εβδομάδα περιλαμβάνει μέλη που έχουν αποχωρήσει. Αντικαταστήστε τα στο προσχέδιο αυτής της εβδομάδας πριν το αντιγράψετε στην επόμενη εβδομάδα.</value>
   </data>
   <data name="Two locations already have the same arrangement; no need to swap." xml:space="preserve">
     <value>Οι δύο τοποθεσίες έχουν ήδη την ίδια διάταξη· δεν χρειάζεται εναλλαγή.</value>
   </data>
-  <data name="Unable to display replacement confirmation. Please refresh the page and try again. The next week&apos;s draft remains unchanged." xml:space="preserve">
+  <data name="Unable to display replacement confirmation. Please refresh the page and try again. The next week's draft remains unchanged." xml:space="preserve">
     <value>Δεν είναι δυνατή η προβολή της επιβεβαίωσης αντικατάστασης. Ενημερώστε τη σελίδα και δοκιμάστε ξανά. Το σχέδιο για την επόμενη εβδομάδα παραμένει αμετάβλητο.</value>
   </data>
   <data name="Unable to query employee." xml:space="preserve">
@@ -381,5 +380,28 @@
   <data name="{0}{1}{2} · 8 hours · {3}{4}" xml:space="preserve">
     <value>{0}{1}{2} · 8 ώρες · {3}{4}</value>
   </data>
-
+  <data name="hours" xml:space="preserve">
+    <value>ώρες</value>
+  </data>
+  <data name="Departed" xml:space="preserve">
+    <value>Αποχώρησε</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Έναρξη</value>
+  </data>
+  <data name="Delete shift" xml:space="preserve">
+    <value>Διαγραφή βάρδιας</value>
+  </data>
+  <data name="Unable to save schedule. Refresh and try again." xml:space="preserve">
+    <value>Αδυναμία αποθήκευσης προγράμματος. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="Save or reset the draft before generating a range." xml:space="preserve">
+    <value>Αποθηκεύστε ή επαναφέρετε το προσχέδιο πριν δημιουργήσετε ένα εύρος.</value>
+  </data>
+  <data name="End must be after start." xml:space="preserve">
+    <value>Η λήξη πρέπει να είναι μετά την έναρξη.</value>
+  </data>
+  <data name="Cannot copy assignments for departed team members." xml:space="preserve">
+    <value>Δεν είναι δυνατή η αντιγραφή αναθέσεων για μέλη ομάδας που έχουν αποχωρήσει.</value>
+  </data>
 </root>
