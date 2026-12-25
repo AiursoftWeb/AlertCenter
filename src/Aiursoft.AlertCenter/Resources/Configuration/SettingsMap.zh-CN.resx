@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>品牌主页链接</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -65,9 +64,6 @@
   </data>
   <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
     <value>事件语义（向量）搜索总开关。启用并完成配置后，搜索结果显示绿色“基于 AI 的搜索（向量数据库）”徽章，并按嵌入模型计算的余弦相似度排序。关闭或缺少依赖时，静默回退到关键词搜索。需要嵌入 Ollama 实例和嵌入模型。</value>
-  </data>
-  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>语义（基于向量）事件搜索的主开关。启用且所有依赖项配置完成后，搜索结果将显示绿色的“基于 AI（向量数据库）搜索”徽章，并使用嵌入模型通过余弦相似度进行排名。禁用或依赖项缺失时，搜索将静默回退到关键词匹配，且不显示徽章。需要配置嵌入 Ollama 实例和嵌入模型。</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
     <value>数据库中的查询嵌入最大缓存数量。超出时淘汰最近最少访问的条目（LRU）。默认 2000。可根据数据库容量及查询多样性调整。</value>

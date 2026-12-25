@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -37,7 +36,7 @@
     <value>Змініть рівень серйозності цього інциденту та вкажіть причину. Підвищення рівня серйозності додає електронний лист до черги на надсилання; зниження — ні.</value>
   </data>
   <data name="Also resolve this incident immediately, using the mitigation reason as the resolution reason." xml:space="preserve">
-    <value>Також негайно вирішіть цю інциденту, використовуючи причину мітiguaції як причину вирішення.</value>
+    <value>Також негайно вирішіть цей інцидент, використовуючи причину пом'якшення як причину вирішення.</value>
   </data>
   <data name="Auto-created at " xml:space="preserve">
     <value>Створено автоматично о</value>
@@ -64,7 +63,7 @@
     <value>Підтвердити повторне відкриття інциденту</value>
   </data>
   <data name="Confirm incident resolution" xml:space="preserve">
-    <value>Підтвердити розв&apos;язання інциденту</value>
+    <value>Підтвердити розв'язання інциденту</value>
   </data>
   <data name="Confirm severity adjustment" xml:space="preserve">
     <value>Підтвердити зміну рівня важливості</value>
@@ -94,7 +93,7 @@
     <value>Кожен незалежний звіт створює нову інцидентну подію. Підтвердження, митигування або усунення цієї інцидентної події не впливає на інші інцидентні події або їхні сповіщення.</value>
   </data>
   <data name="Example: Core database connection pool restored, service responses normal, load test passed." xml:space="preserve">
-    <value>Приклад: пул з&apos;єднань із основною базою даних відновлено, відповіді служб у нормі, тест навантаження пройдено.</value>
+    <value>Приклад: пул з'єднань із основною базою даних відновлено, відповіді служб у нормі, тест навантаження пройдено.</value>
   </data>
   <data name="Example: Investigating elevated error rates and checking recent deployments." xml:space="preserve">
     <value>Приклад: дослідження підвищених показників помилок та перевірка нещодавніх розгортань.</value>
@@ -196,7 +195,7 @@
     <value>Зафіксуйте вжиті заходи з усунення наслідків, а потім укажіть причину вирішення. Повторне відкриття повертає цей інцидент до стану, у якому наслідки ще не усунуто, зберігаючи підтвердження отримання та відповідального.</value>
   </data>
   <data name="Record the mitigation measures taken. Resolve this incident after the fix is complete." xml:space="preserve">
-    <value>Зафіксуйте вжиті заходи з пом&apos;якшення. Вирішіть цю інцидентну ситуацію після завершення виправлення.</value>
+    <value>Зафіксуйте вжиті заходи з пом'якшення. Вирішіть цю інцидентну ситуацію після завершення виправлення.</value>
   </data>
   <data name="Reference" xml:space="preserve">
     <value>Джерело</value>

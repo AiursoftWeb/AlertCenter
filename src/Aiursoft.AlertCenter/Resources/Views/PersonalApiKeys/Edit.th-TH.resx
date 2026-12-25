@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -49,7 +48,7 @@
     <value>เวลาหมดอายุ</value>
   </data>
   <data name="Expiration is required and cannot exceed 100 years from now." xml:space="preserve">
-    <value>กำหนดวันหมดอายุเป็น必填 และต้องไม่เกิน 100 ปีจากปัจจุบัน</value>
+    <value>จำเป็นต้องระบุวันหมดอายุ และต้องไม่เกิน 100 ปีจากปัจจุบัน</value>
   </data>
   <data name="Friendly Name" xml:space="preserve">
     <value>ชื่อแสดง</value>
@@ -75,7 +74,7 @@
   <data name="Total Calls" xml:space="preserve">
     <value>จำนวนการเรียกทั้งหมด</value>
   </data>
-  <data name="Update the key&apos;s friendly name, incident handling scope, or expiration time without rotating the secret." xml:space="preserve">
+  <data name="Update the key's friendly name, incident handling scope, or expiration time without rotating the secret." xml:space="preserve">
     <value>อัปเดตชื่อที่ใช้งานง่าย ขอบเขตการจัดการเหตุการณ์ หรือเวลาหมดอายุของคีย์ โดยไม่ต้องหมุนเวียนความลับ</value>
   </data>
   <data name="e.g. On-call Laptop CLI, Triage Bot" xml:space="preserve">

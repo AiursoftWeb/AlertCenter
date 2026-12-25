@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key's scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
     <value>Ein persönlicher API-Schlüssel gewährt niemals mehr Zugriff, als Ihr Konto besitzt. Senden Sie ihn mit Authorization: Bearer. Sie können den Geltungsbereich oder das Ablaufdatum (bis zu 100 Jahre) eines jeden Schlüssels anpassen, ohne das Geheimnis zu ändern.</value>
   </data>
   <data name="API key revoked." xml:space="preserve">
@@ -160,7 +159,7 @@
     <value>Dieser Schlüssel wird nur einmal angezeigt. Speichern Sie ihn jetzt sicher ab.</value>
   </data>
   <data name="Total Calls" xml:space="preserve">
-    <value>Gesamtanrufe</value>
+    <value>Gesamtaufrufe</value>
   </data>
   <data name="Use" xml:space="preserve">
     <value>Verwenden</value>

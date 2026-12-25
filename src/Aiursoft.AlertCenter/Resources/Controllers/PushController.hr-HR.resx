@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -82,7 +81,7 @@
     <value>Nije moguće zaštititi prilagođene zaglavlje web zahtjeva Webhooka. Provjerite konfiguraciju Webhook:HeaderProtectionKey.</value>
   </data>
   <data name="Unable to read saved Webhook request headers. Please check the data protection key and try again." xml:space="preserve">
-    <value>Nije moguće pročitati spremljene zaglavlja Webhook zahtjeva. Provjerite ključ zašтите podataka i pokušajte ponovno.</value>
+    <value>Nije moguće pročitati spremljena zaglavlja Webhook zahtjeva. Provjerite ključ zaštite podataka i pokušajte ponovno.</value>
   </data>
   <data name="Webhook:HeaderProtectionKey must be configured for custom request headers. Provide this key via a protected environment variable." xml:space="preserve">
     <value>Webhook:HeaderProtectionKey mora biti konfiguriran za prilagođene zaglavlja zahtjeva. Ovu ključnu vrijednost dostavite putem zaštićene varijable okruženja.</value>

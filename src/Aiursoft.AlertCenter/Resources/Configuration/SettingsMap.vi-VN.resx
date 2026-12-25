@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>Liên kết đến trang chủ của thương hiệu.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -63,8 +62,8 @@
   <data name="ICP Number" xml:space="preserve">
     <value>Số đăng ký ICP</value>
   </data>
-  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>Công tắc chính cho tìm kiếm sự kiện dựa trên ngữ nghĩa (dựa trên vector). Khi được bật và tất cả các phụ thuộc đã được cấu hình, kết quả tìm kiếm sẽ hiển thị huy hiệu màu xanh lá &quot;Tìm kiếm dựa trên AI (Cơ sở dữ liệu Vector)&quot; và sử dụng xếp hạng theo độ tương đồng cosine thông qua mô hình nhúng. Khi bị tắt, hoặc khi thiếu các phụ thuộc, việc tìm kiếm sẽ tự động chuyển sang khớp từ khóa mà không hiển thị huy hiệu. Yêu cầu Embedding Ollama Instance và Embedding Model.</value>
+  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
+    <value>Công tắc chính cho tìm kiếm sự kiện dựa trên ngữ nghĩa (dựa trên vector). Khi được bật và tất cả các phụ thuộc đã được cấu hình, kết quả tìm kiếm sẽ hiển thị huy hiệu màu xanh lá "Tìm kiếm dựa trên AI (Cơ sở dữ liệu Vector)" và sử dụng xếp hạng theo độ tương đồng cosine thông qua mô hình nhúng. Khi bị tắt, hoặc khi thiếu các phụ thuộc, việc tìm kiếm sẽ tự động chuyển sang khớp từ khóa mà không hiển thị huy hiệu. Yêu cầu Embedding Ollama Instance và Embedding Model.</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
     <value>Số lượng tối đa các embedding truy vấn được lưu trong bộ nhớ đệm của cơ sở dữ liệu. Khi vượt quá giới hạn, các mục ít được truy cập gần đây nhất sẽ bị loại bỏ (LRU). Mặc định là 2000. Hãy điều chỉnh dựa trên dung lượng cơ sở dữ liệu và mức độ đa dạng của truy vấn được kỳ vọng.</value>

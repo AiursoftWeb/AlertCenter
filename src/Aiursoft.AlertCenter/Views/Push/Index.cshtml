@@ -80,7 +80,7 @@
                 </div>
                 <div>
                     <a asp-action="Create" asp-route-type="@type.Key" class="btn btn-outline-primary btn-sm w-100">
-                        <i class="align-middle me-1" data-lucide="plus"></i>@Localizer["Configure "]@type.Name
+                        <i class="align-middle me-1" data-lucide="plus"></i>@Localizer["Configure {0}", type.Name]
                     </a>
                 </div>
             </div>
@@ -239,7 +239,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
             </div>
             <div class="modal-body">
-                <p>@Localizer["Confirm push channel deletion"] <strong id="delete-channel-name" class="text-break"></strong>？</p>
+                <p>@Localizer["Confirm push channel deletion"] <strong id="delete-channel-name" class="text-break"></strong>?</p>
                 <div class="alert alert-danger small mb-0" id="delete-channel-description" role="alert">
                     <div class="alert-icon">
                         <i class="align-middle" data-lucide="alert-octagon" aria-hidden="true"></i>

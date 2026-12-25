@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -46,7 +45,7 @@
     <value>Aiursoft 模板</value>
   </data>
   <data name="Alert Center" xml:space="preserve">
-    <value>提示中心</value>
+    <value>警報中心</value>
   </data>
   <data name="Anonymous" xml:space="preserve">
     <value>匿名</value>
@@ -136,7 +135,7 @@
     <value>功能</value>
   </data>
   <data name="Global Settings" xml:space="preserve">
-    <value>全球設定</value>
+    <value>全域設定</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>首頁</value>
@@ -154,7 +153,7 @@
     <value>事故</value>
   </data>
   <data name="Index" xml:space="preserve">
-    <value>索引</value>
+    <value>首頁</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>資訊</value>

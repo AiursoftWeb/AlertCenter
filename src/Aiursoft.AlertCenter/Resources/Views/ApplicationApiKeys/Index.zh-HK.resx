@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -103,7 +102,7 @@
     <value>建立 API 金鑰</value>
   </data>
   <data name="Create Your First Key" xml:space="preserve">
-    <value>建立你嘅第一個金鑰</value>
+    <value>建立您的第一個金鑰</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>已建立</value>
@@ -166,7 +165,7 @@
     <value>下一頁</value>
   </data>
   <data name="No API keys match your current filter." xml:space="preserve">
-    <value>冇 API 金鑰符合你而家嘅篩選條件。</value>
+    <value>沒有符合目前篩選條件的 API 金鑰。</value>
   </data>
   <data name="No API keys yet. Create a key for each integration with only the incident permissions it needs." xml:space="preserve">
     <value>目前尚未建立任何 API 金鑰。請為每個整合建立金鑰，並只授予其所需的事件權限。</value>
@@ -186,7 +185,7 @@
   <data name="Permissions" xml:space="preserve">
     <value>權限</value>
   </data>
-  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+  <data name="Please copy your new API key now. You won't be able to see it again!" xml:space="preserve">
     <value>請立即複製你的新 API 金鑰。你將無法再看到它！</value>
   </data>
   <data name="Previous" xml:space="preserve">

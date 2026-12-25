@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key&apos;s scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+      <data name="A personal API key never grants more access than your account holds. Send it using Authorization: Bearer. You can adjust any key's scope or expiration time (up to 100 years) without changing the secret." xml:space="preserve">
     <value>لا تمنح مفتاح API الشخصي أبداً صلاحيات وصول أكثر مما يحمله حسابك. أرسله باستخدام Authorization: Bearer. يمكنك تعديل نطاق أي مفتاح أو وقت انتهائه (حتى 100 سنة) دون تغيير السرية.</value>
   </data>
   <data name="API key revoked." xml:space="preserve">
@@ -46,7 +45,7 @@
     <value>السماح بالإقرار بالحوادث والتخفيف منها وحلها. اتركها غير محددة للوصول للقراءة فقط.</value>
   </data>
   <data name="Automate incident triage with personal API keys" xml:space="preserve">
-    <value>أتمم فرز الحوادث باستخدام مفاتيح API الشخصية</value>
+    <value>أتمِت فرز الحوادث باستخدام مفاتيح API شخصية</value>
   </data>
   <data name="Clear Filters" xml:space="preserve">
     <value>مسح عوامل التصفية</value>
@@ -160,7 +159,7 @@
     <value>يُعرض هذا المفتاح مرة واحدة فقط. احفظه بأمان الآن.</value>
   </data>
   <data name="Total Calls" xml:space="preserve">
-    <value>إجمالي المكالمات</value>
+    <value>إجمالي الاستدعاءات</value>
   </data>
   <data name="Use" xml:space="preserve">
     <value>استخدام</value>

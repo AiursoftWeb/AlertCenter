@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="Action" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Action" xml:space="preserve">
     <value>الإجراء</value>
   </data>
   <data name="Add first channel" xml:space="preserve">
@@ -61,7 +60,7 @@
     <value>حذف</value>
   </data>
   <data name="Delete push channel" xml:space="preserve">
-    <value>حذف قناة الدفع</value>
+    <value>حذف قناة الإشعارات الفورية</value>
   </data>
   <data name="Disable" xml:space="preserve">
     <value>تعطيل</value>
@@ -91,13 +90,13 @@
     <value>لا يوجد خدمة مُحوِّل مخصص متصل</value>
   </data>
   <data name="No push channels configured yet" xml:space="preserve">
-    <value>لم يتم تكوين أي قنوات دفع بعد</value>
+    <value>لم يتم تكوين أي قنوات إشعارات فورية بعد</value>
   </data>
   <data name="Notifications" xml:space="preserve">
     <value>الإشعارات</value>
   </data>
   <data name="Push channel configured" xml:space="preserve">
-    <value>قناة دفع مُهيأة</value>
+    <value>قناة إشعارات فورية مُهيأة</value>
   </data>
   <data name="Select the channel type above (e.g., Webhook, in-app notification, or email) and configure it to associate with the integrated application." xml:space="preserve">
     <value>حدد نوع القناة أعلاه (مثل Webhook، أو الإشعارات داخل التطبيق، أو البريد الإلكتروني) وقم بإعدادها لربطها بالتطبيق المتكامل.</value>
@@ -127,7 +126,7 @@
     <value>سينشئ النظام مهمة تسليم فورًا ويستدعي محوّل القناة المقابل. بعد التنفيذ، ستتم إعادة توجيهك إلى صفحة تفاصيل التسليم للاطلاع على النتائج.</value>
   </data>
   <data name="This is a test message for the push channel." xml:space="preserve">
-    <value>هذه رسالة اختبار لقناة الدفع.</value>
+    <value>هذه رسالة اختبار لقناة الإشعارات الفورية.</value>
   </data>
   <data name="View all delivery records" xml:space="preserve">
     <value>عرض جميع سجلات التسليم</value>
@@ -141,5 +140,7 @@
   <data name="{0} dialer service client(s) online" xml:space="preserve">
     <value>{0} عميل/عملاء خدمة المخابرة متصل</value>
   </data>
-
+  <data name="Configure {0}" xml:space="preserve">
+    <value>إعداد {0}</value>
+  </data>
 </root>

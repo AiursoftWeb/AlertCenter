@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>El enlace a la página principal de la marca.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -63,8 +62,8 @@
   <data name="ICP Number" xml:space="preserve">
     <value>Número ICP</value>
   </data>
-  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>Interruptor principal para la búsqueda semántica (basada en vectores) de incidentes. Cuando está habilitado y todas las dependencias están configuradas, los resultados de la búsqueda muestran una insignia verde &quot;Búsqueda basada en IA (Base de Datos Vectorial)&quot; y utilizan la clasificación por similitud de coseno a través del modelo de incrustación. Cuando está deshabilitado o faltan dependencias, la búsqueda regresa silenciosamente a la coincidencia de palabras clave sin la insignia. Requiere Instancia de Ollama de Incrustación y Modelo de Incrustación.</value>
+  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
+    <value>Interruptor principal para la búsqueda semántica (basada en vectores) de incidentes. Cuando está habilitado y todas las dependencias están configuradas, los resultados de la búsqueda muestran una insignia verde "Búsqueda basada en IA (Base de Datos Vectorial)" y utilizan la clasificación por similitud de coseno a través del modelo de incrustación. Cuando está deshabilitado o faltan dependencias, la búsqueda regresa silenciosamente a la coincidencia de palabras clave sin la insignia. Requiere Instancia de Ollama de Incrustación y Modelo de Incrustación.</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
     <value>Número máximo de incrustaciones de consultas en caché en la base de datos. Al superarse este límite, se eliminan las entradas con menor acceso reciente (LRU). Valor predeterminado: 2000. Ajuste este valor según la capacidad de su base de datos y la diversidad de consultas esperada.</value>

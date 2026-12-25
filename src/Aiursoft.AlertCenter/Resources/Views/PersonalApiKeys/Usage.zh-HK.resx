@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -63,8 +62,8 @@
   <data name="Never" xml:space="preserve">
     <value>從未</value>
   </data>
-  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
-    <value>請立即複製你嘅新 API 金鑰。之後就唔會再見到喇！</value>
+  <data name="Please copy your new API key now. You won't be able to see it again!" xml:space="preserve">
+    <value>請立即複製您的新 API 金鑰，之後將無法再次查看！</value>
   </data>
   <data name="Read Only" xml:space="preserve">
     <value>唯讀</value>
@@ -79,7 +78,7 @@
     <value>僅顯示一次</value>
   </data>
   <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
-    <value>請將金鑰儲存為已遮罩的 CI 密鑰，而唔係提交到版本控制系統。</value>
+    <value>請將金鑰儲存為已遮罩的 CI 密鑰，而不要提交至版本控制系統。</value>
   </data>
   <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
     <value>請將此機密儲存於您的密碼管理員或 CI 機密儲存庫中。</value>
@@ -88,7 +87,7 @@
     <value>總調用次數</value>
   </data>
   <data name="Use in CI / Environment Variables" xml:space="preserve">
-    <value>喺 CI / 環境變數中使用</value>
+    <value>在 CI / 環境變數中使用</value>
   </data>
   <data name="Use this key to authenticate the AlertCenter CLI or HTTP API requests with your current account permissions." xml:space="preserve">
     <value>使用此金鑰來驗證 AlertCenter CLI 或 HTTP API 請求，並套用您目前帳戶的權限。</value>
@@ -97,7 +96,7 @@
     <value>使用 AlertCenter CLI（建議）</value>
   </data>
   <data name="Your New API Key" xml:space="preserve">
-    <value>你嘅新 API 金鑰</value>
+    <value>您的新 API 金鑰</value>
   </data>
 
 </root>
