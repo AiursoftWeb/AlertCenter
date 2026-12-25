@@ -23,7 +23,11 @@
     <ProjectReference Include="..\src\Aiursoft.AlertCenter.Client\Aiursoft.AlertCenter.Client.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="../src/Aiursoft.AlertCenter/wwwroot/scripts/auto-submit.js" TargetPath="wwwroot/scripts/auto-submit.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.AlertCenter/wwwroot/scripts/clickable-row.js" TargetPath="wwwroot/scripts/clickable-row.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.AlertCenter/wwwroot/scripts/delete-account.js" TargetPath="wwwroot/scripts/delete-account.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.AlertCenter/wwwroot/scripts/file-upload.js" TargetPath="wwwroot/scripts/file-upload.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.AlertCenter/wwwroot/scripts/jobs.js" TargetPath="wwwroot/scripts/jobs.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.AlertCenter/wwwroot/scripts/notice-dialog.js" TargetPath="wwwroot/scripts/notice-dialog.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.AlertCenter/wwwroot/scripts/uploader.js" TargetPath="wwwroot/scripts/uploader.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.AlertCenter/wwwroot/styles/uploader.css" TargetPath="wwwroot/styles/uploader.css" CopyToOutputDirectory="PreserveNewest" />
