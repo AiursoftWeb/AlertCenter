@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -62,7 +63,7 @@
   <data name="Never" xml:space="preserve">
     <value>Ποτέ</value>
   </data>
-  <data name="Please copy your new API key now. You won't be able to see it again!" xml:space="preserve">
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
     <value>Παρακαλώ αντιγράψτε το νέο σας κλειδί API τώρα. Δεν θα μπορείτε να το ξαναδείτε!</value>
   </data>
   <data name="Read Only" xml:space="preserve">

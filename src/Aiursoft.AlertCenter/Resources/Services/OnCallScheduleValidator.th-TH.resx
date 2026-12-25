@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -59,10 +60,10 @@
   <data name="Unassigned" xml:space="preserve">
     <value>ยังไม่ได้มอบหมาย</value>
   </data>
-  <data name="{0}'s shift at {1:yyyy-MM-dd HH:mm} UTC overlaps with another shift or has insufficient rest (minimum {2} hours this week, while meeting adjacent shift requirements)." xml:space="preserve">
+  <data name="{0}&apos;s shift at {1:yyyy-MM-dd HH:mm} UTC overlaps with another shift or has insufficient rest (minimum {2} hours this week, while meeting adjacent shift requirements)." xml:space="preserve">
     <value>กะงานของ {0} เวลา {1:yyyy-MM-dd HH:mm} UTC ทับซ้อนกับกะอื่น หรือมีเวลาพักไม่เพียงพอ (สัปดาห์นี้ต้องพักอย่างน้อย {2} ชั่วโมง และต้องเป็นไปตามข้อกำหนดสำหรับกะที่อยู่ติดกัน)</value>
   </data>
-  <data name="{0}'s shift is outside the designated 8-hour window." xml:space="preserve">
+  <data name="{0}&apos;s shift is outside the designated 8-hour window." xml:space="preserve">
     <value>กะงานของ {0} อยู่นอกช่วงเวลาที่กำหนดไว้ 8 ชั่วโมง</value>
   </data>
 

@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -17,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand's home page." xml:space="preserve">
+      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
     <value>Ο σύνδεσμος προς την αρχική σελίδα της εταιρείας.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -63,7 +64,10 @@
     <value>Αριθμός ΕΙΠ</value>
   </data>
   <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>Κεντρικός διακόπτης για τη σημασιολογική (βασισμένη σε διανύσματα) αναζήτηση περιστατικών. Όταν είναι ενεργοποιημένο και όλα τα εξαρτώμενα στοιχεία είναι διαμορφωμένα, τα αποτελέσματα της αναζήτησης εμφανίζουν ένα πράσινο σήμα "Αναζήτηση βασισμένη σε Τεχνητή Νοημοσύνη (Βάση Δεδομένων Διανυσμάτων)" και χρησιμοποιούν κατάταξη με βάση την ομοιότητα συνημιτόνου μέσω του μοντέλου ενσωμάτωσης. Όταν είναι απενεργοποιημένο, ή όταν λείπουν εξαρτώμενα στοιχεία, η αναζήτηση επιστρέφει σιωπηρά στην ταιριασμός λέξεων-κλειδιά χωρίς το σήμα. Απαιτείται Embedding Ollama Instance και Embedding Model.</value>
+    <value>Κεντρικός διακόπτης για τη σημασιολογική (βασισμένη σε διανύσματα) αναζήτηση περιστατικών. Όταν είναι ενεργοποιημένο και όλα τα εξαρτώμενα στοιχεία είναι διαμορφωμένα, τα αποτελέσματα της αναζήτησης εμφανίζουν ένα πράσινο σήμα &quot;Αναζήτηση βασισμένη σε Τεχνητή Νοημοσύνη (Βάση Δεδομένων Διανυσμάτων)&quot; και χρησιμοποιούν κατάταξη με βάση την ομοιότητα συνημιτόνου μέσω του μοντέλου ενσωμάτωσης. Όταν είναι απενεργοποιημένο, ή όταν λείπουν εξαρτώμενα στοιχεία, η αναζήτηση επιστρέφει σιωπηρά στην ταιριασμός λέξεων-κλειδιά χωρίς το σήμα. Απαιτείται Embedding Ollama Instance και Embedding Model.</value>
+  </data>
+  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
+    <value>Κεντρικός διακόπτης για τη σημασιολογική (βασισμένη σε διανύσματα) αναζήτηση συμβάντων. Όταν είναι ενεργοποιημένος και όλες οι εξαρτήσεις έχουν ρυθμιστεί, τα αποτελέσματα αναζήτησης εμφανίζουν ένα πράσινο σήμα «Αναζήτηση βασισμένη σε AI (Βασιλόγραμμα Βάση Δεδομένων)» και χρησιμοποιούν κατάταξη με ομοιότητα συνημιτόνου μέσω του μοντέλου ενσωμάτωσης. Όταν είναι απενεργοποιημένος, ή όταν λείπουν εξαρτήσεις, η αναζήτηση επιστρέφει σιωπηρά στην αντιστοίχιση λέξεων-κλειδιών χωρίς το σήμα. Απαιτείται Embedding Ollama Instance και Embedding Model.</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
     <value>Μέγιστος αριθμός μετρήσεων ερωτήσεων που έχουν αποθηκευτεί σε προσωρινή μνήμη στη βάση δεδομένων. Όταν ξεπεραστεί, απορρίπτονται οι εγγραφές που πρόσφατα δεν έχουν χρησιμοποιηθεί (LRU). Προεπιλογή 2000. Ρυθμίστε το βάσει της χωρητικότητας της βάσης δεδομένων και της αναμενόμενης ποικιλότητας των ερωτήσεων.</value>

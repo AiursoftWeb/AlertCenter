@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -17,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand's home page." xml:space="preserve">
+      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
     <value>Länken till märkets hemsida.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -63,7 +64,10 @@
     <value>ICP-nummer</value>
   </data>
   <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>Huvudomkopplare för semantisk (vektorbaserad) händelsesökning. När den är aktiverad och alla beroenden är konfigurerade visas en grön "Sökning baserad på AI (vektordatabas)"-märkning i sökresultaten, och rangordning sker med kosinuslikhet via embeddingsmodellen. När den är inaktiverad eller när beroenden saknas faller sökningen tyst tillbaka på nyckelordssökning utan märkning. Kräver Embedding Ollama Instance och Embedding Model.</value>
+    <value>Huvudomkopplare för semantisk (vektorbaserad) händelsesökning. När den är aktiverad och alla beroenden är konfigurerade visas en grön &quot;Sökning baserad på AI (vektordatabas)&quot;-märkning i sökresultaten, och rangordning sker med kosinuslikhet via embeddingsmodellen. När den är inaktiverad eller när beroenden saknas faller sökningen tyst tillbaka på nyckelordssökning utan märkning. Kräver Embedding Ollama Instance och Embedding Model.</value>
+  </data>
+  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
+    <value>Huvudbrytare för semantisk (vektorbaserad) händelsesökning. När den är aktiverad och alla beroenden är konfigurerade visas en grön &quot;Sökning baserad på AI (vektordatabas)&quot;-märke i sökresultaten och rangordning sker med cosinuslikhet via inbäddningsmodellen. När den är inaktiverad eller när beroenden saknas faller sökningen tyst tillbaka på nyckelordsmatchning utan märket. Kräver Embedding Ollama Instance och Embedding Model.</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
     <value>Maximalt antal cachade frågeembeddingar i databasen. När gränsen överskrids rensas de minst nyligen åtkomna posterna (LRU). Standard 2000. Justera efter din databas kapacitet och förväntad frågevariation.</value>
