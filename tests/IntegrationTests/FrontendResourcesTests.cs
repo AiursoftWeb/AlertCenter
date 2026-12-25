@@ -15,4 +15,17 @@ public class FrontendResourcesTests : TestBase
         Assert.AreEqual(contentType, response.Content.Headers.ContentType?.MediaType);
         Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);
     }
+
+    [TestMethod]
+    [DataRow("auto-submit.js")]
+    [DataRow("clickable-row.js")]
+    [DataRow("delete-account.js")]
+    [DataRow("jobs.js")]
+    public async Task ServesCommonExternalizedScripts(string scriptName)
+    {
+        var response = await Http.GetAsync($"/scripts/{scriptName}");
+        response.EnsureSuccessStatusCode();
+        Assert.AreEqual("text/javascript", response.Content.Headers.ContentType?.MediaType);
+        Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);
+    }
 }
