@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -47,7 +48,7 @@
   <data name="Choose any system users to receive alerts when nobody is on call. Fallback recipients do not join the rotation queue." xml:space="preserve">
     <value>Choose any system users to receive alerts when nobody is on call. Fallback recipients do not join the rotation queue.</value>
   </data>
-  <data name="Define how shifts are split and rotated for teams' automatic extension and one-click generation. Changing a template does not affect scheduled shifts." xml:space="preserve">
+  <data name="Define how shifts are split and rotated for teams&apos; automatic extension and one-click generation. Changing a template does not affect scheduled shifts." xml:space="preserve">
     <value>Ange hur arbetspass delas upp och roteras för teamens automatiska förlängning och generering med ett klick. Ändringar i en mall påverkar inte redan schemalagda pass.</value>
   </data>
   <data name="Deleted employee" xml:space="preserve">

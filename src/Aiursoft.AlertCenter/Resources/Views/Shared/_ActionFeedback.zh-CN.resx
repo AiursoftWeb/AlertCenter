@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -35,7 +36,7 @@
   <data name="Action not completed" xml:space="preserve">
     <value>操作未完成</value>
   </data>
-  <data name="Add mode: Click the empty space in the engineer's row to add an 8-hour shift; multiple people can share a shift." xml:space="preserve">
+  <data name="Add mode: Click the empty space in the engineer&apos;s row to add an 8-hour shift; multiple people can share a shift." xml:space="preserve">
     <value>添加模式：点击工程师所在行的空白处，即可添加一个 8 小时班次；多个员工可以共用一个班次。</value>
   </data>
   <data name="Add on-call members to preview the rotation." xml:space="preserve">
@@ -98,7 +99,7 @@
   <data name="Currently in Move/Swap mode. Switch the mode above before adding or removing shifts." xml:space="preserve">
     <value>当前处于移动/交换模式。添加或移除班次前，请先切换上方的模式。</value>
   </data>
-  <data name="Delete mode: Click a color block to remove this engineer's current shift. This action can be undone and takes effect after saving all changes." xml:space="preserve">
+  <data name="Delete mode: Click a color block to remove this engineer&apos;s current shift. This action can be undone and takes effect after saving all changes." xml:space="preserve">
     <value>删除模式：点击色块即可移除此工程师当前的班次。此操作可撤销，并在保存所有更改后生效。</value>
   </data>
   <data name="Delete shift" xml:space="preserve">
@@ -272,7 +273,7 @@
   <data name="Selected {0} · {1}. Drag to or click a color block to swap, Space to move; Esc to cancel." xml:space="preserve">
     <value>已选择 {0} · {1}。拖动到色块上或点击色块进行交换，按空格键移动；按 Esc 取消。</value>
   </data>
-  <data name="Selected {0}'s full-week schedule. Drag to or click another engineer." xml:space="preserve">
+  <data name="Selected {0}&apos;s full-week schedule. Drag to or click another engineer." xml:space="preserve">
     <value>已选择 {0} 的整周排班。拖动到另一位工程师上，或点击另一位工程师。</value>
   </data>
   <data name="Selection cancelled." xml:space="preserve">
@@ -323,13 +324,13 @@
   <data name="This engineer is already assigned to this shift. No need to add them again." xml:space="preserve">
     <value>这位工程师已被安排在此班次，无需重复添加。</value>
   </data>
-  <data name="This week includes members who have left. Please replace them in this week's draft before copying to the next week." xml:space="preserve">
+  <data name="This week includes members who have left. Please replace them in this week&apos;s draft before copying to the next week." xml:space="preserve">
     <value>本周包含已离职的成员。请先在本周的草稿中替换这些成员，再复制到下周。</value>
   </data>
   <data name="Two locations already have the same arrangement; no need to swap." xml:space="preserve">
     <value>这两个位置的安排已经相同，无需互换。</value>
   </data>
-  <data name="Unable to display replacement confirmation. Please refresh the page and try again. The next week's draft remains unchanged." xml:space="preserve">
+  <data name="Unable to display replacement confirmation. Please refresh the page and try again. The next week&apos;s draft remains unchanged." xml:space="preserve">
     <value>无法显示替换确认信息。请刷新页面后重试。下周的草稿保持不变。</value>
   </data>
   <data name="Unable to query employee." xml:space="preserve">

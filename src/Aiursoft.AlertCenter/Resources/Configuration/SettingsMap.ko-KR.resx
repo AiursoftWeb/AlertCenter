@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -17,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand's home page." xml:space="preserve">
+      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
     <value>브랜드 홈페이지 링크</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -63,7 +64,10 @@
     <value>ICP 번호</value>
   </data>
   <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green &quot;Search based on AI (Vector Database)&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
-    <value>의미 기반(벡터 기반) 인시던트 검색의 마스터 스위치입니다. 활성화되어 있고 모든 종속 항목이 설정된 경우, 검색 결과에 녹색 "AI(벡터 데이터베이스) 기반 검색" 배지가 표시되며 임베딩 모델을 통해 코사인 유사도 랭킹을 사용합니다. 비활성화되거나 종속 항목이 누락된 경우, 배지 없이 조용히 키워드 매칭으로 전환됩니다. Embedding Ollama Instance 및 Embedding Model이 필요합니다.</value>
+    <value>의미 기반(벡터 기반) 인시던트 검색의 마스터 스위치입니다. 활성화되어 있고 모든 종속 항목이 설정된 경우, 검색 결과에 녹색 &quot;AI(벡터 데이터베이스) 기반 검색&quot; 배지가 표시되며 임베딩 모델을 통해 코사인 유사도 랭킹을 사용합니다. 비활성화되거나 종속 항목이 누락된 경우, 배지 없이 조용히 키워드 매칭으로 전환됩니다. Embedding Ollama Instance 및 Embedding Model이 필요합니다.</value>
+  </data>
+  <data name="Master switch for semantic (vector-based) incident search. When enabled and all dependencies are configured, search results display a green \&quot;Search based on AI (Vector Database)\&quot; badge and use cosine similarity ranking via the embedding model. When disabled, or when dependencies are missing, search silently falls back to keyword matching without the badge. Requires Embedding Ollama Instance and Embedding Model." xml:space="preserve">
+    <value>시맨틱(벡터 기반) 인시던트 검색의 마스터 스위치입니다. 활성화되고 모든 종속성이 구성된 경우, 검색 결과에 녹색 &quot;AI 기반 검색 (벡터 데이터베이스)&quot; 배지가 표시되며 임베딩 모델을 통해 코사인 유사도 랭킹을 사용합니다. 비활성화되거나 종속성이 누락된 경우, 배지 없이 조용히 키워드 매칭으로 폴백됩니다. Embedding Ollama Instance와 Embedding Model이 필요합니다.</value>
   </data>
   <data name="Maximum number of cached query embeddings in the database. When exceeded, the least recently accessed entries are evicted (LRU). Default 2000. Adjust based on your database capacity and expected query diversity." xml:space="preserve">
     <value>데이터베이스에 캐시된 쿼리 임베딩의 최대 개수입니다. 이 한도를 초과하면 가장 최근에 액세스되지 않은 항목이 제거됩니다(LRU). 기본값은 2000입니다. 데이터베이스 용량과 예상되는 쿼리 다양성에 따라 조정하십시오.</value>
