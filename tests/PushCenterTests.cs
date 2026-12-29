@@ -745,7 +745,8 @@ public partial class PushCenterTests
         Assert.IsTrue(result.Succeeded, result.ErrorMessage);
         var mail = _email.Messages.Single();
         var url = $"https://alerts.example.com/portal/Incidents/Details/{incident.Id}";
-        Assert.AreEqual($"[Alert sev1][{action} #000512] Database <img src=x onerror=alert(1)> & outage  Extra line", mail.Subject);
+        var expectedPrefix = eventType is IncidentTimelineEntry.Mitigated or IncidentTimelineEntry.Resolved ? "✅🔴" : "🔴🔴🔴";
+        Assert.AreEqual($"{expectedPrefix} [Alert sev1][{action} #000512] Database <img src=x onerror=alert(1)> & outage  Extra line", mail.Subject);
         Assert.DoesNotContain("\r", mail.Subject);
         Assert.DoesNotContain("\n", mail.Subject);
         Assert.Contains($"Incident ID: #{incident.ShortId} ({incident.Id})", mail.Body);
@@ -762,6 +763,47 @@ public partial class PushCenterTests
         Assert.DoesNotContain("<script>", mail.HtmlBody);
         Assert.DoesNotContain("<img", mail.HtmlBody);
         if (eventType == IncidentTimelineEntry.Resolved) Assert.Contains("&lt;b&gt;Resolved&lt;/b&gt;", mail.HtmlBody);
+    }
+
+    [TestMethod]
+    [DataRow("sev0", null, "🚨🚨🚨🚨")]
+    [DataRow("sev1", null, "🔴🔴🔴")]
+    [DataRow("sev2", null, "🟠🟠")]
+    [DataRow("sev3", null, "🔵")]
+    [DataRow("sev4", null, "⚪")]
+    [DataRow("sev0", IncidentTimelineEntry.Mitigated, "✅🚨")]
+    [DataRow("sev1", IncidentTimelineEntry.Resolved, "✅🔴")]
+    [DataRow("sev2", IncidentTimelineEntry.Mitigated, "✅🟠")]
+    [DataRow("sev3", IncidentTimelineEntry.Resolved, "✅🔵")]
+    [DataRow("sev4", IncidentTimelineEntry.Resolved, "✅⚪")]
+    [DataRow("sev0", IncidentTimelineEntry.Reopened, "🚨🚨🚨🚨")]
+    [DataRow("sev2", IncidentTimelineEntry.LevelChanged, "🟠🟠")]
+    public async Task IncidentEmailSubjectPrefixesReflectSeverityAndLifecycle(string level, string? eventType, string expectedPrefix)
+    {
+        var incident = new Incident
+        {
+            Id = Guid.Parse("00000000-0000-0000-0000-000000000036"),
+            Title = "Latency spike",
+            Level = level
+        };
+        var delivery = new PushDelivery
+        {
+            Channel = new PushChannel { EmailRecipient = "oncall@example.com" },
+            Incident = eventType == null ? incident : null,
+            IncidentEvent = eventType != null ? new IncidentTimelineEntry
+            {
+                Incident = incident,
+                IncidentId = incident.Id,
+                PreviousLevel = "sev4",
+                NewLevel = level,
+                Type = eventType
+            } : null
+        };
+        var adapter = new EmailChannelAdapter(_email, TestLocalization.For<EmailChannelAdapter>(),
+            Options.Create(new EmailSettings { PublicBaseUrl = "https://alerts.example.com/" }));
+        var result = await adapter.DeliverAsync(delivery);
+        Assert.IsTrue(result.Succeeded, result.ErrorMessage);
+        StringAssert.StartsWith(_email.Messages.Single().Subject, $"{expectedPrefix} [Alert {level}][");
     }
 
     [TestMethod]
@@ -850,7 +892,7 @@ public partial class PushCenterTests
         var sent = _email.Messages.Single();
         CollectionAssert.AreEqual(new[] { "oncall@example.com" }, sent.Recipients.ToArray());
         CollectionAssert.AreEquivalent(new[] { "manager@example.com", "TEAM@example.com" }, sent.CcRecipients.ToArray());
-        StringAssert.StartsWith(sent.Subject, "[AlertCenter][sev3]");
+        StringAssert.StartsWith(sent.Subject, "🧪 [AlertCenter][sev3]");
         StringAssert.Contains(sent.Body, content);
         StringAssert.Contains(sent.Body, delivery.Id.ToString());
         Assert.Contains("https://alertcenter.aiursoft.com/", sent.Body);

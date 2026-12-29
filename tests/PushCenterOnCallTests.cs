@@ -92,7 +92,8 @@ public partial class PushCenterTests
         Assert.AreEqual(2, deliveries.Count);
         foreach (var delivery in deliveries) await _processor.ProcessAsync(delivery.Id, default);
         Assert.AreEqual(2, _email.Messages.Count);
-        Assert.IsTrue(_email.Messages.All(message => message.Subject.Contains("Unresolved incident handover") &&
+        Assert.IsTrue(_email.Messages.All(message => message.Subject.StartsWith("📋 [AlertCenter] ", StringComparison.Ordinal) &&
+            message.Subject.Contains("Unresolved incident handover") &&
             message.Body.Contains("1 total (SEV1 1), 1 unacknowledged") &&
             message.Body.Contains($"/Incidents?ApplicationId={application.Id}") &&
             !message.Body.Contains("Open outage") && !message.Body.Contains("/Incidents/Details/") &&

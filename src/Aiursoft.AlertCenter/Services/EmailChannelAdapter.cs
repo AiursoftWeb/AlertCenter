@@ -187,7 +187,7 @@ public class EmailChannelAdapter(IEmailSender sender, IStringLocalizer<EmailChan
         var siteRoot = ResolvePublicBaseUri();
         if (delivery.OnCallEmail is { HandoverContent: { } summary } handoverSnapshot)
         {
-            var handoverSubject = $"[AlertCenter] {localizer["Unresolved incident handover"]}: {SanitizeSubject(handoverSnapshot.GroupName)}";
+            var handoverSubject = $"📋 [AlertCenter] {localizer["Unresolved incident handover"]}: {SanitizeSubject(handoverSnapshot.GroupName)}";
             var handoverData = OnCallHandoverData.TryDeserialize(handoverSnapshot.HandoverDataJson);
             var handoverHtml = handoverData != null
                 ? RenderHandoverHtml(delivery, handoverSnapshot, handoverData, siteRoot, localizer)
@@ -219,8 +219,8 @@ public class EmailChannelAdapter(IEmailSender sender, IStringLocalizer<EmailChan
             _ => "New"
         };
         var subject = incident == null
-            ? $"[AlertCenter][{level}] {SanitizeSubject(title)}"
-            : $"[Alert {level}][{action} #{incident.ShortId}] {SanitizeSubject(incident.Title)}";
+            ? $"🧪 [AlertCenter][{level}] {SanitizeSubject(title)}"
+            : $"{IncidentSubjectPrefix(level, incidentEvent?.Type)} [Alert {level}][{action} #{incident.ShortId}] {SanitizeSubject(incident.Title)}";
         var incidentId = message?.Id ?? incidentEvent?.IncidentId;
         var url = new Uri(siteRoot, incidentId.HasValue ? $"Incidents/Details/{incidentId.Value}" : "").AbsoluteUri;
         var body = new StringBuilder()
@@ -279,6 +279,21 @@ public class EmailChannelAdapter(IEmailSender sender, IStringLocalizer<EmailChan
     };
 
     private static string SanitizeSubject(string value) => value.Replace('\r', ' ').Replace('\n', ' ');
+
+    private static string IncidentSubjectPrefix(string level, string? incidentEventType)
+    {
+        var (active, single) = level.ToLowerInvariant() switch
+        {
+            "sev0" => ("🚨🚨🚨🚨", "🚨"),
+            "sev1" => ("🔴🔴🔴", "🔴"),
+            "sev2" => ("🟠🟠", "🟠"),
+            "sev3" => ("🔵", "🔵"),
+            _ => ("⚪", "⚪")
+        };
+        return incidentEventType is IncidentTimelineEntry.Mitigated or IncidentTimelineEntry.Resolved
+            ? $"✅{single}"
+            : active;
+    }
 
     private static string HandoverAccentColor(IReadOnlyList<OnCallHandoverSeverityCount> severities)
     {
