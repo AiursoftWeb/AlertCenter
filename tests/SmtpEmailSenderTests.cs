@@ -67,6 +67,7 @@ public class SmtpEmailSenderTests
         var adapter = new EmailChannelAdapter(sender, TestLocalization.For<EmailChannelAdapter>(), settings);
         var channel = new PushChannel { EmailRecipient = "alice@example.com", EmailCcRecipients = "team@example.com" };
         var incident = new Incident { Title = "Service unavailable", Level = "sev3" };
+        var sev0Incident = new Incident { Title = "Core database down", Level = "sev0" };
 
         PushDelivery Delivery(Incident source, IncidentTimelineEntry? entry = null) => new()
         {
@@ -116,6 +117,9 @@ public class SmtpEmailSenderTests
             Assert.AreNotEqual(rootId, (await Send(Delivery(incident), listener, timeout.Token))["Message-ID"],
                 "Separate channels must not suppress each other's messages.");
         }
+        var sev0Headers = await Send(Delivery(sev0Incident), listener, timeout.Token);
+        Assert.IsTrue(sev0Headers.ContainsKey("Subject"));
+        StringAssert.StartsWith(sev0Headers["Subject"], "=?utf-8?B?");
     }
 
     private static async Task<(List<string> Recipients, string Data)> ReceiveMessage(TcpListener listener, CancellationToken token)
