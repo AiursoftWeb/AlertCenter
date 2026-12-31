@@ -40,10 +40,27 @@ public class SystemControllerTests : TestBase
     }
 
     [TestMethod]
-    public async Task TestShutdown()
+    public async Task TestShutdownRejectsMissingAntiForgeryToken()
     {
         await LoginAsAdmin();
         var response = await Http.PostAsync("/System/Shutdown", null);
+        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+
+        // Application must remain alive after a rejected CSRF attempt, and the page must embed the token for the UI.
+        var indexResponse = await Http.GetAsync("/System/Index");
+        indexResponse.EnsureSuccessStatusCode();
+        var html = await indexResponse.Content.ReadAsStringAsync();
+        Assert.Contains("__RequestVerificationToken", html);
+    }
+
+    [TestMethod]
+    public async Task TestShutdown()
+    {
+        await LoginAsAdmin();
+        var token = await GetAntiCsrfToken("/System/Index");
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/System/Shutdown");
+        request.Headers.Add("RequestVerificationToken", token);
+        var response = await Http.SendAsync(request);
         Assert.AreEqual(HttpStatusCode.Accepted, response.StatusCode);
     }
 }

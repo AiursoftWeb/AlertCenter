@@ -105,6 +105,7 @@ public class SystemController(ILogger<SystemController> logger, TemplateDbContex
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     [Authorize(Policy = AppPermissionNames.CanRebootThisApp)] // Use the specific permission
     [ProducesResponseType(StatusCodes.Status202Accepted)]
     public IActionResult Shutdown([FromServices] IHostApplicationLifetime appLifetime)

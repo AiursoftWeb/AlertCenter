@@ -245,6 +245,11 @@ public static class AuthenticationExtensions
         }
 
         var localUser = await userManager.FindByLoginAsync(OpenIdConnectDefaults.AuthenticationScheme, providerKey);
+        if (localUser != null && await userManager.IsLockedOutAsync(localUser))
+        {
+            context.Fail("The OIDC user account is locked out.");
+            return;
+        }
         var username = principal.FindFirst(appSettings.OIDC.UsernamePropertyName)?.Value;
         var displayName = principal.FindFirst(appSettings.OIDC.UserDisplayNamePropertyName)?.Value;
         var email = principal.FindFirst(appSettings.OIDC.EmailPropertyName)?.Value;
@@ -283,6 +288,12 @@ public static class AuthenticationExtensions
         if (localUser == null)
         {
             context.Fail("The OIDC account is not linked and the access token has insufficient profile claims.");
+            return;
+        }
+
+        if (await userManager.IsLockedOutAsync(localUser))
+        {
+            context.Fail("The OIDC user account is locked out.");
             return;
         }
 

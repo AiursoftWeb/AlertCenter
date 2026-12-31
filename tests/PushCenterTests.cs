@@ -45,7 +45,7 @@ public partial class PushCenterTests
                 ["Webhook:HeaderProtectionKey"] = Convert.ToBase64String(new byte[32])
             }).Build());
         _email = new FakeEmailSender();
-        _adapters = [new WebhookChannelAdapter(new FakeClientFactory(_http), _webhookConfigurationProtector, localizer: TestLocalization.For<WebhookChannelAdapter>()), new InAppChannelAdapter(_db, localizer: TestLocalization.For<InAppChannelAdapter>()), new EmailChannelAdapter(_email, localizer: TestLocalization.For<EmailChannelAdapter>(), options: Options.Create(new EmailSettings()))];
+        _adapters = [new WebhookChannelAdapter(new FakeClientFactory(_http), _webhookConfigurationProtector, localizer: TestLocalization.For<WebhookChannelAdapter>(), hostResolver: (_, _) => Task.FromResult(new[] { IPAddress.Parse("93.184.216.34") })), new InAppChannelAdapter(_db, localizer: TestLocalization.For<InAppChannelAdapter>()), new EmailChannelAdapter(_email, localizer: TestLocalization.For<EmailChannelAdapter>(), options: Options.Create(new EmailSettings()))];
         _processor = new PushDeliveryProcessor(_db, _adapters, NullLogger<PushDeliveryProcessor>.Instance, localizer: TestLocalization.For<PushDeliveryProcessor>());
         _channelAccess = new PushChannelAccessService(_db);
     }
@@ -60,6 +60,7 @@ public partial class PushCenterTests
 
     private PushController Controller(string userId = "admin-one", bool administrator = true, params Claim[] claims) => new(_db, _adapters, _processor, _webhookConfigurationProtector, new ApplicationAccessService(_db), _channelAccess, Options.Create(new VoiceSettings()), new CustomDialerRegistry(), localizer: TestLocalization.For<PushController>(), localizerFactory: TestLocalization.Factory)
     {
+        WebhookHostResolver = (_, _) => Task.FromResult(new[] { IPAddress.Parse("93.184.216.34") }),
         ControllerContext = new ControllerContext
         {
             HttpContext = new DefaultHttpContext
@@ -605,14 +606,49 @@ public partial class PushCenterTests
 
     [TestMethod]
     [DataRow("https://example.com/webhook", true)]
-    [DataRow("http://localhost:9000/webhook", true)]
+    [DataRow("https://93.184.216.34/webhook", true)]
+    [DataRow("http://localhost:9000/webhook", false)]
+    [DataRow("http://127.0.0.1:9000/webhook", false)]
+    [DataRow("http://169.254.169.254/latest/meta-data/", false)]
+    [DataRow("http://10.0.0.1/webhook", false)]
+    [DataRow("http://172.16.0.1/webhook", false)]
+    [DataRow("http://192.168.1.1/webhook", false)]
+    [DataRow("http://[::1]:9000/webhook", false)]
     [DataRow("file:///etc/passwd", false)]
     [DataRow("ftp://example.com", false)]
     [DataRow("https://user:password@example.com", false)]
     [DataRow("https://example.com/#fragment", false)]
     [DataRow("relative/path", false)]
     public void ValidateWebhookAddresses(string value, bool expected) =>
-        Assert.AreEqual(expected, WebhookChannelAdapter.IsValidEndpoint(value));
+        Assert.AreEqual(expected, WebhookChannelAdapter.IsValidEndpoint(value, _ => [IPAddress.Parse("93.184.216.34")]));
+
+    [TestMethod]
+    public async Task SaveWebhookRejectsPrivateAndMetadataTargets()
+    {
+        using var provider = new ServiceCollection().BuildServiceProvider();
+        var controller = Controller();
+        controller.HttpContext.RequestServices = provider;
+        await Assert.ThrowsAsync<InvalidOperationException>(() => controller.Save(new PushChannelEditViewModel
+        {
+            Name = "Metadata SSRF", Type = "webhook", Endpoint = "http://169.254.169.254/latest/meta-data/"
+        }));
+        Assert.IsFalse(controller.ModelState.IsValid);
+        Assert.IsTrue(controller.ModelState[nameof(PushChannelEditViewModel.Endpoint)]!.Errors.Count > 0);
+        Assert.AreEqual(0, await _db.PushChannels.CountAsync());
+
+        var privateDnsController = new PushController(_db, _adapters, _processor, _webhookConfigurationProtector, new ApplicationAccessService(_db), _channelAccess, Options.Create(new VoiceSettings()), new CustomDialerRegistry(), localizer: TestLocalization.For<PushController>(), localizerFactory: TestLocalization.Factory)
+        {
+            WebhookHostResolver = (_, _) => Task.FromResult(new[] { IPAddress.Parse("10.0.0.5") }),
+            ControllerContext = controller.ControllerContext
+        };
+        await Assert.ThrowsAsync<InvalidOperationException>(() => privateDnsController.Save(new PushChannelEditViewModel
+        {
+            Name = "Private DNS SSRF", Type = "webhook", Endpoint = "https://internal-alias.example.org/hook"
+        }));
+        Assert.IsFalse(privateDnsController.ModelState.IsValid);
+        Assert.IsTrue(privateDnsController.ModelState[nameof(PushChannelEditViewModel.Endpoint)]!.Errors.Count > 0);
+        Assert.AreEqual(0, await _db.PushChannels.CountAsync());
+    }
 
     [TestMethod]
     public async Task WebhookNetworkFailuresAreRecordedWithoutLeakingEndpoint()

@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Sockets;
 using System.Text.Json;
 using Aiursoft.AlertCenter.Entities;
 using Aiursoft.AlertCenter.Services;
@@ -9,6 +10,11 @@ namespace Aiursoft.AlertCenter.Tests;
 public class WebhookChannelAdapterTests
 {
     private static readonly DateTime CreatedAt = new(2026, 10, 16, 8, 0, 0, DateTimeKind.Utc);
+    private static readonly IPAddress PublicIpv4 = IPAddress.Parse("93.184.216.34");
+    private static readonly IPAddress PublicIpv6 = IPAddress.Parse("2606:2800:220:1:248:1893:25c8:1946");
+
+    private static IPAddress[] PublicHostResolver(string _) => [PublicIpv4];
+    private static Task<IPAddress[]> PublicHostResolverAsync(string _, CancellationToken __) => Task.FromResult(new[] { PublicIpv4 });
 
     [TestMethod]
     [DataRow(null, false)]
@@ -19,11 +25,124 @@ public class WebhookChannelAdapterTests
     [DataRow("https://user:password@receiver.example/hook", false)]
     [DataRow("https://receiver.example/hook#fragment", false)]
     [DataRow("https://receiver.example/hook", true)]
-    [DataRow("http://localhost:9000/hook?source=alert", true)]
-    [DataRow("https://[::1]:9000/hook", true)]
-    public void EndpointRequiresAnAbsoluteHttpUrlWithoutCredentialsOrFragment(string? endpoint, bool valid)
+    [DataRow("https://93.184.216.34/hook", true)]
+    [DataRow("https://172.15.0.1/hook", true)]
+    [DataRow("https://172.32.0.1/hook", true)]
+    [DataRow("https://100.63.255.255/hook", true)]
+    [DataRow("https://100.128.0.1/hook", true)]
+    [DataRow("https://[2606:2800:220:1:248:1893:25c8:1946]/hook", true)]
+    [DataRow("http://localhost:9000/hook?source=alert", false)]
+    [DataRow("http://localhost./hook", false)]
+    [DataRow("http://api.localhost/hook", false)]
+    [DataRow("http://printer.local/hook", false)]
+    [DataRow("http://metadata.google.internal/computeMetadata/v1/", false)]
+    [DataRow("http://127.0.0.1:9000/hook", false)]
+    [DataRow("http://127.255.255.254/hook", false)]
+    [DataRow("http://127.1/hook", false)]
+    [DataRow("http://2130706433/hook", false)]
+    [DataRow("http://0x7f000001/hook", false)]
+    [DataRow("http://0177.0.0.1/hook", false)]
+    [DataRow("http://0.0.0.0/hook", false)]
+    [DataRow("http://10.0.0.1/hook", false)]
+    [DataRow("http://100.64.0.1/hook", false)]
+    [DataRow("http://169.254.169.254/latest/meta-data/", false)]
+    [DataRow("http://172.16.0.1/hook", false)]
+    [DataRow("http://172.31.255.255/hook", false)]
+    [DataRow("http://192.168.1.1/hook", false)]
+    [DataRow("http://224.0.0.1/hook", false)]
+    [DataRow("http://255.255.255.255/hook", false)]
+    [DataRow("https://[::1]:9000/hook", false)]
+    [DataRow("https://[::]:9000/hook", false)]
+    [DataRow("https://[fc00::1]/hook", false)]
+    [DataRow("https://[fd00:ec2::254]/latest/meta-data/", false)]
+    [DataRow("https://[fe80::1]/hook", false)]
+    [DataRow("https://[fe80::1%25eth0]/hook", false)]
+    [DataRow("https://[ff02::1]/hook", false)]
+    [DataRow("http://[::ffff:127.0.0.1]/hook", false)]
+    [DataRow("http://[::ffff:169.254.169.254]/hook", false)]
+    [DataRow("http://[::ffff:10.0.0.1]/hook", false)]
+    [DataRow("http://[64:ff9b::169.254.169.254]/hook", false)]
+    [DataRow("http://[::127.0.0.1]/hook", false)]
+    [DataRow("http://[2002:7f00:1::]/hook", false)]
+    public void EndpointRequiresPublicAbsoluteHttpUrlWithoutCredentialsOrFragment(string? endpoint, bool valid)
     {
-        Assert.AreEqual(valid, WebhookChannelAdapter.IsValidEndpoint(endpoint));
+        Assert.AreEqual(valid, WebhookChannelAdapter.IsValidEndpoint(endpoint, PublicHostResolver));
+    }
+
+    [TestMethod]
+    [DataRow("127.0.0.1")]
+    [DataRow("169.254.169.254")]
+    [DataRow("10.0.0.8")]
+    [DataRow("172.16.4.2")]
+    [DataRow("192.168.10.20")]
+    [DataRow("100.64.1.2")]
+    [DataRow("0.0.0.0")]
+    [DataRow("::1")]
+    [DataRow("fe80::1")]
+    [DataRow("fd12:3456:789a::1")]
+    [DataRow("::ffff:127.0.0.1")]
+    [DataRow("::ffff:169.254.169.254")]
+    [DataRow("64:ff9b::10.0.0.1")]
+    public void RejectsHostnamesResolvingToDisallowedIpAddresses(string resolvedIp)
+    {
+        var ip = IPAddress.Parse(resolvedIp);
+        Assert.IsFalse(WebhookChannelAdapter.IsValidEndpoint("https://hooks.example.org/alert", _ => [ip]));
+        Assert.IsFalse(WebhookChannelAdapter.IsValidEndpoint("https://hooks.example.org/alert", _ => [PublicIpv4, ip]));
+    }
+
+    [TestMethod]
+    public void RejectsUnresolvableOrEmptyDnsResultsFailClosed()
+    {
+        Assert.IsFalse(WebhookChannelAdapter.IsValidEndpoint("https://hooks.example.org/alert", _ => []));
+        Assert.IsFalse(WebhookChannelAdapter.IsValidEndpoint("https://hooks.example.org/alert", _ => throw new SocketException()));
+        Assert.IsTrue(WebhookChannelAdapter.IsValidEndpoint("https://hooks.example.org/alert", _ => [PublicIpv4, PublicIpv6]));
+    }
+
+    [TestMethod]
+    public async Task DeliverRejectsEndpointResolvingToPrivateOrMetadataIpWithoutSendingHttpRequest()
+    {
+        using var handler = new StubHandler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)));
+        var adapter = new WebhookChannelAdapter(
+            new StubClientFactory(handler),
+            Protector(),
+            TestLocalization.For<WebhookChannelAdapter>(),
+            (_, _) => Task.FromResult(new[] { IPAddress.Parse("169.254.169.254") }));
+
+        var result = await adapter.DeliverAsync(Delivery());
+
+        Assert.IsFalse(result.Succeeded);
+        Assert.AreEqual("Invalid Webhook URL. Please check channel configuration.", result.ErrorMessage);
+        Assert.AreEqual(0, handler.Calls);
+    }
+
+    [TestMethod]
+    public async Task ConnectCallbackBlocksPrivateAndDnsRebindingTargetsBeforeOpeningSocket()
+    {
+        var disallowedTargets = new (string Host, IPAddress[] Addresses)[]
+        {
+            ("169.254.169.254", []),
+            ("127.0.0.1", []),
+            ("::1", []),
+            ("localhost", []),
+            ("rebind.example.org", [IPAddress.Parse("169.254.169.254")]),
+            ("rebind-mixed.example.org", [PublicIpv4, IPAddress.Parse("10.0.0.1")]),
+            ("empty.example.org", [])
+        };
+
+        foreach (var (host, resolved) in disallowedTargets)
+        {
+            using var httpHandler = new SocketsHttpHandler();
+            httpHandler.AllowAutoRedirect = false;
+            httpHandler.UseCookies = false;
+            httpHandler.ConnectCallback = (context, token) => WebhookChannelAdapter.ConnectToPublicEndpointAsync(
+                context,
+                (_, _) => Task.FromResult(resolved),
+                token);
+            using var invoker = new HttpMessageInvoker(httpHandler, disposeHandler: false);
+            var urlHost = host.Contains(':') ? $"[{host}]" : host;
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"http://{urlHost}/hook");
+            await Assert.ThrowsAsync<HttpRequestException>(() => invoker.SendAsync(request, CancellationToken.None));
+        }
     }
 
     [TestMethod]
@@ -186,7 +305,7 @@ public class WebhookChannelAdapterTests
         });
         var factory = new StubClientFactory(handler);
 
-        var result = await new WebhookChannelAdapter(factory, Protector(), localizer: TestLocalization.For<WebhookChannelAdapter>()).DeliverAsync(delivery);
+        var result = await new WebhookChannelAdapter(factory, Protector(), localizer: TestLocalization.For<WebhookChannelAdapter>(), hostResolver: PublicHostResolverAsync).DeliverAsync(delivery);
 
         Assert.IsTrue(result.Succeeded);
         Assert.IsNull(result.ErrorMessage);
@@ -273,7 +392,7 @@ public class WebhookChannelAdapterTests
             return new HttpResponseMessage(HttpStatusCode.OK);
         });
 
-        var result = await new WebhookChannelAdapter(new StubClientFactory(handler), protector, localizer: TestLocalization.For<WebhookChannelAdapter>()).DeliverAsync(delivery);
+        var result = await new WebhookChannelAdapter(new StubClientFactory(handler), protector, localizer: TestLocalization.For<WebhookChannelAdapter>(), hostResolver: PublicHostResolverAsync).DeliverAsync(delivery);
 
         Assert.IsTrue(result.Succeeded, result.ErrorMessage);
         Assert.IsTrue(protector.TryUnprotect(delivery.Channel.WebhookHeadersProtected, out var savedHeaders));
@@ -344,7 +463,7 @@ public class WebhookChannelAdapterTests
         using var handler = new StubHandler((_, _) => throw new InvalidOperationException("No request should be sent."));
         var factory = new StubClientFactory(handler);
 
-        var result = await new WebhookChannelAdapter(factory, protector, localizer: TestLocalization.For<WebhookChannelAdapter>()).DeliverAsync(delivery);
+        var result = await new WebhookChannelAdapter(factory, protector, localizer: TestLocalization.For<WebhookChannelAdapter>(), hostResolver: PublicHostResolverAsync).DeliverAsync(delivery);
 
         Assert.IsFalse(result.Succeeded);
         Assert.AreEqual(scenario is "missing-channel" or "invalid-endpoint"
@@ -363,7 +482,7 @@ public class WebhookChannelAdapterTests
         using var handler = new StubHandler((_, _) => throw new InvalidOperationException("No request should be sent."));
         var factory = new StubClientFactory(handler);
 
-        var result = await new WebhookChannelAdapter(factory, protector, localizer: TestLocalization.For<WebhookChannelAdapter>()).DeliverAsync(delivery);
+        var result = await new WebhookChannelAdapter(factory, protector, localizer: TestLocalization.For<WebhookChannelAdapter>(), hostResolver: PublicHostResolverAsync).DeliverAsync(delivery);
 
         Assert.IsFalse(result.Succeeded);
         Assert.AreEqual("Invalid Webhook custom headers. Please check channel configuration.", result.ErrorMessage);
@@ -451,7 +570,11 @@ public class WebhookChannelAdapterTests
             ["Webhook:HeaderProtectionKey"] = Convert.ToBase64String(Enumerable.Range(0, 32).Select(value => (byte)value).ToArray())
         }).Build());
 
-    private static WebhookChannelAdapter Adapter(HttpMessageHandler handler) => new(new StubClientFactory(handler), Protector(), localizer: TestLocalization.For<WebhookChannelAdapter>());
+    private static WebhookChannelAdapter Adapter(HttpMessageHandler handler) => new(
+        new StubClientFactory(handler),
+        Protector(),
+        localizer: TestLocalization.For<WebhookChannelAdapter>(),
+        hostResolver: PublicHostResolverAsync);
 
     private sealed class StubClientFactory(HttpMessageHandler handler) : IHttpClientFactory
     {

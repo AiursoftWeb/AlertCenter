@@ -1,3 +1,4 @@
+using System.Net;
 using System.Security.Claims;
 using Aiursoft.AlertCenter.Authorization;
 using Aiursoft.AlertCenter.Configuration;
@@ -19,6 +20,9 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
 {
     public static readonly Guid BuiltInOnCallSmsChannelId = new("00000000-0000-0000-0000-000000000001");
     public static readonly Guid BuiltInOnCallVoiceChannelId = new("00000000-0000-0000-0000-000000000002");
+
+    internal Func<string, CancellationToken, Task<IPAddress[]>> WebhookHostResolver { get; init; } =
+        WebhookChannelAdapter.ResolveHostAddressesAsync;
 
     private List<ChannelTypeDefinition> Types => adapters.Select(adapter => adapter.Definition).ToList();
 
@@ -112,7 +116,7 @@ public class PushController(TemplateDbContext db, IEnumerable<INotificationChann
         if (type == null) ModelState.AddModelError(nameof(model.Type), localizer["Please select an available channel type."].Value);
         if (type?.RequiresEndpoint == true)
         {
-            if (!WebhookChannelAdapter.IsValidEndpoint(model.Endpoint?.Trim()))
+            if (!await WebhookChannelAdapter.IsValidEndpointAsync(model.Endpoint?.Trim(), WebhookHostResolver, HttpContext.RequestAborted))
                 ModelState.AddModelError(nameof(model.Endpoint), localizer["Enter a valid HTTP or HTTPS URL. Usernames, passwords, and URL fragments are not supported."].Value);
             if (!WebhookChannelAdapter.TryValidateCustomHeaders(model.WebhookHeadersJson, out var headersError, localizer: localizerFactory.Create(typeof(WebhookChannelAdapter))))
                 ModelState.AddModelError(nameof(model.WebhookHeadersJson), headersError!);

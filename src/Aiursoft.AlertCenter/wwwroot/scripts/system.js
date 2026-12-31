@@ -17,8 +17,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             restartButton.addEventListener('click', function () {
+                const tokenInput = document.querySelector('#restartConfirmModal input[name="__RequestVerificationToken"]');
+                const headers = tokenInput ? { RequestVerificationToken: tokenInput.value } : {};
                 fetch('/System/Shutdown', {
-                    method: 'POST'
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers
                 }).catch(error => console.error('Error sending shutdown request:', error));
 
                 restartButton.disabled = true;

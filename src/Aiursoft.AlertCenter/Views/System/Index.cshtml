@@ -306,6 +306,7 @@
                 <p class="text-center">@Localizer["Are you sure you want to restart the application? This action is irreversible and will terminate all active connections."]</p>
             </div>
             <div class="modal-footer">
+                @Html.AntiForgeryToken()
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
                 <button type="button" class="btn btn-danger btn-restart">@Localizer["Yes, Restart Now"]</button>
             </div>
