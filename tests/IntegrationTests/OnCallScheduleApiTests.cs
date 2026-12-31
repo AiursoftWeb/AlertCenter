@@ -782,7 +782,7 @@ public class OnCallScheduleApiTests : TestBase
             Assert.AreEqual(2, rule.StaffPerShift);
             Assert.IsTrue(rule.SwapAlternateRounds);
         }
-        using var culture = await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/OnCall");
+        using var culture = await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/OnCall" }));
         Assert.AreEqual(HttpStatusCode.Found, culture.StatusCode);
         var chinese = WebUtility.HtmlDecode(await Http.GetStringAsync($"/OnCall/Edit/{ruleId}"));
         Assert.Contains("切分方式", chinese);
