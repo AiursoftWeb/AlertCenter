@@ -46,6 +46,11 @@ public sealed class LocalApiAuthenticationHandler(
             return AuthenticateResult.Fail("The local API user no longer exists.");
         }
 
+        if (await userManager.IsLockedOutAsync(user))
+        {
+            return AuthenticateResult.Fail("The local API user is locked out.");
+        }
+
         var principal = await principalFactory.CreateAsync(user);
         return AuthenticateResult.Success(new AuthenticationTicket(principal, Scheme.Name));
     }

@@ -94,6 +94,37 @@ public sealed class MobileOidcTests
             restored.EnsureSuccessStatusCode();
             var applications = await restored.Content.ReadFromJsonAsync<MobileApplicationsResponse>();
             Assert.AreEqual("Owned from mobile", applications!.Applications.Single().Name);
+
+            // Locking out the local user must immediately revoke both full-profile and sub-only OIDC bearer tokens.
+            using (var scope = api.Services.CreateScope())
+            {
+                var manager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+                var user = await manager.FindByLoginAsync("OpenIdConnect", subject);
+                Assert.IsNotNull(user);
+                Assert.IsTrue((await manager.SetLockoutEnabledAsync(user, true)).Succeeded);
+                Assert.IsTrue((await manager.SetLockoutEndDateAsync(user, DateTimeOffset.UtcNow.AddHours(1))).Succeeded);
+            }
+
+            using (var lockedSubOnly = await Get(http, Token(authority, "test-android", key, profile: false)))
+            {
+                Assert.AreEqual(HttpStatusCode.Unauthorized, lockedSubOnly.StatusCode);
+            }
+            using (var lockedFullProfile = await Get(http, Token(authority, "test-android", key, profile: true)))
+            {
+                Assert.AreEqual(HttpStatusCode.Unauthorized, lockedFullProfile.StatusCode);
+            }
+
+            // Unlocking restores bearer access immediately.
+            using (var scope = api.Services.CreateScope())
+            {
+                var manager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+                var user = await manager.FindByLoginAsync("OpenIdConnect", subject);
+                Assert.IsNotNull(user);
+                Assert.IsTrue((await manager.SetLockoutEndDateAsync(user, null)).Succeeded);
+            }
+
+            using var unlocked = await Get(http, Token(authority, "test-android", key, profile: false));
+            unlocked.EnsureSuccessStatusCode();
         }
         finally
         {

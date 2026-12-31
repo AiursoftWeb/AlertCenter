@@ -287,4 +287,49 @@ public partial class IncidentPagesTests
         var disabled = await MobileCall<AiurResponse>(token, HttpMethod.Post, "/api/v1/mobile/incidents", request);
         Assert.AreEqual(Code.InvalidInput, disabled.Code);
     }
+
+    [TestMethod]
+    public async Task MobileLocalBearerTokenIsImmediatelyRevokedWhenUserIsLockedOut()
+    {
+        string userId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var manager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+            var user = new User { UserName = "locked-mobile", Email = "locked-mobile@example.com", DisplayName = "Locked Mobile" };
+            Assert.IsTrue((await manager.CreateAsync(user, "LockedPass123!")).Succeeded);
+            userId = user.Id;
+        }
+
+        var token = await MobileLogin("locked-mobile@example.com", "LockedPass123!");
+        var before = await MobileCall<MobileUserResponse>(token, HttpMethod.Get, "/api/v1/mobile/me");
+        Assert.AreEqual(Code.ResultShown, before.Code);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var manager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+            var user = await manager.FindByIdAsync(userId);
+            Assert.IsNotNull(user);
+            Assert.IsTrue((await manager.SetLockoutEnabledAsync(user, true)).Succeeded);
+            Assert.IsTrue((await manager.SetLockoutEndDateAsync(user, DateTimeOffset.UtcNow.AddHours(1))).Succeeded);
+        }
+
+        using (var request = new HttpRequestMessage(HttpMethod.Get, "/api/v1/mobile/me"))
+        {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            using var response = await Http.SendAsync(request);
+            Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode);
+            Assert.AreEqual(Code.WrongKey, (await response.Content.ReadFromJsonAsync<AiurResponse>())!.Code);
+        }
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var manager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+            var user = await manager.FindByIdAsync(userId);
+            Assert.IsNotNull(user);
+            Assert.IsTrue((await manager.SetLockoutEndDateAsync(user, null)).Succeeded);
+        }
+
+        var afterUnlock = await MobileCall<MobileUserResponse>(token, HttpMethod.Get, "/api/v1/mobile/me");
+        Assert.AreEqual(Code.ResultShown, afterUnlock.Code);
+    }
 }

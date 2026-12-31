@@ -85,7 +85,12 @@ public class Startup : IWebStartup
         services.AddScoped<INotificationChannelAdapter, InAppChannelAdapter>();
         services.AddScoped<PushDeliveryProcessor>();
         services.AddHttpClient("PushWebhook", client => client.Timeout = TimeSpan.FromSeconds(10))
-            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+            {
+                AllowAutoRedirect = false,
+                UseCookies = false,
+                ConnectCallback = WebhookChannelAdapter.ConnectToPublicEndpointAsync
+            });
         services.AddHostedService<PushDeliveryWorker>();
         services.AddHostedService<OnCallMaintenanceWorker>();
         services.AddAssemblyDependencies(typeof(Startup).Assembly);
