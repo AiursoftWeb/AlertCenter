@@ -292,7 +292,7 @@ public class MyOnCallPagesTests : TestBase
         Assert.DoesNotContain("id=\"on-duty-badge\"", home);
         mine = await Http.GetStringAsync("/OnCall/Mine");
         Assert.Contains("Starts in", mine);
-        Assert.AreEqual(HttpStatusCode.Found, (await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/OnCall/Mine")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Found, (await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/OnCall/Mine" }))).StatusCode);
         var chinese = WebUtility.HtmlDecode(await Http.GetStringAsync("/OnCall/Mine"));
         Assert.Contains("我的值班", chinese);
         Assert.Contains("私密日历订阅", chinese);

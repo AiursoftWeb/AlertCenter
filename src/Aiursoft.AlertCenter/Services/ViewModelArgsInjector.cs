@@ -255,7 +255,7 @@ public class ViewModelArgsInjector(
         var suppportedCultures = Aiursoft.WebTools.OfficialPlugins.LocalizationPlugin.SupportedCultures
             .Select(c => new LanguageSelection
             {
-                Link = $"/Culture/Set?culture={c.Key}&returnUrl={context.Request.Path}",
+                Culture = c.Key,
                 Name = c.Value // 中文 - 中国
             })
             .ToArray();
@@ -264,10 +264,12 @@ public class ViewModelArgsInjector(
         toInject.Navbar.LanguagesDropdown = new LanguagesDropdownViewModel
         {
             Languages = suppportedCultures,
+            SetCultureEndpoint = "/Culture/Set",
+            ReturnUrl = $"{context.Request.Path}{context.Request.QueryString}",
             SelectedLanguage = new LanguageSelection
             {
                 Name = Aiursoft.WebTools.OfficialPlugins.LocalizationPlugin.SupportedCultures[currentCulture ?? "en-US"],
-                Link = "#",
+                Culture = currentCulture ?? "en-US",
             }
         };
 

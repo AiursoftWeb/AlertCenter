@@ -99,7 +99,7 @@ public class IncidentSearchPagesTests : TestBase
     public async Task SearchPageAndValidationAreLocalizedInChinese()
     {
         await LoginAsAdmin();
-        using var culture = await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/Search/Index");
+        using var culture = await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/Search/Index" }));
         Assert.AreEqual(HttpStatusCode.Found, culture.StatusCode);
         using var empty = await Http.GetAsync("/Search/Index");
         Assert.AreEqual(HttpStatusCode.OK, empty.StatusCode);
@@ -191,7 +191,7 @@ public class IncidentSearchPagesTests : TestBase
         var (email, _) = await RegisterAndLoginAsync();
         const string query = "outage & recovery";
         await SeedKeywordSearchIncidents(email, query, 1);
-        using var culture = await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/Search/Index");
+        using var culture = await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/Search/Index" }));
         Assert.AreEqual(HttpStatusCode.Found, culture.StatusCode);
         using var results = await Http.GetAsync($"/Search/Index?q={Uri.EscapeDataString(query)}");
         Assert.AreEqual(HttpStatusCode.OK, results.StatusCode);
@@ -313,7 +313,7 @@ public class IncidentSearchPagesTests : TestBase
         }
         if (chinese)
         {
-            using var culture = await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/Search/Index");
+            using var culture = await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/Search/Index" }));
             Assert.AreEqual(HttpStatusCode.Found, culture.StatusCode);
         }
         using var response = await Http.GetAsync($"/Search/Index?q={Uri.EscapeDataString(query)}");
